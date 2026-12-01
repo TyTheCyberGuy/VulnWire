@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-11-30T20:50:06+00:00",
-  "source_run_id": "46509770834",
+  "generated_at": "2026-12-01T10:25:10+00:00",
+  "source_run_id": "46625894062",
   "item_count": 25,
   "items": [
     {
@@ -978,6 +978,63 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-129243",
+      "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "description": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
+      "date_added_to_kev": "2026-11-27",
+      "action_due_date": "2026-11-30",
+      "severity": {
+        "cvss_v3_score": 8.6,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L",
+        "rating": "High"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 52,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). CVSS v3 base score 8.6."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running OSGeo GeoServer",
+        "when": "2026-11-27",
+        "technology": "OSGeo GeoServer (CVE-2026-129244)",
+        "upgrade_action": "Apply current vendor patches for OSGeo GeoServer per the advisory (CISA remediation due date: 2026-11-30)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 8.6,
+        "cvss_rating": "High",
+        "priority_label": "Expedited cycle",
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "OSGeo GeoServer (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all OSGeo GeoServer installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-132224",
       "title": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability",
       "vendor": "Optimizely",
@@ -1376,63 +1433,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-129243",
-      "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
-      "vendor": "OSGeo",
-      "product": "GeoServer",
-      "description": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
-      "date_added_to_kev": "2026-11-27",
-      "action_due_date": "2026-11-30",
-      "severity": {
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 40,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV)."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running OSGeo GeoServer",
-        "when": "2026-11-27",
-        "technology": "OSGeo GeoServer (CVE-2026-129244)",
-        "upgrade_action": "Apply current vendor patches for OSGeo GeoServer per the advisory (CISA remediation due date: 2026-11-30)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
-        "priority_label": "Expedited cycle",
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "OSGeo GeoServer (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all OSGeo GeoServer installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243"
         }
       ]
     }
