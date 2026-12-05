@@ -1,7 +1,7 @@
 {
   "schema_version": "3.2",
-  "generated_at": "2026-12-04T18:44:22+00:00",
-  "source_run_id": "47400313800",
+  "generated_at": "2026-12-05T02:17:12+00:00",
+  "source_run_id": "47466252486",
   "categories": [
     "data_breaches",
     "ransomware",
@@ -12,13 +12,13 @@
   ],
   "feed_health": {
     "The Hacker News": 9,
-    "BleepingComputer": 7,
+    "BleepingComputer": 8,
     "Krebs on Security": 8,
     "Dark Reading": 0,
     "SecurityWeek": 7,
-    "The Record": 3,
+    "The Record": 2,
     "Ars Technica Security": 5,
-    "Security Affairs": 8,
+    "Security Affairs": 7,
     "Graham Cluley": 8,
     "Infosecurity Magazine": 8,
     "Schneier on Security": 4,
@@ -37,7 +37,7 @@
     "Microsoft MSRC": 0,
     "Microsoft Security Blog": 3,
     "watchTowr Labs": 15,
-    "Horizon3 Attack Research": 8,
+    "Horizon3 Attack Research": 0,
     "ZDI Published Advisories": 15,
     "Crowdstrike Threat Research": 0,
     "Recorded Future Threat Intel": 0,
@@ -47,7 +47,7 @@
     "EclecticIQ": 2,
     "Malwarebytes Labs": 8,
     "SecureList (Kaspersky)": 4,
-    "Proofpoint": 0,
+    "Proofpoint": 1,
     "IBM Security Intelligence": 0,
     "Fortinet Threat Research": 0,
     "Trend Micro": 0,
@@ -73,8 +73,82 @@
     "US-CERT Current Activity": 15,
     "US-CERT Analysis Reports": 8
   },
-  "item_count": 1067,
+  "item_count": 1068,
   "items": [
+    {
+      "id": "cf2ac6fb9b9b",
+      "type": "news",
+      "source_type": "news",
+      "title": "U.S. CISA adds Acronis Backup flaw to its Known Exploited Vulnerabilities catalog",
+      "source": "Security Affairs",
+      "url": "https://securityaffairs.com/204669/hacking/u-s-cisa-adds-acronis-backup-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
+      "published": "2026-12-04T20:53:27+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-04",
+        "technology": "Not specified in source reporting (CVE-2026-87887)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 7.5,
+        "cvss_rating": "High",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0184
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-87887"
+      ],
+      "first_seen": "2026-12-05T02:17:12+00:00"
+    },
+    {
+      "id": "53cd409a3d55",
+      "type": "news",
+      "source_type": "news",
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "published": "2026-12-04T19:18:19+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-04",
+        "technology": "Not specified in source reporting (CVE-2026-136858)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0135
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-136858"
+      ],
+      "first_seen": "2026-12-05T02:17:12+00:00"
+    },
     {
       "id": "8d50f433820e",
       "type": "news",
@@ -938,6 +1012,47 @@
       "first_seen": "2026-12-04T18:44:22+00:00"
     },
     {
+      "id": "e5bffe57f495",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-04T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "ransomware",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-04",
+        "technology": "Not specified in source reporting (CVE-2026-80325)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": "Emergency out-of-band",
+        "epss_score": 0.015
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-80325",
+        "CVE-2026-80326",
+        "CVE-2026-139934"
+      ],
+      "first_seen": "2026-12-05T02:17:12+00:00"
+    },
+    {
       "id": "ccbeed83a0ad",
       "type": "news",
       "source_type": "news",
@@ -1649,6 +1764,42 @@
       },
       "cve_ids": [],
       "first_seen": "2026-12-04T08:54:03+00:00"
+    },
+    {
+      "id": "fb3df09ce7c2",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "Phishing Defense During Critical Service Outages",
+      "source": "Cofense",
+      "url": "https://cofense.com/blog/phishing-defense-during-critical-service-outages",
+      "published": "2026-12-04T06:00:00+00:00",
+      "categories": [
+        "ransomware",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-04",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-05T02:17:12+00:00"
     },
     {
       "id": "00eb51171ea8",
@@ -21247,6 +21398,41 @@
       "first_seen": "2026-11-20T18:18:26+00:00"
     },
     {
+      "id": "0b8381d055b1",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "AI Speeds Patching, Raises Outage Risks: Expert",
+      "source": "Proofpoint",
+      "url": "https://www.proofpoint.com/us/newsroom/news/ai-speeds-patching-raises-outage-risks-expert",
+      "published": "2026-11-20T12:37:59+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-11-20",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-05T02:17:12+00:00"
+    },
+    {
       "id": "78dfb9ce4e73",
       "type": "news",
       "source_type": "news",
@@ -21360,7 +21546,7 @@
       "type": "news",
       "source_type": "gov_advisory",
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-      "source": "CISA Advisories",
+      "source": "US-CERT Current Activity",
       "url": "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog",
       "published": "2026-11-20T12:00:00+00:00",
       "categories": [
@@ -33124,76 +33310,6 @@
       "first_seen": "2026-11-14T16:26:39+00:00"
     },
     {
-      "id": "f0f23fdb08d7",
-      "type": "news",
-      "source_type": "news",
-      "title": "FBI flash alert says Artex tool automating cyberattacks at \u2018machine speed\u2019",
-      "source": "The Record",
-      "url": "https://therecord.media/artex-ai-tool-fbi-flash-alert",
-      "published": "2026-11-13T21:32:00+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-13",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-14T00:44:13+00:00"
-    },
-    {
-      "id": "f5a424273545",
-      "type": "news",
-      "source_type": "news",
-      "title": "North Korea \u2018s Crypto Theft Operations: DOJ Seizes $1.2 Billion and Disrupts Hacker Infrastructure",
-      "source": "Security Affairs",
-      "url": "https://securityaffairs.com/203012/cyber-crime/north-korea-crypto-theft-operations-doj-seizes-1-2-billion-and-disrupts-hacker-infrastructure.html",
-      "published": "2026-11-13T21:19:30+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-13",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-14T00:44:13+00:00"
-    },
-    {
       "id": "3c3eab5ceb3d",
       "type": "news",
       "source_type": "vendor_research",
@@ -33213,41 +33329,6 @@
         "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
       },
       "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-14T00:44:13+00:00"
-    },
-    {
-      "id": "810ecd44c3ac",
-      "type": "news",
-      "source_type": "news",
-      "title": "City of Osaka warns of data breach impacting 1 million as Japan reels from dozens of cyber incidents",
-      "source": "The Record",
-      "url": "https://therecord.media/city-of-osaka-japan-email-data-breach",
-      "published": "2026-11-13T19:43:00+00:00",
-      "categories": [
-        "data_breaches"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-13",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": "Information Disclosure",
       "threat_actors": [],
       "badges": {
         "active_exploitation": false,
@@ -35156,41 +35237,6 @@
         "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
       },
       "impact_type": "Information Disclosure",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-10-13T17:22:52+00:00"
-    },
-    {
-      "id": "57f6137fef53",
-      "type": "news",
-      "source_type": "vendor_research",
-      "title": "RSVP to Disaster: How One Click Installs a RAT",
-      "source": "Cofense",
-      "url": "https://cofense.com/blog/rsvp-to-disaster-how-one-click-installs-a-rat",
-      "published": "2026-10-13T05:00:00+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-10-13",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": null,
       "threat_actors": [],
       "badges": {
         "active_exploitation": false,
