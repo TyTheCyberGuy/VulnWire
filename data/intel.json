@@ -1,9 +1,66 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-10T07:22:45+00:00",
-  "source_run_id": "48494618333",
+  "generated_at": "2026-12-11T01:05:43+00:00",
+  "source_run_id": "48686800908",
   "item_count": 25,
   "items": [
+    {
+      "cve_id": "CVE-2026-142748",
+      "title": "Microsoft .NET Framework Code Injection Vulnerability",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+      "date_added_to_kev": "2026-12-09",
+      "action_due_date": "2026-12-12",
+      "severity": {
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": true
+      },
+      "priority": {
+        "priority_score": 100,
+        "priority_label": "Emergency out-of-band",
+        "reason": "Confirmed exploited (CISA KEV). Known ransomware campaign use. EPSS 99% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Microsoft .NET Framework",
+        "when": "2026-12-09",
+        "technology": "Microsoft .NET Framework",
+        "upgrade_action": "Apply current vendor patches for Microsoft .NET Framework per the advisory (CISA remediation due date: 2026-12-12)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 99% within 30 days; critical severity means full compromise is likely if reached."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 9.8,
+        "cvss_rating": "Critical",
+        "priority_label": "Emergency out-of-band",
+        "epss_score": 0.9906
+      },
+      "impact": {
+        "affected_versions": "Microsoft .NET Framework (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Microsoft .NET Framework installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+        }
+      ]
+    },
     {
       "cve_id": "CVE-2026-61500",
       "title": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
@@ -235,16 +292,16 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-142748",
-      "title": "Microsoft .NET Framework Code Injection Vulnerability",
-      "vendor": "Microsoft",
-      "product": ".NET Framework",
-      "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
-      "date_added_to_kev": "2026-12-09",
-      "action_due_date": "2026-12-12",
+      "cve_id": "CVE-2023-25915",
+      "title": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "description": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
+      "date_added_to_kev": "2026-11-25",
+      "action_due_date": "2026-11-28",
       "severity": {
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_v3_score": 9.9,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
         "rating": "Critical"
       },
       "exploitation": {
@@ -252,33 +309,33 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 62,
+        "priority_score": 67,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 9% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 28% probability of exploitation within 30 days. CVSS v3 base score 9.9."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce"
+        "general"
       ],
-      "impact_type": "Remote Code Execution",
+      "impact_type": null,
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Microsoft .NET Framework",
-        "when": "2026-12-09",
-        "technology": "Microsoft .NET Framework",
-        "upgrade_action": "Apply current vendor patches for Microsoft .NET Framework per the advisory (CISA remediation due date: 2026-12-12)",
+        "what_impacted": "Systems running Danfoss AK-SM 800A Series",
+        "when": "2026-11-25",
+        "technology": "Danfoss AK-SM 800A Series",
+        "upgrade_action": "Apply current vendor patches for Danfoss AK-SM 800A Series per the advisory (CISA remediation due date: 2026-11-28)",
         "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 9.8,
+        "cvss_score": 9.9,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0918
+        "epss_score": 0.2832
       },
       "impact": {
-        "affected_versions": "Microsoft .NET Framework (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Microsoft .NET Framework installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Danfoss AK-SM 800A Series (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Danfoss AK-SM 800A Series installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -287,7 +344,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25915"
         }
       ]
     },
@@ -464,6 +521,63 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-145717",
+      "title": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "vendor": "F5",
+      "product": "BIG-IP APM",
+      "description": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
+      "date_added_to_kev": "2026-12-09",
+      "action_due_date": "2026-12-12",
+      "severity": {
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 61,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 4% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running F5 BIG-IP APM",
+        "when": "2026-12-09",
+        "technology": "F5 BIG-IP APM",
+        "upgrade_action": "Apply current vendor patches for F5 BIG-IP APM per the advisory (CISA remediation due date: 2026-12-12)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 9.8,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0436
+      },
+      "impact": {
+        "affected_versions": "F5 BIG-IP APM (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all F5 BIG-IP APM installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-145693",
       "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
       "vendor": "Microsoft",
@@ -521,16 +635,16 @@
       ]
     },
     {
-      "cve_id": "CVE-2023-25915",
-      "title": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
-      "vendor": "Danfoss",
-      "product": "AK-SM 800A Series",
-      "description": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
-      "date_added_to_kev": "2026-11-25",
-      "action_due_date": "2026-11-28",
+      "cve_id": "CVE-2026-136858",
+      "title": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+      "date_added_to_kev": "2026-12-10",
+      "action_due_date": "2026-12-13",
       "severity": {
-        "cvss_v3_score": 9.9,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "cvss_v3_score": 9.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
         "rating": "Critical"
       },
       "exploitation": {
@@ -538,33 +652,33 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 61,
+        "priority_score": 60,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 3% probability of exploitation within 30 days. CVSS v3 base score 9.9."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 9.1."
       },
       "vulnerability_class_tags": [
-        "general"
+        "unauthenticated rce"
       ],
-      "impact_type": null,
+      "impact_type": "Remote Code Execution",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Danfoss AK-SM 800A Series",
-        "when": "2026-11-25",
-        "technology": "Danfoss AK-SM 800A Series",
-        "upgrade_action": "Apply current vendor patches for Danfoss AK-SM 800A Series per the advisory (CISA remediation due date: 2026-11-28)",
+        "what_impacted": "Systems running JetBrains TeamCity",
+        "when": "2026-12-10",
+        "technology": "JetBrains TeamCity",
+        "upgrade_action": "Apply current vendor patches for JetBrains TeamCity per the advisory (CISA remediation due date: 2026-12-13)",
         "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 9.9,
+        "cvss_score": 9.1,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0296
+        "epss_score": 0.0166
       },
       "impact": {
-        "affected_versions": "Danfoss AK-SM 800A Series (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Danfoss AK-SM 800A Series installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "JetBrains TeamCity (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all JetBrains TeamCity installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -573,18 +687,18 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25915"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-145717",
-      "title": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
-      "vendor": "F5",
-      "product": "BIG-IP APM",
-      "description": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
-      "date_added_to_kev": "2026-12-09",
-      "action_due_date": "2026-12-12",
+      "cve_id": "CVE-2026-147577",
+      "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+      "date_added_to_kev": "2026-12-10",
+      "action_due_date": "2026-12-13",
       "severity": {
         "cvss_v3_score": 9.8,
         "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
@@ -597,19 +711,20 @@
       "priority": {
         "priority_score": 60,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). CVSS v3 base score 9.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 9.8."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce"
+        "unauthenticated rce",
+        "identity"
       ],
       "impact_type": null,
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running F5 BIG-IP APM",
-        "when": "2026-12-09",
-        "technology": "F5 BIG-IP APM",
-        "upgrade_action": "Apply current vendor patches for F5 BIG-IP APM per the advisory (CISA remediation due date: 2026-12-12)",
+        "what_impacted": "Systems running Fortinet FortiAnalyzer and FortiManager",
+        "when": "2026-12-10",
+        "technology": "Fortinet FortiAnalyzer and FortiManager",
+        "upgrade_action": "Apply current vendor patches for Fortinet FortiAnalyzer and FortiManager per the advisory (CISA remediation due date: 2026-12-13)",
         "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
       },
       "badges": {
@@ -617,11 +732,11 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": null
+        "epss_score": 0.0099
       },
       "impact": {
-        "affected_versions": "F5 BIG-IP APM (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all F5 BIG-IP APM installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Fortinet FortiAnalyzer and FortiManager (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Fortinet FortiAnalyzer and FortiManager installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -630,21 +745,21 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-133303",
-      "title": "Mitel MiCollab XML Injection Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an XML injection vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary commands using pre-staged malicious content.",
+      "cve_id": "CVE-2026-103406",
+      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
+      "vendor": "Hewlett Packard Enterprise (HPE)",
+      "product": "Juniper Session Smart Conductor and Session Smart Router",
+      "description": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
       "date_added_to_kev": "2026-11-25",
       "action_due_date": "2026-11-28",
       "severity": {
-        "cvss_v3_score": 9.0,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "rating": "Critical"
       },
       "exploitation": {
@@ -654,31 +769,31 @@
       "priority": {
         "priority_score": 60,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 9.0."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 9.8."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce"
+        "network edge"
       ],
       "impact_type": null,
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
+        "what_impacted": "Systems running Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
         "when": "2026-11-25",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-11-28)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+        "technology": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
+        "upgrade_action": "Apply current vendor patches for Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router per the advisory (CISA remediation due date: 2026-11-28)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached; edge/network devices are internet-facing and a top initial-access vector."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 9.0,
+        "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0155
+        "epss_score": 0.0182
       },
       "impact": {
-        "affected_versions": "Mitel MiCollab (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Identify all internet-facing Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
       },
       "sources": [
         {
@@ -687,7 +802,64 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133303"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-25914",
+      "title": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "description": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
+      "date_added_to_kev": "2026-11-25",
+      "action_due_date": "2026-11-28",
+      "severity": {
+        "cvss_v3_score": 8.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "High"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 58,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 22% probability of exploitation within 30 days. CVSS v3 base score 8.8."
+      },
+      "vulnerability_class_tags": [
+        "general"
+      ],
+      "impact_type": "Path Traversal",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Danfoss AK-SM 800A Series",
+        "when": "2026-11-25",
+        "technology": "Danfoss AK-SM 800A Series",
+        "upgrade_action": "Apply current vendor patches for Danfoss AK-SM 800A Series per the advisory (CISA remediation due date: 2026-11-28)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 8.8,
+        "cvss_rating": "High",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.2205
+      },
+      "impact": {
+        "affected_versions": "Danfoss AK-SM 800A Series (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Danfoss AK-SM 800A Series installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914"
         }
       ]
     },
@@ -863,16 +1035,16 @@
       ]
     },
     {
-      "cve_id": "CVE-2023-25914",
-      "title": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
-      "vendor": "Danfoss",
-      "product": "AK-SM 800A Series",
-      "description": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
-      "date_added_to_kev": "2026-11-25",
-      "action_due_date": "2026-11-28",
+      "cve_id": "CVE-2026-0342",
+      "title": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "description": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+      "date_added_to_kev": "2026-12-10",
+      "action_due_date": "2026-12-24",
       "severity": {
-        "cvss_v3_score": 8.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_v3_score": 7.5,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "rating": "High"
       },
       "exploitation": {
@@ -880,33 +1052,36 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 53,
+        "priority_score": 52,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 8.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS v3 base score 7.5."
       },
       "vulnerability_class_tags": [
-        "general"
+        "network edge",
+        "unauthenticated rce",
+        "identity",
+        "denial of service"
       ],
-      "impact_type": "Path Traversal",
+      "impact_type": "Denial of Service",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Danfoss AK-SM 800A Series",
-        "when": "2026-11-25",
-        "technology": "Danfoss AK-SM 800A Series",
-        "upgrade_action": "Apply current vendor patches for Danfoss AK-SM 800A Series per the advisory (CISA remediation due date: 2026-11-28)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+        "what_impacted": "Systems running Palo Alto Networks PAN-OS",
+        "when": "2026-12-10",
+        "technology": "Palo Alto Networks PAN-OS",
+        "upgrade_action": "Apply current vendor patches for Palo Alto Networks PAN-OS per the advisory (CISA remediation due date: 2026-12-24)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; edge/network devices are internet-facing and a top initial-access vector."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 8.8,
+        "cvss_score": 7.5,
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.022
+        "epss_score": 0.0043
       },
       "impact": {
-        "affected_versions": "Danfoss AK-SM 800A Series (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Danfoss AK-SM 800A Series installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Palo Alto Networks PAN-OS (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Identify all internet-facing Palo Alto Networks PAN-OS devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
       },
       "sources": [
         {
@@ -915,7 +1090,66 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-105519",
+      "title": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "description": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+      "date_added_to_kev": "2026-12-10",
+      "action_due_date": "2026-12-13",
+      "severity": {
+        "cvss_v3_score": 8.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "High"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 52,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). CVSS v3 base score 8.1."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity",
+        "endpoint"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Microsoft Windows",
+        "when": "2026-12-10",
+        "technology": "Microsoft Windows",
+        "upgrade_action": "Apply current vendor patches for Microsoft Windows per the advisory (CISA remediation due date: 2026-12-13)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 8.1,
+        "cvss_rating": "High",
+        "priority_label": "Expedited cycle",
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Microsoft Windows installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519"
         }
       ]
     },
@@ -959,7 +1193,7 @@
         "cvss_score": 7.8,
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.0016
+        "epss_score": 0.0041
       },
       "impact": {
         "affected_versions": "Linux Kernel (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -994,9 +1228,9 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 45,
+        "priority_score": 46,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). CVSS v3 base score 6.5."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 6.5."
       },
       "vulnerability_class_tags": [
         "general"
@@ -1016,7 +1250,7 @@
         "cvss_score": 6.5,
         "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "epss_score": null
+        "epss_score": 0.0249
       },
       "impact": {
         "affected_versions": "F5 AI Guardrails and Red Team (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -1051,9 +1285,9 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 45,
+        "priority_score": 46,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). CVSS v3 base score 6.5."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 6.5."
       },
       "vulnerability_class_tags": [
         "network edge",
@@ -1074,7 +1308,7 @@
         "cvss_score": 6.5,
         "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "epss_score": null
+        "epss_score": 0.0238
       },
       "impact": {
         "affected_versions": "Cisco Secure Email Gateway (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -1150,179 +1384,6 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-133324",
-      "title": "Mitel MiCollab Not Failing Securely Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and perform unauthorized actions.",
-      "date_added_to_kev": "2026-11-25",
-      "action_due_date": "2026-11-28",
-      "severity": {
-        "cvss_v3_score": 5.3,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "rating": "Medium"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 45,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 5.3."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "identity"
-      ],
-      "impact_type": "Authentication Bypass",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-11-25",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-11-28)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 5.3,
-        "cvss_rating": "Medium",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.0097
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133324"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-133275",
-      "title": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an unrestricted upload of file with dangerous type vulnerability in the Audio, Web and Video Conferencing (AWV) component due to insufficient file type validation that could allow an unauthenticated attacker to upload arbitrary files.",
-      "date_added_to_kev": "2026-11-25",
-      "action_due_date": "2026-11-28",
-      "severity": {
-        "cvss_v3_score": 5.3,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "rating": "Medium"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 45,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 5.3."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-11-25",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-11-28)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 5.3,
-        "cvss_rating": "Medium",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.009
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133275"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-133311",
-      "title": "Mitel MiCollab Weak Authentication Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains a weak authentication vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to access sensitive information using a specific system-generated random identifier or pre-staged content.",
-      "date_added_to_kev": "2026-11-25",
-      "action_due_date": "2026-12-09",
-      "severity": {
-        "cvss_v3_score": 5.9,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "rating": "Medium"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 45,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 5.9."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "identity"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-11-25",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-09)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 5.9,
-        "cvss_rating": "Medium",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.0113
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133311"
-        }
-      ]
-    },
-    {
       "cve_id": "CVE-2026-23871",
       "title": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
       "vendor": "Meta Platforms",
@@ -1342,7 +1403,7 @@
       "priority": {
         "priority_score": 40,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS v3 base score 3.5."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 3.5."
       },
       "vulnerability_class_tags": [
         "general"
@@ -1362,7 +1423,7 @@
         "cvss_score": 3.5,
         "cvss_rating": "Low",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.0048
+        "epss_score": 0.0147
       },
       "impact": {
         "affected_versions": "Meta Platforms WhatsApp (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -1376,63 +1437,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-103406",
-      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
-      "vendor": "Hewlett Packard Enterprise (HPE)",
-      "product": "Juniper Session Smart Conductor and Session Smart Router",
-      "description": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
-      "date_added_to_kev": "2026-11-25",
-      "action_due_date": "2026-11-28",
-      "severity": {
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 40,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days."
-      },
-      "vulnerability_class_tags": [
-        "network edge"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
-        "when": "2026-11-25",
-        "technology": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
-        "upgrade_action": "Apply current vendor patches for Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router per the advisory (CISA remediation due date: 2026-11-28)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; edge/network devices are internet-facing and a top initial-access vector."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.0182
-      },
-      "impact": {
-        "affected_versions": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Identify all internet-facing Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406"
         }
       ]
     }
