@@ -1,74 +1,17 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-16T13:11:27+00:00",
-  "source_run_id": "49804077035",
+  "generated_at": "2026-12-16T22:03:59+00:00",
+  "source_run_id": "49915693011",
   "item_count": 25,
   "items": [
     {
-      "cve_id": "CVE-2026-142748",
-      "title": "Microsoft .NET Framework Code Injection Vulnerability",
-      "vendor": "Microsoft",
-      "product": ".NET Framework",
-      "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
-      "date_added_to_kev": "2026-12-09",
-      "action_due_date": "2026-12-12",
-      "severity": {
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": true
-      },
-      "priority": {
-        "priority_score": 100,
-        "priority_label": "Emergency out-of-band",
-        "reason": "Confirmed exploited (CISA KEV). Known ransomware campaign use. EPSS 100% probability of exploitation within 30 days. CVSS v3 base score 9.8."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Microsoft .NET Framework",
-        "when": "2026-12-09",
-        "technology": "Microsoft .NET Framework",
-        "upgrade_action": "Apply current vendor patches for Microsoft .NET Framework per the advisory (CISA remediation due date: 2026-12-12)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 100% within 30 days; critical severity means full compromise is likely if reached."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 9.8,
-        "cvss_rating": "Critical",
-        "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
-      },
-      "impact": {
-        "affected_versions": "Microsoft .NET Framework (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Microsoft .NET Framework installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-136858",
-      "title": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
-      "vendor": "JetBrains",
-      "product": "TeamCity",
-      "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
-      "date_added_to_kev": "2026-12-10",
-      "action_due_date": "2026-12-13",
+      "cve_id": "CVE-2025-29927",
+      "title": "Vercel Next.js Improper Authorization Vulnerability",
+      "vendor": "Vercel",
+      "product": "Next.js",
+      "description": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
         "cvss_v3_score": 9.1,
         "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
@@ -79,9 +22,9 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 77,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 68% probability of exploitation within 30 days. CVSS v3 base score 9.1."
+        "priority_score": 85,
+        "priority_label": "Emergency out-of-band",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 99% probability of exploitation within 30 days. CVSS v3 base score 9.1."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce"
@@ -90,22 +33,22 @@
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running JetBrains TeamCity",
-        "when": "2026-12-10",
-        "technology": "JetBrains TeamCity",
-        "upgrade_action": "Apply current vendor patches for JetBrains TeamCity per the advisory (CISA remediation due date: 2026-12-13)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 68% within 30 days; critical severity means full compromise is likely if reached."
+        "what_impacted": "Systems running Vercel Next.js",
+        "when": "2026-12-16",
+        "technology": "Vercel Next.js",
+        "upgrade_action": "Apply current vendor patches for Vercel Next.js per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 99% within 30 days; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
         "cvss_score": 9.1,
         "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.685
+        "priority_label": "Emergency out-of-band",
+        "epss_score": 0.9922
       },
       "impact": {
-        "affected_versions": "JetBrains TeamCity (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all JetBrains TeamCity installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Vercel Next.js (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Vercel Next.js installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -114,114 +57,57 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-105519",
-      "title": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
-      "vendor": "Microsoft",
-      "product": "Windows",
-      "description": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
-      "date_added_to_kev": "2026-12-10",
-      "action_due_date": "2026-12-13",
+      "cve_id": "CVE-2022-0342",
+      "title": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+      "vendor": "Zyxel",
+      "product": "Multiple Firewalls",
+      "description": "Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administrative access to an affected device.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
-        "cvss_v3_score": 8.1,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "High"
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
       },
       "exploitation": {
         "is_kev": true,
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 74,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 88% probability of exploitation within 30 days. CVSS v3 base score 8.1."
+        "priority_score": 84,
+        "priority_label": "Emergency out-of-band",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 95% probability of exploitation within 30 days. CVSS v3 base score 9.8."
       },
       "vulnerability_class_tags": [
+        "network edge",
         "unauthenticated rce",
-        "identity",
-        "endpoint"
+        "identity"
       ],
       "impact_type": null,
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Microsoft Windows",
-        "when": "2026-12-10",
-        "technology": "Microsoft Windows",
-        "upgrade_action": "Apply current vendor patches for Microsoft Windows per the advisory (CISA remediation due date: 2026-12-13)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 88% within 30 days."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 8.1,
-        "cvss_rating": "High",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.8794
-      },
-      "impact": {
-        "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Microsoft Windows installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-136716",
-      "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
-      "vendor": "Drupal",
-      "product": "Core",
-      "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.",
-      "date_added_to_kev": "2026-11-27",
-      "action_due_date": "2026-11-30",
-      "severity": {
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 74,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 55% probability of exploitation within 30 days. CVSS v3 base score 9.8."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Drupal Core",
-        "when": "2026-11-27",
-        "technology": "Drupal Core",
-        "upgrade_action": "Apply current vendor patches for Drupal Core per the advisory (CISA remediation due date: 2026-11-30)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 55% within 30 days; critical severity means full compromise is likely if reached."
+        "what_impacted": "Systems running Zyxel Multiple Firewalls",
+        "when": "2026-12-16",
+        "technology": "Zyxel Multiple Firewalls",
+        "upgrade_action": "Apply current vendor patches for Zyxel Multiple Firewalls per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 95% within 30 days; critical severity means full compromise is likely if reached; edge/network devices are internet-facing and a top initial-access vector."
       },
       "badges": {
         "active_exploitation": true,
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.5534
+        "priority_label": "Emergency out-of-band",
+        "epss_score": 0.9487
       },
       "impact": {
-        "affected_versions": "Drupal Core (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Drupal Core installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Zyxel Multiple Firewalls (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Identify all internet-facing Zyxel Multiple Firewalls devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
       },
       "sources": [
         {
@@ -230,237 +116,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-61500",
-      "title": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
-      "vendor": "Rejetto",
-      "product": "HTTP File Server (HFS)",
-      "description": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.",
-      "date_added_to_kev": "2026-11-30",
-      "action_due_date": "2026-12-03",
-      "severity": {
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 73,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 53% probability of exploitation within 30 days. CVSS v3 base score 9.8."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Rejetto HTTP File Server (HFS)",
-        "when": "2026-11-30",
-        "technology": "Rejetto HTTP File Server (HFS)",
-        "upgrade_action": "Apply current vendor patches for Rejetto HTTP File Server (HFS) per the advisory (CISA remediation due date: 2026-12-03)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 53% within 30 days; critical severity means full compromise is likely if reached."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 9.8,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.5325
-      },
-      "impact": {
-        "affected_versions": "Rejetto HTTP File Server (HFS) (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Rejetto HTTP File Server (HFS) installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-80325",
-      "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
-      "vendor": "Ping Identity",
-      "product": "PingIDM",
-      "description": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.",
-      "date_added_to_kev": "2026-12-04",
-      "action_due_date": "2026-12-07",
-      "severity": {
-        "cvss_v3_score": 9.9,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 68,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 32% probability of exploitation within 30 days. CVSS v3 base score 9.9."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "identity"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Ping Identity PingIDM",
-        "when": "2026-12-04",
-        "technology": "Ping Identity PingIDM",
-        "upgrade_action": "Apply current vendor patches for Ping Identity PingIDM per the advisory (CISA remediation due date: 2026-12-07)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 32% within 30 days; critical severity means full compromise is likely if reached."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 9.9,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.3244
-      },
-      "impact": {
-        "affected_versions": "Ping Identity PingIDM (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Ping Identity PingIDM installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-133469",
-      "title": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
-      "vendor": "Vates",
-      "product": "Xen Orchestra",
-      "description": "Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.",
-      "date_added_to_kev": "2026-11-25",
-      "action_due_date": "2026-11-28",
-      "severity": {
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 68,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 33% probability of exploitation within 30 days. CVSS v3 base score 9.8."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "identity"
-      ],
-      "impact_type": "Authentication Bypass",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Vates Xen Orchestra",
-        "when": "2026-11-25",
-        "technology": "Vates Xen Orchestra",
-        "upgrade_action": "Apply current vendor patches for Vates Xen Orchestra per the advisory (CISA remediation due date: 2026-11-28)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 33% within 30 days; critical severity means full compromise is likely if reached."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 9.8,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.3332
-      },
-      "impact": {
-        "affected_versions": "Vates Xen Orchestra (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Vates Xen Orchestra installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-145693",
-      "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
-      "vendor": "Microsoft",
-      "product": "Exchange Server",
-      "description": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
-      "date_added_to_kev": "2026-12-07",
-      "action_due_date": "2026-12-10",
-      "severity": {
-        "cvss_v3_score": 9.3,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 66,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 24% probability of exploitation within 30 days. CVSS v3 base score 9.3."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Cross-Site Scripting",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Microsoft Exchange Server",
-        "when": "2026-12-07",
-        "technology": "Microsoft Exchange Server",
-        "upgrade_action": "Apply current vendor patches for Microsoft Exchange Server per the advisory (CISA remediation due date: 2026-12-10)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 9.3,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.2379
-      },
-      "impact": {
-        "affected_versions": "Microsoft Exchange Server (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Microsoft Exchange Server installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0342"
         }
       ]
     },
@@ -482,9 +138,9 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 65,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 21% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+        "priority_score": 81,
+        "priority_label": "Emergency out-of-band",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 85% probability of exploitation within 30 days. CVSS v3 base score 9.8."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce",
@@ -498,14 +154,14 @@
         "when": "2026-12-15",
         "technology": "Broadcom VMware vCenter Server",
         "upgrade_action": "Apply current vendor patches for Broadcom VMware vCenter Server per the advisory (CISA remediation due date: 2026-12-18)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 85% within 30 days; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.2071
+        "priority_label": "Emergency out-of-band",
+        "epss_score": 0.8524
       },
       "impact": {
         "affected_versions": "Broadcom VMware vCenter Server (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -523,131 +179,16 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-145717",
-      "title": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
-      "vendor": "F5",
-      "product": "BIG-IP APM",
-      "description": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
-      "date_added_to_kev": "2026-12-09",
-      "action_due_date": "2026-12-12",
+      "cve_id": "CVE-2025-4123",
+      "title": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+      "vendor": "Grafana",
+      "product": "Grafana",
+      "description": "Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user\u2019s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized reading of resources.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-30",
       "severity": {
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 63,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 12% probability of exploitation within 30 days. CVSS v3 base score 9.8."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running F5 BIG-IP APM",
-        "when": "2026-12-09",
-        "technology": "F5 BIG-IP APM",
-        "upgrade_action": "Apply current vendor patches for F5 BIG-IP APM per the advisory (CISA remediation due date: 2026-12-12)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 9.8,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.1246
-      },
-      "impact": {
-        "affected_versions": "F5 BIG-IP APM (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all F5 BIG-IP APM installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-139934",
-      "title": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
-      "vendor": "Microsoft",
-      "product": "Azure API Management (APIM)",
-      "description": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
-      "date_added_to_kev": "2026-12-04",
-      "action_due_date": "2026-12-07",
-      "severity": {
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 63,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 12% probability of exploitation within 30 days. CVSS v3 base score 9.8."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "cloud"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Microsoft Azure API Management (APIM)",
-        "when": "2026-12-04",
-        "technology": "Microsoft Azure API Management (APIM)",
-        "upgrade_action": "Apply current vendor patches for Microsoft Azure API Management (APIM) per the advisory (CISA remediation due date: 2026-12-07)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 9.8,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.1168
-      },
-      "impact": {
-        "affected_versions": "Microsoft Azure API Management (APIM) (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Microsoft Azure API Management (APIM) installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-120705",
-      "title": "OSGeo GeoServer XML Injection Vulnerability",
-      "vendor": "OSGeo",
-      "product": "GeoServer",
-      "description": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
-      "date_added_to_kev": "2026-11-27",
-      "action_due_date": "2026-11-30",
-      "severity": {
-        "cvss_v3_score": 8.6,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+        "cvss_v3_score": 7.6,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:L",
         "rating": "High"
       },
       "exploitation": {
@@ -655,148 +196,34 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 62,
+        "priority_score": 76,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 40% probability of exploitation within 30 days. CVSS v3 base score 8.6."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running OSGeo GeoServer",
-        "when": "2026-11-27",
-        "technology": "OSGeo GeoServer (CVE-2026-129244)",
-        "upgrade_action": "Apply current vendor patches for OSGeo GeoServer per the advisory (CISA remediation due date: 2026-11-30)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 40% within 30 days."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 8.6,
-        "cvss_rating": "High",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.4019
-      },
-      "impact": {
-        "affected_versions": "OSGeo GeoServer (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all OSGeo GeoServer installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-129243",
-      "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
-      "vendor": "OSGeo",
-      "product": "GeoServer",
-      "description": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.",
-      "date_added_to_kev": "2026-11-27",
-      "action_due_date": "2026-11-30",
-      "severity": {
-        "cvss_v3_score": 8.6,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L",
-        "rating": "High"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 62,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 39% probability of exploitation within 30 days. CVSS v3 base score 8.6."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running OSGeo GeoServer",
-        "when": "2026-11-27",
-        "technology": "OSGeo GeoServer (CVE-2026-129244)",
-        "upgrade_action": "Apply current vendor patches for OSGeo GeoServer per the advisory (CISA remediation due date: 2026-11-30)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 39% within 30 days."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 8.6,
-        "cvss_rating": "High",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.3851
-      },
-      "impact": {
-        "affected_versions": "OSGeo GeoServer (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all OSGeo GeoServer installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-142119",
-      "title": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
-      "vendor": "ONLYOFFICE",
-      "product": "Workspace",
-      "description": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
-      "date_added_to_kev": "2026-12-15",
-      "action_due_date": "2026-12-18",
-      "severity": {
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 61,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 6% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 97% probability of exploitation within 30 days. CVSS v3 base score 7.6."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce",
-        "identity"
+        "web application"
       ],
-      "impact_type": null,
+      "impact_type": "Remote Code Execution",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running ONLYOFFICE Workspace",
-        "when": "2026-12-15",
-        "technology": "ONLYOFFICE Workspace",
-        "upgrade_action": "Apply current vendor patches for ONLYOFFICE Workspace per the advisory (CISA remediation due date: 2026-12-18)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+        "what_impacted": "Systems running Grafana",
+        "when": "2026-12-16",
+        "technology": "Grafana",
+        "upgrade_action": "Apply current vendor patches for Grafana per the advisory (CISA remediation due date: 2026-12-30)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 97% within 30 days."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 9.8,
-        "cvss_rating": "Critical",
+        "cvss_score": 7.6,
+        "cvss_rating": "High",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0586
+        "epss_score": 0.974
       },
       "impact": {
-        "affected_versions": "ONLYOFFICE Workspace (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all ONLYOFFICE Workspace installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Grafana (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Grafana installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -805,7 +232,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123"
         }
       ]
     },
@@ -827,9 +254,9 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 61,
+        "priority_score": 74,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 5% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 56% probability of exploitation within 30 days. CVSS v3 base score 9.8."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce"
@@ -842,14 +269,14 @@
         "when": "2026-12-11",
         "technology": "Vite",
         "upgrade_action": "Apply current vendor patches for Vite per the advisory (CISA remediation due date: 2026-12-14)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 56% within 30 days; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0478
+        "epss_score": 0.5638
       },
       "impact": {
         "affected_versions": "Vite (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -867,13 +294,129 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-147577",
-      "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
-      "vendor": "Fortinet",
-      "product": "FortiAnalyzer and FortiManager",
-      "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
-      "date_added_to_kev": "2026-12-10",
-      "action_due_date": "2026-12-13",
+      "cve_id": "CVE-2026-145705",
+      "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "description": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 7.5,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "rating": "High"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 71,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 77% probability of exploitation within 30 days. CVSS v3 base score 7.5."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "endpoint"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Microsoft Windows",
+        "when": "2026-12-16",
+        "technology": "Microsoft Windows",
+        "upgrade_action": "Apply current vendor patches for Microsoft Windows per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 77% within 30 days."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 7.5,
+        "cvss_rating": "High",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.7691
+      },
+      "impact": {
+        "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Microsoft Windows installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-142119",
+      "title": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+      "vendor": "ONLYOFFICE",
+      "product": "Workspace",
+      "description": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
+      "date_added_to_kev": "2026-12-15",
+      "action_due_date": "2026-12-18",
+      "severity": {
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 67,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 26% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running ONLYOFFICE Workspace",
+        "when": "2026-12-15",
+        "technology": "ONLYOFFICE Workspace",
+        "upgrade_action": "Apply current vendor patches for ONLYOFFICE Workspace per the advisory (CISA remediation due date: 2026-12-18)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 9.8,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.2646
+      },
+      "impact": {
+        "affected_versions": "ONLYOFFICE Workspace (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all ONLYOFFICE Workspace installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-38474",
+      "title": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+      "vendor": "Apache",
+      "product": "HTTP Server",
+      "description": "Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server\u2019s rewrite rules and configuration.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
         "cvss_v3_score": 9.8,
         "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
@@ -886,20 +429,19 @@
       "priority": {
         "priority_score": 61,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 4% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 9.8."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "identity"
+        "unauthenticated rce"
       ],
-      "impact_type": null,
+      "impact_type": "Remote Code Execution",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Fortinet FortiAnalyzer and FortiManager",
-        "when": "2026-12-10",
-        "technology": "Fortinet FortiAnalyzer and FortiManager",
-        "upgrade_action": "Apply current vendor patches for Fortinet FortiAnalyzer and FortiManager per the advisory (CISA remediation due date: 2026-12-13)",
+        "what_impacted": "Systems running Apache HTTP Server",
+        "when": "2026-12-16",
+        "technology": "Apache HTTP Server",
+        "upgrade_action": "Apply current vendor patches for Apache HTTP Server per the advisory (CISA remediation due date: 2026-12-19)",
         "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
       },
       "badges": {
@@ -907,11 +449,11 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.04
+        "epss_score": 0.0246
       },
       "impact": {
-        "affected_versions": "Fortinet FortiAnalyzer and FortiManager (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Fortinet FortiAnalyzer and FortiManager installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Apache HTTP Server (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Apache HTTP Server installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -920,18 +462,305 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-103406",
-      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
-      "vendor": "Hewlett Packard Enterprise (HPE)",
-      "product": "Juniper Session Smart Conductor and Session Smart Router",
-      "description": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.",
-      "date_added_to_kev": "2026-11-25",
-      "action_due_date": "2026-11-28",
+      "cve_id": "CVE-2026-142383",
+      "title": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "description": "Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 61,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity"
+      ],
+      "impact_type": "Authentication Bypass",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Fortinet FortiWeb",
+        "when": "2026-12-16",
+        "technology": "Fortinet FortiWeb",
+        "upgrade_action": "Apply current vendor patches for Fortinet FortiWeb per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 9.8,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0247
+      },
+      "impact": {
+        "affected_versions": "Fortinet FortiWeb (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Fortinet FortiWeb installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-3157",
+      "title": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "vendor": "Google",
+      "product": "Chromium",
+      "description": "Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-30",
+      "severity": {
+        "cvss_v3_score": 9.6,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 9.6."
+      },
+      "vulnerability_class_tags": [
+        "network edge"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Google Chromium",
+        "when": "2026-12-16",
+        "technology": "Google Chromium",
+        "upgrade_action": "Apply current vendor patches for Google Chromium per the advisory (CISA remediation due date: 2026-12-30)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached; edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 9.6,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0086
+      },
+      "impact": {
+        "affected_versions": "Google Chromium (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Identify all internet-facing Google Chromium devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-120017",
+      "title": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "description": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 10.0,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS v3 base score 10.0."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity"
+      ],
+      "impact_type": "Authentication Bypass",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running SAP NetWeaver AS ABAP and ABAP Platform",
+        "when": "2026-12-16",
+        "technology": "SAP NetWeaver AS ABAP and ABAP Platform",
+        "upgrade_action": "Apply current vendor patches for SAP NetWeaver AS ABAP and ABAP Platform per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 10.0,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0044
+      },
+      "impact": {
+        "affected_versions": "SAP NetWeaver AS ABAP and ABAP Platform (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all SAP NetWeaver AS ABAP and ABAP Platform installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-86934",
+      "title": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+      "vendor": "Claris",
+      "product": "FileMaker Server",
+      "description": "Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 9.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS v3 base score 9.1."
+      },
+      "vulnerability_class_tags": [
+        "general"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Claris FileMaker Server",
+        "when": "2026-12-16",
+        "technology": "Claris FileMaker Server",
+        "upgrade_action": "Apply current vendor patches for Claris FileMaker Server per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 9.1,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0032
+      },
+      "impact": {
+        "affected_versions": "Claris FileMaker Server (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Claris FileMaker Server installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-58072",
+      "title": "Veeam Service Provider Console Path Traversal Vulnerability",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "description": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 9.9,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS v3 base score 9.9."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Veeam Service Provider Console",
+        "when": "2026-12-16",
+        "technology": "Veeam Service Provider Console",
+        "upgrade_action": "Apply current vendor patches for Veeam Service Provider Console per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 9.9,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0047
+      },
+      "impact": {
+        "affected_versions": "Veeam Service Provider Console (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Veeam Service Provider Console installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-58073",
+      "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "description": "Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent\u2019s credentials.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
         "cvss_v3_score": 9.8,
         "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
@@ -944,31 +773,32 @@
       "priority": {
         "priority_score": 60,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS v3 base score 9.8."
       },
       "vulnerability_class_tags": [
-        "network edge"
+        "unauthenticated rce",
+        "identity"
       ],
-      "impact_type": null,
+      "impact_type": "Authentication Bypass",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
-        "when": "2026-11-25",
-        "technology": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
-        "upgrade_action": "Apply current vendor patches for Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router per the advisory (CISA remediation due date: 2026-11-28)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached; edge/network devices are internet-facing and a top initial-access vector."
+        "what_impacted": "Credentials",
+        "when": "2026-12-16",
+        "technology": "Veeam Service Provider Console",
+        "upgrade_action": "Apply current vendor patches for Veeam Service Provider Console per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0182
+        "epss_score": 0.0032
       },
       "impact": {
-        "affected_versions": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Identify all internet-facing Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
+        "affected_versions": "Veeam Service Provider Console (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Veeam Service Provider Console installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -977,55 +807,55 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-80326",
-      "title": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
-      "vendor": "Ping Identity",
-      "product": "PingIDM",
-      "description": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
-      "date_added_to_kev": "2026-12-04",
-      "action_due_date": "2026-12-07",
+      "cve_id": "CVE-2026-41225",
+      "title": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+      "vendor": "F5",
+      "product": "BIG-IP",
+      "description": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
-        "cvss_v3_score": 8.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "High"
+        "cvss_v3_score": 9.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+        "rating": "Critical"
       },
       "exploitation": {
         "is_kev": true,
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 53,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 3% probability of exploitation within 30 days. CVSS v3 base score 8.8."
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS v3 base score 9.1."
       },
       "vulnerability_class_tags": [
-        "identity"
+        "general"
       ],
       "impact_type": null,
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Ping Identity PingIDM",
-        "when": "2026-12-04",
-        "technology": "Ping Identity PingIDM",
-        "upgrade_action": "Apply current vendor patches for Ping Identity PingIDM per the advisory (CISA remediation due date: 2026-12-07)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+        "what_impacted": "Systems running F5 BIG-IP",
+        "when": "2026-12-16",
+        "technology": "F5 BIG-IP",
+        "upgrade_action": "Apply current vendor patches for F5 BIG-IP per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 8.8,
-        "cvss_rating": "High",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.0253
+        "cvss_score": 9.1,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0037
       },
       "impact": {
-        "affected_versions": "Ping Identity PingIDM (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Ping Identity PingIDM installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "F5 BIG-IP (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all F5 BIG-IP installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1034,55 +864,55 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-87887",
-      "title": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
-      "vendor": "Acronis",
-      "product": "Acronis Backup",
-      "description": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
-      "date_added_to_kev": "2026-12-03",
-      "action_due_date": "2026-12-17",
+      "cve_id": "CVE-2025-46337",
+      "title": "ADOdb SQL Injection Vulnerability",
+      "vendor": "ADOdb",
+      "product": "ADOdb",
+      "description": "ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
-        "cvss_v3_score": 7.5,
-        "cvss_v3_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "rating": "High"
+        "cvss_v3_score": 10.0,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:L",
+        "rating": "Critical"
       },
       "exploitation": {
         "is_kev": true,
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 53,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 5% probability of exploitation within 30 days. CVSS v3 base score 7.5."
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 10.0."
       },
       "vulnerability_class_tags": [
-        "general"
+        "web application"
       ],
-      "impact_type": "Information Disclosure",
+      "impact_type": "SQL Injection",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Acronis Backup",
-        "when": "2026-12-03",
-        "technology": "Acronis Backup",
-        "upgrade_action": "Apply current vendor patches for Acronis Backup per the advisory (CISA remediation due date: 2026-12-17)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+        "what_impacted": "Systems running ADOdb",
+        "when": "2026-12-16",
+        "technology": "ADOdb",
+        "upgrade_action": "Apply current vendor patches for ADOdb per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 7.5,
-        "cvss_rating": "High",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.0483
+        "cvss_score": 10.0,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0077
       },
       "impact": {
-        "affected_versions": "Acronis Backup (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Acronis Backup installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "ADOdb (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all ADOdb installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1091,21 +921,79 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-0342",
-      "title": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
-      "vendor": "Palo Alto Networks",
-      "product": "PAN-OS",
-      "description": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
-      "date_added_to_kev": "2026-12-10",
-      "action_due_date": "2026-12-24",
+      "cve_id": "CVE-2026-131524",
+      "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+      "vendor": "Cisco",
+      "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+      "description": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 10.0,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). CVSS v3 base score 10.0."
+      },
+      "vulnerability_class_tags": [
+        "network edge",
+        "unauthenticated rce"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+        "when": "2026-12-16",
+        "technology": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+        "upgrade_action": "Apply current vendor patches for Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached; edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 10.0,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Identify all internet-facing Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-32793",
+      "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "description": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
         "cvss_v3_score": 7.5,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
         "rating": "High"
       },
       "exploitation": {
@@ -1115,34 +1003,31 @@
       "priority": {
         "priority_score": 52,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 7.5."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 7.5."
       },
       "vulnerability_class_tags": [
-        "network edge",
-        "unauthenticated rce",
-        "identity",
-        "denial of service"
+        "endpoint"
       ],
-      "impact_type": "Denial of Service",
+      "impact_type": null,
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Palo Alto Networks PAN-OS",
-        "when": "2026-12-10",
-        "technology": "Palo Alto Networks PAN-OS",
-        "upgrade_action": "Apply current vendor patches for Palo Alto Networks PAN-OS per the advisory (CISA remediation due date: 2026-12-24)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; edge/network devices are internet-facing and a top initial-access vector."
+        "what_impacted": "Systems running Apple Multiple Products",
+        "when": "2026-12-16",
+        "technology": "Apple Multiple Products",
+        "upgrade_action": "Apply current vendor patches for Apple Multiple Products per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
       },
       "badges": {
         "active_exploitation": true,
         "cvss_score": 7.5,
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.0161
+        "epss_score": 0.0119
       },
       "impact": {
-        "affected_versions": "Palo Alto Networks PAN-OS (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Identify all internet-facing Palo Alto Networks PAN-OS devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
+        "affected_versions": "Apple Multiple Products (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Apple Multiple Products installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1151,21 +1036,21 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-52910",
-      "title": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
-      "vendor": "Linux",
-      "product": "Kernel",
-      "description": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
-      "date_added_to_kev": "2026-12-09",
-      "action_due_date": "2026-12-12",
+      "cve_id": "CVE-2022-26771",
+      "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "description": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
         "cvss_v3_score": 7.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_v3_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
         "rating": "High"
       },
       "exploitation": {
@@ -1180,14 +1065,14 @@
       "vulnerability_class_tags": [
         "general"
       ],
-      "impact_type": null,
+      "impact_type": "Remote Code Execution",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Linux Kernel",
-        "when": "2026-12-09",
-        "technology": "Linux Kernel",
-        "upgrade_action": "Apply current vendor patches for Linux Kernel per the advisory (CISA remediation due date: 2026-12-12)",
+        "what_impacted": "Systems running Apple Multiple Products",
+        "when": "2026-12-16",
+        "technology": "Apple Multiple Products",
+        "upgrade_action": "Apply current vendor patches for Apple Multiple Products per the advisory (CISA remediation due date: 2026-12-19)",
         "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
       },
       "badges": {
@@ -1195,11 +1080,11 @@
         "cvss_score": 7.8,
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.0066
+        "epss_score": 0.011
       },
       "impact": {
-        "affected_versions": "Linux Kernel (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Linux Kernel installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Apple Multiple Products (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Apple Multiple Products installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1208,79 +1093,21 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-131530",
-      "title": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
-      "vendor": "Cisco",
-      "product": "Secure Email Gateway",
-      "description": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.",
-      "date_added_to_kev": "2026-12-09",
-      "action_due_date": "2026-12-12",
+      "cve_id": "CVE-2025-54249",
+      "title": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+      "vendor": "Adobe",
+      "product": "Experience Manager",
+      "description": "Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-30",
       "severity": {
         "cvss_v3_score": 6.5,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-        "rating": "Medium"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 47,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 10% probability of exploitation within 30 days. CVSS v3 base score 6.5."
-      },
-      "vulnerability_class_tags": [
-        "network edge",
-        "unauthenticated rce"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Cisco Secure Email Gateway",
-        "when": "2026-12-09",
-        "technology": "Cisco Secure Email Gateway",
-        "upgrade_action": "Apply current vendor patches for Cisco Secure Email Gateway per the advisory (CISA remediation due date: 2026-12-12)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; edge/network devices are internet-facing and a top initial-access vector."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 6.5,
-        "cvss_rating": "Medium",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.0997
-      },
-      "impact": {
-        "affected_versions": "Cisco Secure Email Gateway (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Identify all internet-facing Cisco Secure Email Gateway devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-144435",
-      "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
-      "vendor": "F5",
-      "product": "AI Guardrails and Red Team",
-      "description": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
-      "date_added_to_kev": "2026-12-09",
-      "action_due_date": "2026-12-23",
-      "severity": {
-        "cvss_v3_score": 6.5,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N",
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
         "rating": "Medium"
       },
       "exploitation": {
@@ -1290,7 +1117,7 @@
       "priority": {
         "priority_score": 46,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 5% probability of exploitation within 30 days. CVSS v3 base score 6.5."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 6.5."
       },
       "vulnerability_class_tags": [
         "general"
@@ -1299,10 +1126,10 @@
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running F5 AI Guardrails and Red Team",
-        "when": "2026-12-09",
-        "technology": "F5 AI Guardrails and Red Team",
-        "upgrade_action": "Apply current vendor patches for F5 AI Guardrails and Red Team per the advisory (CISA remediation due date: 2026-12-23)",
+        "what_impacted": "Systems running Adobe Experience Manager",
+        "when": "2026-12-16",
+        "technology": "Adobe Experience Manager",
+        "upgrade_action": "Apply current vendor patches for Adobe Experience Manager per the advisory (CISA remediation due date: 2026-12-30)",
         "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
       },
       "badges": {
@@ -1310,11 +1137,11 @@
         "cvss_score": 6.5,
         "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.051
+        "epss_score": 0.0225
       },
       "impact": {
-        "affected_versions": "F5 AI Guardrails and Red Team (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all F5 AI Guardrails and Red Team installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Adobe Experience Manager (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Adobe Experience Manager installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1323,18 +1150,76 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-125160",
-      "title": "TYPO3 CMS Information Disclosure Vulnerability",
-      "vendor": "TYPO3",
-      "product": "TYPO3 CMS",
-      "description": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.",
-      "date_added_to_kev": "2026-11-30",
-      "action_due_date": "2026-12-14",
+      "cve_id": "CVE-2025-4388",
+      "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "description": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the Marketplace App Manager component that could allow an unauthenticated remote attacker to inject JavaScript that executes in a user\u2019s browser.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 6.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Medium"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 46,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 4% probability of exploitation within 30 days. CVSS v3 base score 6.1."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "web application"
+      ],
+      "impact_type": "Cross-Site Scripting",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Liferay Portal and DXP",
+        "when": "2026-12-16",
+        "technology": "Liferay Portal and DXP",
+        "upgrade_action": "Apply current vendor patches for Liferay Portal and DXP per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 6.1,
+        "cvss_rating": "Medium",
+        "priority_label": "Expedited cycle",
+        "epss_score": 0.0389
+      },
+      "impact": {
+        "affected_versions": "Liferay Portal and DXP (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Liferay Portal and DXP installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-37152",
+      "title": "Argo Project Argo CD Improper Authentication Vulnerability",
+      "vendor": "Argo Project",
+      "product": "Argo CD",
+      "description": "Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
       "severity": {
         "cvss_v3_score": 5.3,
         "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
@@ -1345,9 +1230,125 @@
         "known_ransomware_use": false
       },
       "priority": {
+        "priority_score": 46,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 5.3."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity",
+        "endpoint"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Argo Project Argo CD",
+        "when": "2026-12-16",
+        "technology": "Argo Project Argo CD",
+        "upgrade_action": "Apply current vendor patches for Argo Project Argo CD per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 5.3,
+        "cvss_rating": "Medium",
+        "priority_label": "Expedited cycle",
+        "epss_score": 0.0235
+      },
+      "impact": {
+        "affected_versions": "Argo Project Argo CD (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Argo Project Argo CD installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37152"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-45648",
+      "title": "Apache Tomcat Improper Input Validation Vulnerability",
+      "vendor": "Apache",
+      "product": "Tomcat",
+      "description": "Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple requests, potentially enabling HTTP request smuggling when Tomcat is deployed behind a reverse proxy.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 5.3,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "rating": "Medium"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 46,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 6% probability of exploitation within 30 days. CVSS v3 base score 5.3."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Apache Tomcat",
+        "when": "2026-12-16",
+        "technology": "Apache Tomcat",
+        "upgrade_action": "Apply current vendor patches for Apache Tomcat per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 5.3,
+        "cvss_rating": "Medium",
+        "priority_label": "Expedited cycle",
+        "epss_score": 0.0588
+      },
+      "impact": {
+        "affected_versions": "Apache Tomcat (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Apache Tomcat installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-45648"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-4576",
+      "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "description": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry\u2019s cover image caption. The script could execute in a user\u2019s browser.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_v3_score": 6.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Medium"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
         "priority_score": 45,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 5.3."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 6.1."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce",
@@ -1357,22 +1358,22 @@
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running TYPO3 CMS",
-        "when": "2026-11-30",
-        "technology": "TYPO3 CMS",
-        "upgrade_action": "Apply current vendor patches for TYPO3 CMS per the advisory (CISA remediation due date: 2026-12-14)",
+        "what_impacted": "Systems running Liferay Portal and DXP",
+        "when": "2026-12-16",
+        "technology": "Liferay Portal and DXP",
+        "upgrade_action": "Apply current vendor patches for Liferay Portal and DXP per the advisory (CISA remediation due date: 2026-12-19)",
         "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 5.3,
+        "cvss_score": 6.1,
         "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.0092
+        "epss_score": 0.0065
       },
       "impact": {
-        "affected_versions": "TYPO3 CMS (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all TYPO3 CMS installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Liferay Portal and DXP (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Liferay Portal and DXP installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1381,31 +1382,31 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-23871",
-      "title": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
-      "vendor": "Meta Platforms",
-      "product": "WhatsApp",
-      "description": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
-      "date_added_to_kev": "2026-12-09",
-      "action_due_date": "2026-12-23",
+      "cve_id": "CVE-2024-25608",
+      "title": "Liferay Portal and DXP Open Redirect Vulnerability",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "description": "Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-30",
       "severity": {
-        "cvss_v3_score": 3.5,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N",
-        "rating": "Low"
+        "cvss_v3_score": 6.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Medium"
       },
       "exploitation": {
         "is_kev": true,
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 41,
+        "priority_score": 45,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 3% probability of exploitation within 30 days. CVSS v3 base score 3.5."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 6.1."
       },
       "vulnerability_class_tags": [
         "general"
@@ -1414,22 +1415,22 @@
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Meta Platforms WhatsApp",
-        "when": "2026-12-09",
-        "technology": "Meta Platforms WhatsApp",
-        "upgrade_action": "Apply current vendor patches for Meta Platforms WhatsApp per the advisory (CISA remediation due date: 2026-12-23)",
+        "what_impacted": "Systems running Liferay Portal and DXP",
+        "when": "2026-12-16",
+        "technology": "Liferay Portal and DXP",
+        "upgrade_action": "Apply current vendor patches for Liferay Portal and DXP per the advisory (CISA remediation due date: 2026-12-30)",
         "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
       },
       "badges": {
         "active_exploitation": true,
-        "cvss_score": 3.5,
-        "cvss_rating": "Low",
+        "cvss_score": 6.1,
+        "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.0266
+        "epss_score": 0.0097
       },
       "impact": {
-        "affected_versions": "Meta Platforms WhatsApp (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Meta Platforms WhatsApp installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Liferay Portal and DXP (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Liferay Portal and DXP installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1438,7 +1439,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608"
         }
       ]
     }
