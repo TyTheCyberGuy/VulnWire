@@ -1,7 +1,7 @@
 {
   "schema_version": "3.2",
-  "generated_at": "2026-12-17T18:53:25+00:00",
-  "source_run_id": "50130512296",
+  "generated_at": "2026-12-17T23:22:16+00:00",
+  "source_run_id": "50181865251",
   "categories": [
     "data_breaches",
     "ransomware",
@@ -18,7 +18,7 @@
     "SecurityWeek": 8,
     "The Record": 2,
     "Ars Technica Security": 5,
-    "Security Affairs": 8,
+    "Security Affairs": 7,
     "Graham Cluley": 7,
     "Infosecurity Magazine": 9,
     "Schneier on Security": 3,
@@ -29,13 +29,13 @@
     "Tenable Research": 10,
     "Wiz Research": 9,
     "Unit 42 (Palo Alto)": 5,
-    "Cisco Talos": 7,
+    "Cisco Talos": 6,
     "Google Project Zero": 8,
     "Check Point Research": 10,
     "SentinelOne Labs": 3,
     "Qualys Blog": 8,
     "Microsoft MSRC": 0,
-    "Microsoft Security Blog": 4,
+    "Microsoft Security Blog": 5,
     "watchTowr Labs": 15,
     "Horizon3 Attack Research": 0,
     "ZDI Published Advisories": 15,
@@ -73,8 +73,301 @@
     "US-CERT Current Activity": 15,
     "US-CERT Analysis Reports": 8
   },
-  "item_count": 1178,
+  "item_count": 1194,
   "items": [
+    {
+      "id": "42f850387a0a",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Multiple Vulnerabilities in PHP Could Allow for Remote Code Execution",
+      "source": "CIS Advisories",
+      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-php-could-allow-for-remote-code-execution_2026-161",
+      "published": "2026-12-17T21:43:52+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "0c6ccb3ec762",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "How Project Hyenas found a missing reference in ksmbd",
+      "source": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
+      "published": "2026-12-17T21:07:16+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "03ae1b5cd947",
+      "type": "news",
+      "source_type": "news",
+      "title": "Booking.com warns of third-party breach exposing ID verification data",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+      "published": "2026-12-17T20:19:23+00:00",
+      "categories": [
+        "data_breaches"
+      ],
+      "w5h": {
+        "who_impacted": "Booking.com",
+        "what_impacted": "Personal Information",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Information Disclosure",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "2af7db19a087",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "CVE-2026-131524: Frequently asked questions about the Cisco Secure Firewall ASA and FTD VPN web server RCE vulnerability",
+      "source": "Tenable Research",
+      "url": "https://www.tenable.com/blog/cve-2026-131524-frequently-asked-questions-about-the-cisco-secure-firewall-asa-and-ftd-vpn-web",
+      "published": "2026-12-17T19:59:23+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Cisco ASA/IOS",
+        "when": "2026-12-17",
+        "technology": "Cisco ASA/IOS (CVE-2026-131524)",
+        "upgrade_action": "Patch/upgrade Cisco ASA/IOS \u2014 affected: 9.16 and earlier",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached; edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 10.0,
+        "cvss_rating": "Critical",
+        "priority_label": "Emergency out-of-band",
+        "epss_score": 0.8686
+      },
+      "impact": {
+        "affected_versions": "9.16 and earlier",
+        "how_to_check": "Identify all internet-facing Cisco ASA/IOS devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
+      },
+      "cve_ids": [
+        "CVE-2026-131524",
+        "CVE-2026-131525",
+        "CVE-2026-131526",
+        "CVE-2026-131527",
+        "CVE-2026-131529",
+        "CVE-2026-20349",
+        "CVE-2026-76418",
+        "CVE-2025-20333",
+        "CVE-2025-20362"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "abc6c2fe5d52",
+      "type": "news",
+      "source_type": "news",
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "published": "2026-12-17T19:48:21+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Patch/upgrade affected systems \u2014 affected: Version 26.15.1",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Version 26.15.1",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "06bbc34dee48",
+      "type": "news",
+      "source_type": "news",
+      "title": "Spyware maker Candiru developed zero-click exploit targeting WeChat users, researchers say",
+      "source": "The Record",
+      "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat",
+      "published": "2026-12-17T19:33:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "2dd4c3192c33",
+      "type": "news",
+      "source_type": "news",
+      "title": "Redis suffers security breach exposing customer database backups",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+      "published": "2026-12-17T19:24:00+00:00",
+      "categories": [
+        "data_breaches"
+      ],
+      "w5h": {
+        "who_impacted": "Redis",
+        "what_impacted": "Customer Data",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Information Disclosure",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "dc804eb1f524",
+      "type": "news",
+      "source_type": "news",
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "published": "2026-12-17T18:55:47+00:00",
+      "categories": [
+        "vulnerabilities",
+        "financial_services"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
     {
       "id": "1f016bd4d8b2",
       "type": "news",
@@ -1188,6 +1481,47 @@
       "first_seen": "2026-12-17T12:22:38+00:00"
     },
     {
+      "id": "608a7b5f5d69",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "ransomware",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-133146)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": "Emergency out-of-band",
+        "epss_score": 0.0115
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-133146",
+        "CVE-2026-151754",
+        "CVE-2026-154269"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
       "id": "5947cea23992",
       "type": "news",
       "source_type": "gov_advisory",
@@ -1567,7 +1901,7 @@
         "who_impacted": "Not specified in source reporting",
         "what_impacted": "See source reporting",
         "when": "2026-12-17",
-        "technology": "Not specified in source reporting (CVE-2026-1234)",
+        "technology": "Not specified in source reporting (CVE-2026-155310)",
         "upgrade_action": "Review the source advisory for remediation guidance",
         "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
       },
@@ -1578,15 +1912,15 @@
         "cvss_score": 3.1,
         "cvss_rating": "Low",
         "priority_label": null,
-        "epss_score": 0.0036
+        "epss_score": null
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
         "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
       },
       "cve_ids": [
-        "CVE-2026-1234",
-        "CVE-2026-12345"
+        "CVE-2026-155310",
+        "CVE-2026-155311"
       ],
       "first_seen": "2026-12-17T18:53:25+00:00"
     },
@@ -2560,6 +2894,340 @@
       "first_seen": "2026-12-17T12:22:38+00:00"
     },
     {
+      "id": "e2e71c2d9d20",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1284: VMware Workstation vmware-authd Use of Untrusted Environment Variable Local Privilege Escalation Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1284/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running VMware ESXi/vCenter",
+        "when": "2026-12-17",
+        "technology": "VMware ESXi/vCenter (CVE-2026-149561)",
+        "upgrade_action": "Apply current vendor patches for VMware ESXi/vCenter per the advisory",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Privilege Escalation",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "VMware ESXi/vCenter (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all VMware ESXi/vCenter installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [
+        "CVE-2026-149561"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "02d7be999364",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1283: VMware Workstation vmware-authd Link Following Local Privilege Escalation Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1283/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running VMware ESXi/vCenter",
+        "when": "2026-12-17",
+        "technology": "VMware ESXi/vCenter (CVE-2026-149560)",
+        "upgrade_action": "Apply current vendor patches for VMware ESXi/vCenter per the advisory",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Privilege Escalation",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "VMware ESXi/vCenter (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all VMware ESXi/vCenter installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [
+        "CVE-2026-149560"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "b66d9906c370",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1282: VMware Workstation HGFS Link Following Local Privilege Escalation Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1282/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running VMware ESXi/vCenter",
+        "when": "2026-12-17",
+        "technology": "VMware ESXi/vCenter (CVE-2026-149559)",
+        "upgrade_action": "Apply current vendor patches for VMware ESXi/vCenter per the advisory",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Privilege Escalation",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "VMware ESXi/vCenter (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all VMware ESXi/vCenter installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [
+        "CVE-2026-149559"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "2cc806ceeb3c",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1281: Siemens SICAM FSI Manager Hard-Coded Credentials Authentication Bypass Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1281/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-121878)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Authentication Bypass",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0148
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-121878"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "2b533f2391cd",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1280: Apple macOS USD File Parsing Integer Overflow Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1280/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-132553)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0028
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-132553"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "c60f42f30a21",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1279: Apple macOS USD File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1279/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-132552)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0147
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-132552"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "cf95bb4669af",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1278: Apple macOS PTX File Parsing Numeric Conversion Error Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1278/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-132551)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0127
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-132551"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "9aaf3527f73e",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1277: Clam AntiVirus UPX pefromupx Heap-based Buffer Overflow Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1277/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-76430)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0059
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-76430"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
+      "id": "05b288d7b5ff",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1276: KeePassXC Browser Integration Incorrect Authorization Information Disclosure Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1276/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-126960)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Information Disclosure",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-126960"
+      ],
+      "first_seen": "2026-12-17T23:22:16+00:00"
+    },
+    {
       "id": "1677d0ba67f2",
       "type": "news",
       "source_type": "vendor_research",
@@ -2778,6 +3446,41 @@
       "first_seen": "2026-12-17T18:53:25+00:00"
     },
     {
+      "id": "7557e9caff37",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "AI Phishing in 2027: Four Predictions for Security Leaders",
+      "source": "Cofense",
+      "url": "https://cofense.com/blog/ai-phishing-in-2027-four-predictions-for-security-leaders",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "ransomware"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
       "id": "2d3477c9f09c",
       "type": "news",
       "source_type": "vendor_research",
@@ -2813,41 +3516,6 @@
       "cve_ids": [
         "CVE-2026-121879"
       ],
-      "first_seen": "2026-12-17T18:53:25+00:00"
-    },
-    {
-      "id": "7557e9caff37",
-      "type": "news",
-      "source_type": "vendor_research",
-      "title": "AI Phishing in 2027: Four Predictions for Security Leaders",
-      "source": "Cofense",
-      "url": "https://cofense.com/blog/ai-phishing-in-2027-four-predictions-for-security-leaders",
-      "published": "2026-12-17T06:00:00+00:00",
-      "categories": [
-        "ransomware"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-12-17",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
       "first_seen": "2026-12-17T18:53:25+00:00"
     },
     {
@@ -6947,6 +7615,48 @@
       "first_seen": "2026-12-16T01:55:15+00:00"
     },
     {
+      "id": "66f9073e55af",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Siemens WIBU CodeMeter Runtime",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+      "published": "2026-12-15T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials",
+        "when": "2026-12-15",
+        "technology": "Not specified in source reporting (CVE-2026-81572)",
+        "upgrade_action": "Patch/upgrade affected systems \u2014 affected: Version 8.40",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": 0.0036
+      },
+      "impact": {
+        "affected_versions": "Version 8.40",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-81572",
+        "CVE-2026-81573",
+        "CVE-2026-81574",
+        "CVE-2026-81575",
+        "CVE-2026-81576"
+      ],
+      "first_seen": "2026-12-16T01:55:15+00:00"
+    },
+    {
       "id": "964f2f499f7e",
       "type": "news",
       "source_type": "gov_advisory",
@@ -7151,48 +7861,6 @@
         "CVE-2026-6305",
         "CVE-2026-6306",
         "CVE-2026-6361"
-      ],
-      "first_seen": "2026-12-16T01:55:15+00:00"
-    },
-    {
-      "id": "66f9073e55af",
-      "type": "news",
-      "source_type": "gov_advisory",
-      "title": "Siemens WIBU CodeMeter Runtime",
-      "source": "CISA Advisories",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
-      "published": "2026-12-15T12:00:00+00:00",
-      "categories": [
-        "data_breaches",
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Credentials",
-        "when": "2026-12-15",
-        "technology": "Not specified in source reporting (CVE-2026-81572)",
-        "upgrade_action": "Patch/upgrade affected systems \u2014 affected: Version 8.40",
-        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
-      },
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": 3.1,
-        "cvss_rating": "Low",
-        "priority_label": null,
-        "epss_score": 0.0036
-      },
-      "impact": {
-        "affected_versions": "Version 8.40",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [
-        "CVE-2026-81572",
-        "CVE-2026-81573",
-        "CVE-2026-81574",
-        "CVE-2026-81575",
-        "CVE-2026-81576"
       ],
       "first_seen": "2026-12-16T01:55:15+00:00"
     },
@@ -37682,43 +38350,6 @@
       "first_seen": "2026-11-27T17:51:46+00:00"
     },
     {
-      "id": "135a5428247c",
-      "type": "news",
-      "source_type": "news",
-      "title": "Drupal Warns of New Critical Flaw Exploited in the Wild",
-      "source": "Security Affairs",
-      "url": "https://securityaffairs.com/204085/security/drupal-warns-of-new-critical-flaw-exploited-in-the-wild.html",
-      "published": "2026-11-26T19:45:57+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting (CVE-2026-136716)",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": "Emergency out-of-band",
-        "epss_score": 0.5534
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [
-        "CVE-2026-136716"
-      ],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
       "id": "bb6513abbd4e",
       "type": "news",
       "source_type": "vendor_research",
@@ -38367,43 +38998,6 @@
         "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
       },
       "cve_ids": [],
-      "first_seen": "2026-11-18T09:44:47+00:00"
-    },
-    {
-      "id": "d365ad8c2862",
-      "type": "news",
-      "source_type": "vendor_research",
-      "title": "CVE-2026-114938: Critical vulnerability in OpenJDK Java",
-      "source": "Cisco Talos",
-      "url": "https://blog.talosintelligence.com/java4shell/",
-      "published": "2026-11-18T01:53:03+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Cisco ASA/IOS",
-        "when": "2026-11-18",
-        "technology": "Cisco ASA/IOS (CVE-2026-114938)",
-        "upgrade_action": "Apply current vendor patches for Cisco ASA/IOS per the advisory",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": 4.0,
-        "cvss_rating": "Medium",
-        "priority_label": null,
-        "epss_score": 0.7197
-      },
-      "impact": {
-        "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Cisco ASA/IOS installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "cve_ids": [
-        "CVE-2026-114938"
-      ],
       "first_seen": "2026-11-18T09:44:47+00:00"
     },
     {
