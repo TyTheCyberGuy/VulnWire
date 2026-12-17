@@ -1,7 +1,7 @@
 {
   "schema_version": "3.2",
-  "generated_at": "2026-12-17T12:22:38+00:00",
-  "source_run_id": "50051337693",
+  "generated_at": "2026-12-17T18:53:25+00:00",
+  "source_run_id": "50130512296",
   "categories": [
     "data_breaches",
     "ransomware",
@@ -11,20 +11,20 @@
     "cyber_insurance"
   ],
   "feed_health": {
-    "The Hacker News": 12,
+    "The Hacker News": 11,
     "BleepingComputer": 11,
     "Krebs on Security": 8,
     "Dark Reading": 0,
     "SecurityWeek": 8,
-    "The Record": 1,
+    "The Record": 2,
     "Ars Technica Security": 5,
     "Security Affairs": 8,
     "Graham Cluley": 7,
-    "Infosecurity Magazine": 8,
+    "Infosecurity Magazine": 9,
     "Schneier on Security": 3,
     "Troy Hunt": 9,
     "HackerOne": 0,
-    "Insurance Journal": 10,
+    "Insurance Journal": 8,
     "Reinsurance News": 10,
     "Tenable Research": 10,
     "Wiz Research": 9,
@@ -46,7 +46,7 @@
     "Bitdefender Labs": 6,
     "EclecticIQ": 2,
     "Malwarebytes Labs": 10,
-    "SecureList (Kaspersky)": 4,
+    "SecureList (Kaspersky)": 5,
     "Proofpoint": 1,
     "IBM Security Intelligence": 0,
     "Fortinet Threat Research": 0,
@@ -73,8 +73,1083 @@
     "US-CERT Current Activity": 15,
     "US-CERT Analysis Reports": 8
   },
-  "item_count": 1139,
+  "item_count": 1178,
   "items": [
+    {
+      "id": "1f016bd4d8b2",
+      "type": "news",
+      "source_type": "news",
+      "title": "PHP Security Updates Resolve Critical Code Execution Vulnerabilities",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
+      "published": "2026-12-17T18:35:51+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "1fb003b9e78f",
+      "type": "news",
+      "source_type": "news",
+      "title": "Canada\u2019s Alberta province says citizen data stolen during cyberattack",
+      "source": "The Record",
+      "url": "https://therecord.media/canada-alberta-cyberattack-data",
+      "published": "2026-12-17T17:45:00+00:00",
+      "categories": [
+        "data_breaches"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Personal Information",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "3e1a64a34116",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "Supercharge your security program with open-source agentic AI: Meet the winners of the 2026 Agentic Cyber Awards",
+      "source": "Tenable Research",
+      "url": "https://www.tenable.com/blog/meet-the-2026-agentic-cyber-award-winners",
+      "published": "2026-12-17T17:30:00+00:00",
+      "categories": [
+        "data_breaches",
+        "ransomware",
+        "vulnerabilities",
+        "zero_day",
+        "financial_services"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials",
+        "when": "2026-12-17",
+        "technology": "Microsoft Exchange",
+        "upgrade_action": "Apply current vendor patches for Microsoft Exchange per the advisory",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [
+        "Play"
+      ],
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": "Emergency out-of-band",
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Microsoft Exchange (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Microsoft Exchange installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "36b06c1b4289",
+      "type": "news",
+      "source_type": "news",
+      "title": "ACORD updates cyber insurance data standards to support digital transactions",
+      "source": "Reinsurance News",
+      "url": "https://www.reinsurancene.ws/acord-updates-cyber-insurance-data-standards-to-support-digital-transactions/",
+      "published": "2026-12-17T17:00:21+00:00",
+      "categories": [
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "4c405e0a3b38",
+      "type": "news",
+      "source_type": "news",
+      "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+      "published": "2026-12-17T16:38:25+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "PHP",
+        "what_impacted": "Systems running Apache HTTP Server",
+        "when": "2026-12-17",
+        "technology": "Apache HTTP Server",
+        "upgrade_action": "Apply current vendor patches for Apache HTTP Server per the advisory",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Apache HTTP Server (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Apache HTTP Server installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "1a0af481db0e",
+      "type": "news",
+      "source_type": "news",
+      "title": "Joseph Vitale joins McGill and Partners\u2019 Treaty Reinsurance team",
+      "source": "Reinsurance News",
+      "url": "https://www.reinsurancene.ws/joseph-vitale-joins-mcgill-and-partners-treaty-reinsurance-team/",
+      "published": "2026-12-17T16:30:28+00:00",
+      "categories": [
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "c51eac0c6c6f",
+      "type": "news",
+      "source_type": "news",
+      "title": "Insurance M&A to surge in 2027 as organic growth slows: Stonybrook",
+      "source": "Reinsurance News",
+      "url": "https://www.reinsurancene.ws/insurance-ma-to-surge-in-2027-as-organic-growth-slows-stonybrook/",
+      "published": "2026-12-17T16:00:46+00:00",
+      "categories": [
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "b73aa0bbd20f",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "US states sue AI giants to force stronger safety measures",
+      "source": "Malwarebytes Labs",
+      "url": "https://www.malwarebytes.com/blog/ai/2026/12/us-states-sue-ai-giants-to-force-stronger-safety-measures",
+      "published": "2026-12-17T15:38:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "fbecbb86cd82",
+      "type": "news",
+      "source_type": "news",
+      "title": "SageSure appoints Colin Smith as CFO",
+      "source": "Reinsurance News",
+      "url": "https://www.reinsurancene.ws/sagesure-appoints-colin-smith-as-cfo/",
+      "published": "2026-12-17T15:30:53+00:00",
+      "categories": [
+        "data_breaches",
+        "ransomware",
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "f4b5158ae10b",
+      "type": "news",
+      "source_type": "news",
+      "title": "PHP Releases Patches Fixing New Series of Critical Vulnerabilities",
+      "source": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/php-patches-fixing-critical/",
+      "published": "2026-12-17T15:05:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "1ed2567a2790",
+      "type": "news",
+      "source_type": "news",
+      "title": "Poland\u2019s Energy Sector Faces Another Cyberattack, One Year After DynoWiper",
+      "source": "Security Affairs",
+      "url": "https://securityaffairs.com/205799/security/polands-energy-sector-faces-another-cyberattack-one-year-after-dynowiper.html",
+      "published": "2026-12-17T15:01:28+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Microsoft Exchange",
+        "when": "2026-12-17",
+        "technology": "Microsoft Exchange",
+        "upgrade_action": "Apply current vendor patches for Microsoft Exchange per the advisory",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Microsoft Exchange (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Microsoft Exchange installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "0a2deefea720",
+      "type": "news",
+      "source_type": "news",
+      "title": "NemesIIS exploitation: From reconnaissance to ransomware",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+      "published": "2026-12-17T15:01:11+00:00",
+      "categories": [
+        "data_breaches",
+        "ransomware",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "c7e1624355ea",
+      "type": "news",
+      "source_type": "news",
+      "title": "Shell completes \u00a39bn of longevity swaps with MetLife and PartnerRe as reinsurers",
+      "source": "Reinsurance News",
+      "url": "https://www.reinsurancene.ws/shell-completes-9bn-of-longevity-swaps-with-metlife-and-partnerre-as-reinsurers/",
+      "published": "2026-12-17T15:00:37+00:00",
+      "categories": [
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "10ba88b548bf",
+      "type": "news",
+      "source_type": "news",
+      "title": "PwC: Insurance M&A Activity Shifts Toward Quality, Deal Volume Declines",
+      "source": "Insurance Journal",
+      "url": "https://www.insurancejournal.com/news/national/2026/12/17/896293.htm",
+      "published": "2026-12-17T14:59:07+00:00",
+      "categories": [
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "a82e564db209",
+      "type": "news",
+      "source_type": "news",
+      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
+      "published": "2026-12-17T14:55:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Apache HTTP Server",
+        "when": "2026-12-17",
+        "technology": "Apache HTTP Server",
+        "upgrade_action": "Apply current vendor patches for Apache HTTP Server per the advisory",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Apache HTTP Server (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Apache HTTP Server installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "8b06de24739f",
+      "type": "news",
+      "source_type": "news",
+      "title": "Redis Development Systems Hacked, Customer Data Exposed",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/",
+      "published": "2026-12-17T14:41:17+00:00",
+      "categories": [
+        "data_breaches"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials, Customer Data",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "47e946e84741",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "Threat landscape for industrial automation systems. Q3 2026",
+      "source": "SecureList (Kaspersky)",
+      "url": "https://securelist.com/industrial-threat-report-q3-2026/122383/",
+      "published": "2026-12-17T14:28:47+00:00",
+      "categories": [
+        "ransomware"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "4c83a0ad4a3d",
+      "type": "news",
+      "source_type": "news",
+      "title": "Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/",
+      "published": "2026-12-17T14:27:54+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running SAP NetWeaver",
+        "when": "2026-12-17",
+        "technology": "SAP NetWeaver",
+        "upgrade_action": "Apply current vendor patches for SAP NetWeaver per the advisory",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Authentication Bypass",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "SAP NetWeaver (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all SAP NetWeaver installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "83d6fe601a08",
+      "type": "news",
+      "source_type": "news",
+      "title": "Italian luxury fashion houses investigating suspected ransomware attacks",
+      "source": "The Record",
+      "url": "https://therecord.media/italy-fashion-ransomware-cyberattacks",
+      "published": "2026-12-17T14:15:00+00:00",
+      "categories": [
+        "data_breaches",
+        "ransomware"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "d97ab03db180",
+      "type": "news",
+      "source_type": "news",
+      "title": "$150bn+ loss event needed to \u2018meaningfully impact\u2019 cat reinsurance pricing, says Jefferies",
+      "source": "Reinsurance News",
+      "url": "https://www.reinsurancene.ws/150bn-loss-event-needed-to-meaningfully-impact-cat-reinsurance-pricing-says-jefferies/",
+      "published": "2026-12-17T14:00:38+00:00",
+      "categories": [
+        "ransomware",
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "1d26f74810fa",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "Your data, your models, your terms: Tenable\u2019s commitment to AI sovereignty",
+      "source": "Tenable Research",
+      "url": "https://www.tenable.com/blog/tenable-commitment-to-ai-sovereignty",
+      "published": "2026-12-17T14:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "ransomware",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Microsoft Exchange",
+        "when": "2026-12-17",
+        "technology": "Microsoft Exchange",
+        "upgrade_action": "Apply current vendor patches for Microsoft Exchange per the advisory",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Microsoft Exchange (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Identify all internet-facing Microsoft Exchange devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "771b1127b839",
+      "type": "news",
+      "source_type": "news",
+      "title": "Redis Swaps Signing Key After Attack on Its Build Systems",
+      "source": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/redis-signing-key-build-systems/",
+      "published": "2026-12-17T14:00:00+00:00",
+      "categories": [
+        "data_breaches"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "7df030751b5e",
+      "type": "news",
+      "source_type": "news",
+      "title": "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html",
+      "published": "2026-12-17T13:51:19+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Check MDM inventory for the named apps; review any linked accounts or API keys for exposure."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "6183de788c54",
+      "type": "news",
+      "source_type": "news",
+      "title": "TikTok fined $2 bilion in Europe over addictive design",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
+      "published": "2026-12-17T13:24:48+00:00",
+      "categories": [
+        "data_breaches"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "ca33219fc6f0",
+      "type": "news",
+      "source_type": "news",
+      "title": "Dale Underwriting Partners and Lloyds Bank restructure $100m capital facility through London Bridge 2",
+      "source": "Reinsurance News",
+      "url": "https://www.reinsurancene.ws/dale-underwriting-partners-and-lloyds-bank-restructure-100m-capital-facility-through-london-bridge-2/",
+      "published": "2026-12-17T13:00:34+00:00",
+      "categories": [
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "a763161b979a",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "Warning: Scammers plan a wave of fake bank calls this Christmas",
+      "source": "Malwarebytes Labs",
+      "url": "https://www.malwarebytes.com/blog/scams/2026/12/scammers-are-planning-a-wave-of-fake-bank-calls-this-christmas",
+      "published": "2026-12-17T12:40:14+00:00",
+      "categories": [
+        "financial_services"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "09daa46bdf04",
+      "type": "news",
+      "source_type": "news",
+      "title": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html",
+      "published": "2026-12-17T12:40:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": "Emergency out-of-band",
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "4181c01c2849",
+      "type": "news",
+      "source_type": "news",
+      "title": "US Justice Department Reportedly Hacked via NemesIIS Vulnerability",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/",
+      "published": "2026-12-17T12:34:51+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "2c9c9c3a447e",
+      "type": "news",
+      "source_type": "news",
+      "title": "Federato appoints Mark Boland as CFO",
+      "source": "Reinsurance News",
+      "url": "https://www.reinsurancene.ws/federato-appoints-mark-boland-as-cfo/",
+      "published": "2026-12-17T12:30:39+00:00",
+      "categories": [
+        "financial_services",
+        "cyber_insurance"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "9f5a42575fc3",
+      "type": "news",
+      "source_type": "news",
+      "title": "Google Unveils Gemini Titanium AI Model for Advanced Cybersecurity Operations",
+      "source": "Infosecurity Magazine",
+      "url": "https://www.infosecurity-magazine.com/news/google-gemini-titanium-ai-model/",
+      "published": "2026-12-17T12:30:00+00:00",
+      "categories": [
+        "vulnerabilities",
+        "zero_day"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
     {
       "id": "06596c9da88b",
       "type": "news",
@@ -113,6 +1188,447 @@
       "first_seen": "2026-12-17T12:22:38+00:00"
     },
     {
+      "id": "5947cea23992",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Inductive Automation Ignition",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-146833)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-146833"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "f55ad5cd998f",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Lantronix Inc. EDS5000",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-147700)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-147700"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "ea5b4978a794",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "DPS Telecom NetGuardian832-G5",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials",
+        "when": "2026-12-17",
+        "technology": "Microsoft Exchange (CVE-2026-134590)",
+        "upgrade_action": "Apply current vendor patches for Microsoft Exchange per the advisory",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Microsoft Exchange (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Identify all internet-facing Microsoft Exchange devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
+      },
+      "cve_ids": [
+        "CVE-2026-134590",
+        "CVE-2026-134906",
+        "CVE-2026-134911",
+        "CVE-2026-140328",
+        "CVE-2026-140438",
+        "CVE-2026-140439",
+        "CVE-2026-141678",
+        "CVE-2026-144494",
+        "CVE-2026-144495",
+        "CVE-2026-146742",
+        "CVE-2026-146745",
+        "CVE-2026-146852",
+        "CVE-2026-147462",
+        "CVE-2026-147468",
+        "CVE-2026-147469",
+        "CVE-2026-149190"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "58e0f1a22027",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Crebri Technologies ERP",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-147536)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-147536"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "1dee270ca712",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Tenda Technology Co. HG15",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-134905)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-134905",
+        "CVE-2026-146410"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "bb877131d17d",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-147761)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-147761"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "2953cf3dbc33",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Tycon Systems TPDIN-SC48-20",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-149932)",
+        "upgrade_action": "Patch/upgrade affected systems \u2014 affected: Versions prior to 3.2.0",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Versions prior to 3.2.0",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-149932",
+        "CVE-2026-149933",
+        "CVE-2026-149934",
+        "CVE-2026-149935",
+        "CVE-2026-149936",
+        "CVE-2026-149937"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "b361d2655869",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "OFFIS DCMTK",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-125131)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": 0.0039
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-125131",
+        "CVE-2026-44031"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "0f2ed5b9666d",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Netis Systems MW5360",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-144285)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-144285"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "cbc26c00e41a",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Oxford Instruments Imaris Viewer",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-1234)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": 0.0036
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-1234",
+        "CVE-2026-12345"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "0b45e1f95ce7",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "LPD-MAX LPD-503",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+      "published": "2026-12-17T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-123793)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-123793"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
       "id": "018756289380",
       "type": "news",
       "source_type": "news",
@@ -138,7 +1654,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.7691
+        "epss_score": 0.7458
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -424,7 +1940,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": null
+        "epss_score": 0.0944
       },
       "impact": {
         "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -669,7 +2185,7 @@
         "upgrade_action": "Review the source advisory for remediation guidance",
         "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
       },
-      "impact_type": null,
+      "impact_type": "Remote Code Execution",
       "threat_actors": [],
       "badges": {
         "active_exploitation": false,
@@ -887,7 +2403,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9487
+        "epss_score": 0.9993
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -1044,6 +2560,297 @@
       "first_seen": "2026-12-17T12:22:38+00:00"
     },
     {
+      "id": "1677d0ba67f2",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1275: (Pwn2Own) LiteLLM GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES Security Feature Bypass Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1275/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "13ce5856accd",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1274: Dassault Syst\u00e8mes eDrawings EPRT File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1274/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-135195)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0026
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-135195"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "d00ac068ffee",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1273: Dassault Syst\u00e8mes eDrawings EPRT File Parsing Improper Validation of Array Index Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1273/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-135196)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0026
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-135196"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "011f9d64b85e",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1272: Dassault Syst\u00e8mes eDrawings EASM File Parsing Memory Corruption Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1272/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-135197)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0016
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-135197"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "a93c855f5006",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1271: Dassault Syst\u00e8mes eDrawings EPRT File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1271/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-135198)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0016
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-135198"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "052b4a6d3aa7",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1270: Cisco Snort file find_and_extract_vba Out-of-Bounds Read Information Disclosure Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1270/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Cisco ASA/IOS",
+        "when": "2026-12-17",
+        "technology": "Cisco ASA/IOS",
+        "upgrade_action": "Apply current vendor patches for Cisco ASA/IOS per the advisory",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Information Disclosure",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Cisco ASA/IOS installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "2d3477c9f09c",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "ZDI-26-1269: (0Day) Siemens SICAM FCM Configurator Directory Traversal Remote Code Execution Vulnerability",
+      "source": "ZDI Published Advisories",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1269/",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "vulnerabilities",
+        "zero_day"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting (CVE-2026-121879)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": 0.0103
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-121879"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "7557e9caff37",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "AI Phishing in 2027: Four Predictions for Security Leaders",
+      "source": "Cofense",
+      "url": "https://cofense.com/blog/ai-phishing-in-2027-four-predictions-for-security-leaders",
+      "published": "2026-12-17T06:00:00+00:00",
+      "categories": [
+        "ransomware"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-17",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
       "id": "bd106659f970",
       "type": "news",
       "source_type": "news",
@@ -1069,7 +2876,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.0247
+        "epss_score": 0.0479
       },
       "impact": {
         "affected_versions": "Fortinet FortiOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -1115,6 +2922,41 @@
       },
       "cve_ids": [],
       "first_seen": "2026-12-17T04:38:21+00:00"
+    },
+    {
+      "id": "595f86857965",
+      "type": "news",
+      "source_type": "vendor_research",
+      "title": "LinkPi ENC1: You're live... as root",
+      "source": "Quarkslab",
+      "url": "http://blog.quarkslab.com/linkpi-enc1-youre-live-as-root.html",
+      "published": "2026-12-16T23:00:00+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-16",
+        "technology": "Not specified in source reporting",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
+      },
+      "impact_type": null,
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": null,
+        "cvss_rating": null,
+        "priority_label": null,
+        "epss_score": null
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [],
+      "first_seen": "2026-12-17T18:53:25+00:00"
     },
     {
       "id": "fe64bcefc279",
@@ -1179,7 +3021,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -1358,7 +3200,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": null
+        "epss_score": 0.0089
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -1430,7 +3272,7 @@
         "cvss_score": 10.0,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": null
+        "epss_score": 0.0944
       },
       "impact": {
         "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -1624,7 +3466,7 @@
       "id": "2aabc79ec6a2",
       "type": "news",
       "source_type": "news",
-      "title": "AM Best: US P/C Unwriting Profit Up 32% After 9 Months 2026",
+      "title": "AM Best: US P/C Underwriting Profit Up 32% After 9 Months 2026",
       "source": "Insurance Journal",
       "url": "https://www.insurancejournal.com/news/national/2026/12/16/896119.htm",
       "published": "2026-12-16T15:37:27+00:00",
@@ -1895,7 +3737,7 @@
         "cvss_score": 10.0,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0044
+        "epss_score": 0.0097
       },
       "impact": {
         "affected_versions": "SAP NetWeaver (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -2004,7 +3846,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.0247
+        "epss_score": 0.0479
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -2582,7 +4424,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9922
+        "epss_score": 0.9993
       },
       "impact": {
         "affected_versions": "Fortinet FortiOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -2783,7 +4625,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.0051
+        "epss_score": 0.0119
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -2820,7 +4662,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.0044
+        "epss_score": 0.0097
       },
       "impact": {
         "affected_versions": "SAP NetWeaver (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -2965,7 +4807,7 @@
         "cvss_score": 10.0,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0044
+        "epss_score": 0.0097
       },
       "impact": {
         "affected_versions": "SAP NetWeaver (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -3039,7 +4881,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.0092
+        "epss_score": 0.015
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -3404,7 +5246,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.8524
+        "epss_score": 0.8556
       },
       "impact": {
         "affected_versions": "VMware ESXi/vCenter (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -3620,7 +5462,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.8524
+        "epss_score": 0.8556
       },
       "impact": {
         "affected_versions": "VMware ESXi/vCenter (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -4947,7 +6789,7 @@
         "cvss_score": 9.4,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0094
+        "epss_score": 0.0098
       },
       "impact": {
         "affected_versions": "Citrix NetScaler ADC (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -5033,7 +6875,7 @@
       "id": "04d7369fdf1d",
       "type": "news",
       "source_type": "vendor_research",
-      "title": "Apple fixes flaw that could expose passwords as you type",
+      "title": "Update your iPhone to fix flaw that could expose passwords as you type",
       "source": "Malwarebytes Labs",
       "url": "https://www.malwarebytes.com/blog/bugs/2026/12/apple-fixes-flaw-that-could-expose-passwords-as-you-type",
       "published": "2026-12-15T12:21:42+00:00",
@@ -5041,7 +6883,7 @@
         "vulnerabilities"
       ],
       "w5h": {
-        "who_impacted": "Apple",
+        "who_impacted": "Not specified in source reporting",
         "what_impacted": "Passwords",
         "when": "2026-12-15",
         "technology": "Not specified in source reporting",
@@ -5069,7 +6911,7 @@
       "type": "news",
       "source_type": "gov_advisory",
       "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "source": "CISA Advisories",
+      "source": "US-CERT Current Activity",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
       "published": "2026-12-15T12:00:00+00:00",
       "categories": [
@@ -5092,7 +6934,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.8524
+        "epss_score": 0.8556
       },
       "impact": {
         "affected_versions": "VMware ESXi/vCenter (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -5103,6 +6945,130 @@
         "CVE-2026-142119"
       ],
       "first_seen": "2026-12-16T01:55:15+00:00"
+    },
+    {
+      "id": "964f2f499f7e",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Mitsubishi Electric GX Works3",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-02",
+      "published": "2026-12-15T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-15",
+        "technology": "Not specified in source reporting (CVE-2026-128787)",
+        "upgrade_action": "Patch/upgrade affected systems \u2014 affected: Version 1.096A",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": 0.0034
+      },
+      "impact": {
+        "affected_versions": "Version 1.096A",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-128787"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "ef181c3e0394",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "CISA Malcolm",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+      "published": "2026-12-15T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "ransomware",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials",
+        "when": "2026-12-15",
+        "technology": "Not specified in source reporting (CVE-2026-140285)",
+        "upgrade_action": "Patch/upgrade affected systems \u2014 affected: Version 26.10.0",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": 0.0069
+      },
+      "impact": {
+        "affected_versions": "Version 26.10.0",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-140285",
+        "CVE-2026-140286",
+        "CVE-2026-140287",
+        "CVE-2026-140288",
+        "CVE-2026-140296",
+        "CVE-2026-140305",
+        "CVE-2026-140308",
+        "CVE-2026-140309",
+        "CVE-2026-140310",
+        "CVE-2026-140311"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
+    },
+    {
+      "id": "ef54b160f733",
+      "type": "news",
+      "source_type": "gov_advisory",
+      "title": "Siemens SICAM FCM Configurator",
+      "source": "CISA Advisories",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
+      "published": "2026-12-15T12:00:00+00:00",
+      "categories": [
+        "data_breaches",
+        "vulnerabilities"
+      ],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "See source reporting",
+        "when": "2026-12-15",
+        "technology": "Not specified in source reporting (CVE-2026-121879)",
+        "upgrade_action": "Review the source advisory for remediation guidance",
+        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "badges": {
+        "active_exploitation": false,
+        "cvss_score": 3.1,
+        "cvss_rating": "Low",
+        "priority_label": null,
+        "epss_score": 0.0103
+      },
+      "impact": {
+        "affected_versions": "Not specified in source reporting.",
+        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
+      },
+      "cve_ids": [
+        "CVE-2026-121879"
+      ],
+      "first_seen": "2026-12-17T18:53:25+00:00"
     },
     {
       "id": "993bf72a4871",
@@ -5860,7 +7826,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -5898,7 +7864,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -5970,7 +7936,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -6255,7 +8221,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.0092
+        "epss_score": 0.015
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -7450,7 +9416,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.5638
+        "epss_score": 0.5948
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -7992,7 +9958,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -8137,7 +10103,7 @@
         "cvss_score": 9.1,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.5638
+        "epss_score": 0.5948
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -8175,7 +10141,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -8534,7 +10500,7 @@
         "cvss_score": 9.1,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.5638
+        "epss_score": 0.5948
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -8571,7 +10537,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9576
+        "epss_score": 0.9857
       },
       "impact": {
         "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -8960,7 +10926,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -9209,7 +11175,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -9425,7 +11391,7 @@
         "cvss_score": 9.1,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.5638
+        "epss_score": 0.5948
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -9534,7 +11500,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -10002,7 +11968,7 @@
         "cvss_score": 7.5,
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.7691
+        "epss_score": 0.7458
       },
       "impact": {
         "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -10396,7 +12362,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.5638
+        "epss_score": 0.5948
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -10824,7 +12790,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9576
+        "epss_score": 0.9857
       },
       "impact": {
         "affected_versions": "Fortinet FortiOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -11075,7 +13041,7 @@
         "cvss_score": 8.1,
         "cvss_rating": "High",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.9576
+        "epss_score": 0.9857
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -11112,7 +13078,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9576
+        "epss_score": 0.9857
       },
       "impact": {
         "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -11187,7 +13153,7 @@
         "cvss_score": 8.1,
         "cvss_rating": "High",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Version 26H1",
@@ -11437,7 +13403,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -12512,7 +14478,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -12586,7 +14552,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -12912,7 +14878,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9576
+        "epss_score": 0.9857
       },
       "impact": {
         "affected_versions": "Fortinet FortiOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -12953,7 +14919,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -13274,7 +15240,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -13347,7 +15313,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Microsoft Exchange (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -13739,7 +15705,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.0997
+        "epss_score": 0.1018
       },
       "impact": {
         "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -13954,7 +15920,7 @@
         "cvss_score": 6.5,
         "cvss_rating": "Medium",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0997
+        "epss_score": 0.1018
       },
       "impact": {
         "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -14839,7 +16805,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -15518,7 +17484,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.7691
+        "epss_score": 0.7458
       },
       "impact": {
         "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -16276,7 +18242,7 @@
         "cvss_score": 7.5,
         "cvss_rating": "High",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.9999
+        "epss_score": 0.9982
       },
       "impact": {
         "affected_versions": "Version 26H2",
@@ -16359,7 +18325,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Cisco ASA/IOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -16472,7 +18438,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -16511,7 +18477,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -16619,7 +18585,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -16941,7 +18907,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.7691
+        "epss_score": 0.7458
       },
       "impact": {
         "affected_versions": "Microsoft Windows (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -17049,7 +19015,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Citrix NetScaler ADC (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -17229,7 +19195,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -18173,7 +20139,7 @@
         "cvss_score": 9.3,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9999
+        "epss_score": 0.998
       },
       "impact": {
         "affected_versions": "Microsoft Exchange (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -24074,7 +26040,7 @@
         "cvss_score": 9.0,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.0047
+        "epss_score": 0.0129
       },
       "impact": {
         "affected_versions": "Version 9.3.0.35057",
@@ -24185,7 +26151,7 @@
         "cvss_score": 7.5,
         "cvss_rating": "High",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0483
+        "epss_score": 0.0485
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -25911,7 +27877,7 @@
         "cvss_score": 7.5,
         "cvss_rating": "High",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0483
+        "epss_score": 0.0485
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -27194,7 +29160,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.0483
+        "epss_score": 0.0485
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -35753,439 +37719,6 @@
       "first_seen": "2026-11-26T22:49:23+00:00"
     },
     {
-      "id": "42756c94ced7",
-      "type": "news",
-      "source_type": "news",
-      "title": "Fake paid expert interviews impersonate brands to steal Google logins",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/apple/fake-paid-expert-interviews-impersonate-brands-to-steal-google-logins/",
-      "published": "2026-11-26T17:15:27+00:00",
-      "categories": [
-        "data_breaches"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Credentials",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "0a96919aa0a6",
-      "type": "news",
-      "source_type": "news",
-      "title": "Geopolitical instability, AI risks and economic volatility could reshape \u201827 insurance outlook: LIIBA\u2019s Croft",
-      "source": "Reinsurance News",
-      "url": "https://www.reinsurancene.ws/geopolitical-instability-ai-risks-and-economic-volatility-could-reshape-27-insurance-outlook-liibas-croft/",
-      "published": "2026-11-26T17:00:39+00:00",
-      "categories": [
-        "financial_services",
-        "cyber_insurance"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "f706d5d684e8",
-      "type": "news",
-      "source_type": "gov_advisory",
-      "title": "Multiple Vulnerabilities in Juniper Products Could Allow for Arbitrary Code Execution",
-      "source": "CIS Advisories",
-      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-juniper-products-could-allow-for-arbitrary-code-execution_2026-143",
-      "published": "2026-11-26T16:40:54+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting (CVE-2026-103406)",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
-      },
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": 0.0182
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [
-        "CVE-2026-103406"
-      ],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "5f2dd7e0ce74",
-      "type": "news",
-      "source_type": "news",
-      "title": "Moody\u2019s turns positive on PICC Re, citing improving underwriting performance",
-      "source": "Reinsurance News",
-      "url": "https://www.reinsurancene.ws/moodys-turns-positive-on-picc-re-citing-improving-underwriting-performance/",
-      "published": "2026-11-26T16:00:11+00:00",
-      "categories": [
-        "ransomware",
-        "financial_services",
-        "cyber_insurance"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "17ea7e9dd6a3",
-      "type": "news",
-      "source_type": "news",
-      "title": "Remus malware steals Gmail messages via fake Google Sheets extension",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/",
-      "published": "2026-11-26T15:23:28+00:00",
-      "categories": [
-        "vulnerabilities",
-        "zero_day"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Google Chrome",
-        "when": "2026-11-26",
-        "technology": "Google Chrome",
-        "upgrade_action": "Apply current vendor patches for Google Chrome per the advisory",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": "Credential Theft",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Google Chrome (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory browser extensions across the fleet by extension ID; remove matches and review browsing/credential exposure for affected users."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "f5eee8a53f92",
-      "type": "news",
-      "source_type": "news",
-      "title": "North Korea-Linked PolinRider Poisons Over 7,600 GitHub Repositories to Spread Malware",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
-      "published": "2026-11-26T15:13:41+00:00",
-      "categories": [
-        "data_breaches"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Pii",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-27T17:51:46+00:00"
-    },
-    {
-      "id": "68a6de51bb3a",
-      "type": "news",
-      "source_type": "news",
-      "title": "Optalitix launches agentic AI within quote platform to automate underwriting workflows",
-      "source": "Reinsurance News",
-      "url": "https://www.reinsurancene.ws/optalitix-launches-agentic-ai-within-quote-platform-to-automate-underwriting-workflows/",
-      "published": "2026-11-26T15:00:14+00:00",
-      "categories": [
-        "financial_services",
-        "cyber_insurance"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "177c1233fa1f",
-      "type": "news",
-      "source_type": "news",
-      "title": "AXIS appoints Trevor Pinos as Senior Underwriter, North America Casualty Reinsurance",
-      "source": "Reinsurance News",
-      "url": "https://www.reinsurancene.ws/axis-appoints-trevor-pinos-as-senior-underwriter-north-america-casualty-reinsurance/",
-      "published": "2026-11-26T14:30:02+00:00",
-      "categories": [
-        "financial_services",
-        "cyber_insurance"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "4d7b5a0ac0d3",
-      "type": "news",
-      "source_type": "news",
-      "title": "CISA Issues Alert After Danfoss Reveals Critical Flaw in Fridge Controllers",
-      "source": "Infosecurity Magazine",
-      "url": "https://www.infosecurity-magazine.com/news/cisa-alert-danfoss-critical-flaw/",
-      "published": "2026-11-26T14:15:00+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "8ce2673f9518",
-      "type": "news",
-      "source_type": "news",
-      "title": "California Department of Insurance completes sustainable insurance roadmap and introduces new insurability framework",
-      "source": "Reinsurance News",
-      "url": "https://www.reinsurancene.ws/california-department-of-insurance-completes-sustainable-insurance-roadmap-and-introduces-new-insurability-framework/",
-      "published": "2026-11-26T14:00:10+00:00",
-      "categories": [
-        "data_breaches",
-        "financial_services",
-        "cyber_insurance"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T22:49:23+00:00"
-    },
-    {
-      "id": "bb9d1e6ae562",
-      "type": "news",
-      "source_type": "news",
-      "title": "Critical Juniper Session Smart Conductor Flaw Exploited in Attacks",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks/",
-      "published": "2026-11-26T13:04:06+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting (CVE-2026-103406)",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": 0.0182
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [
-        "CVE-2026-103406"
-      ],
-      "first_seen": "2026-11-26T13:33:29+00:00"
-    },
-    {
-      "id": "88793b114b24",
-      "type": "news",
-      "source_type": "news",
-      "title": "Igloo acquires Dubai InsurTech Democrance, entering EMEA market",
-      "source": "Reinsurance News",
-      "url": "https://www.reinsurancene.ws/igloo-acquires-dubai-insurtech-democrance-entering-emea-market/",
-      "published": "2026-11-26T13:00:22+00:00",
-      "categories": [
-        "financial_services",
-        "cyber_insurance"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-11-26",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because directly relevant to financial services and insurance sector exposure."
-      },
-      "impact_type": null,
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-11-26T13:33:29+00:00"
-    },
-    {
       "id": "bb6513abbd4e",
       "type": "news",
       "source_type": "vendor_research",
@@ -37692,42 +39225,6 @@
       "first_seen": "2026-10-27T20:26:40+00:00"
     },
     {
-      "id": "fe28e0feabc4",
-      "type": "news",
-      "source_type": "vendor_research",
-      "title": "Locked and Loaded: Phishing through Fake Bids and Protected Documents",
-      "source": "Cofense",
-      "url": "https://cofense.com/blog/locked-and-loaded-phishing-through-fake-bids-and-protected-documents",
-      "published": "2026-10-27T05:00:00+00:00",
-      "categories": [
-        "data_breaches",
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Credentials",
-        "when": "2026-10-27",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because edge/network devices are internet-facing and a top initial-access vector."
-      },
-      "impact_type": "Credential Theft",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-10-27T15:44:25+00:00"
-    },
-    {
       "id": "1ed1b0906e7d",
       "type": "news",
       "source_type": "vendor_research",
@@ -38674,7 +40171,7 @@
         "cvss_score": null,
         "cvss_rating": null,
         "priority_label": null,
-        "epss_score": 0.3491
+        "epss_score": 0.6664
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -39422,41 +40919,6 @@
         "CVE-2025-66376"
       ],
       "first_seen": "2026-11-13T11:56:53+00:00"
-    },
-    {
-      "id": "f4b9821368d9",
-      "type": "news",
-      "source_type": "vendor_research",
-      "title": "Cortex Security Audit",
-      "source": "Quarkslab",
-      "url": "http://blog.quarkslab.com/cortex-security-audit.html",
-      "published": "2026-07-05T22:00:00+00:00",
-      "categories": [
-        "vulnerabilities"
-      ],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "See source reporting",
-        "when": "2026-07-05",
-        "technology": "Not specified in source reporting",
-        "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "Track for awareness; escalate if the affected technology is in your environment."
-      },
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "badges": {
-        "active_exploitation": false,
-        "cvss_score": null,
-        "cvss_rating": null,
-        "priority_label": null,
-        "epss_score": null
-      },
-      "impact": {
-        "affected_versions": "Not specified in source reporting.",
-        "how_to_check": "Identify systems running the software class described in the report and review vendor advisories for applicability."
-      },
-      "cve_ids": [],
-      "first_seen": "2026-07-09T19:44:02+00:00"
     },
     {
       "id": "67114ad22bf7",
