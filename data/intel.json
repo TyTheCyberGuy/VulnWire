@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-20T09:56:38+00:00",
-  "source_run_id": "50610069215",
+  "generated_at": "2026-12-20T15:34:59+00:00",
+  "source_run_id": "50644292264",
   "item_count": 25,
   "items": [
     {
@@ -24,7 +24,7 @@
       "priority": {
         "priority_score": 85,
         "priority_label": "Emergency out-of-band",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 99% probability of exploitation within 30 days. CVSS v3 base score 9.1."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 100% probability of exploitation within 30 days. CVSS v3 base score 9.1."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce"
@@ -37,14 +37,14 @@
         "when": "2026-12-16",
         "technology": "Vercel Next.js",
         "upgrade_action": "Apply current vendor patches for Vercel Next.js per the advisory (CISA remediation due date: 2026-12-19)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 99% within 30 days; critical severity means full compromise is likely if reached."
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 100% within 30 days; critical severity means full compromise is likely if reached."
       },
       "badges": {
         "active_exploitation": true,
         "cvss_score": 9.1,
         "cvss_rating": "Critical",
         "priority_label": "Emergency out-of-band",
-        "epss_score": 0.9948
+        "epss_score": 0.997
       },
       "impact": {
         "affected_versions": "Vercel Next.js (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -102,7 +102,7 @@
         "cvss_score": 7.6,
         "cvss_rating": "High",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.987
+        "epss_score": 0.9881
       },
       "impact": {
         "affected_versions": "Grafana (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -159,7 +159,7 @@
         "cvss_score": 9.1,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.1048
+        "epss_score": 0.1049
       },
       "impact": {
         "affected_versions": "Claris FileMaker Server (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -368,7 +368,7 @@
       "priority": {
         "priority_score": 61,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 9.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 3% probability of exploitation within 30 days. CVSS v3 base score 9.8."
       },
       "vulnerability_class_tags": [
         "identity"
@@ -388,7 +388,7 @@
         "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "epss_score": 0.0239
+        "epss_score": 0.0271
       },
       "impact": {
         "affected_versions": "Ping Identity PingAM (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -1092,63 +1092,6 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-155117",
-      "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
-      "severity": {
-        "cvss_v3_score": 7.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "High"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 52,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS v3 base score 7.8."
-      },
-      "vulnerability_class_tags": [
-        "general"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 7.8,
-        "cvss_rating": "High",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.006
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
-        }
-      ]
-    },
-    {
       "cve_id": "CVE-2026-155111",
       "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
       "vendor": "Mitel",
@@ -1417,7 +1360,7 @@
         "cvss_score": 5.3,
         "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "epss_score": 0.0158
+        "epss_score": 0.0169
       },
       "impact": {
         "affected_versions": "Drupal Core (specific versions not provided, assume all vulnerable until vendor clarifies)",
@@ -1431,6 +1374,63 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-155117",
+      "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "description": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+      "date_added_to_kev": "2026-12-18",
+      "action_due_date": "2026-12-21",
+      "severity": {
+        "cvss_v3_score": null,
+        "cvss_v3_vector": null,
+        "rating": "Unknown"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 40,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days."
+      },
+      "vulnerability_class_tags": [
+        "general"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Mitel MiCollab",
+        "when": "2026-12-18",
+        "technology": "Mitel MiCollab",
+        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": null,
+        "cvss_rating": "Unknown",
+        "priority_label": "Expedited cycle",
+        "epss_score": 0.006
+      },
+      "impact": {
+        "affected_versions": "Mitel MiCollab (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
         }
       ]
     }
