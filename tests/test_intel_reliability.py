@@ -1,0 +1,116 @@
+"""Deterministic regressions: no network, no secrets, no repository writes."""
+import sys
+import types
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+# GitHub Actions provides the real dependency; the unit mocks below also run
+# in a limited local environment without an installed feedparser.
+try:
+    import feedparser
+except ImportError:
+    sys.modules["feedparser"] = types.SimpleNamespace(parse=Mock())
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import collect_news
+import collect_intel
+import enrich
+import guidance
+import vendor_advisories
+
+PHP_IDS = ["CVE-2026-151070", "CVE-2026-128988", "CVE-2026-150630", "CVE-2026-150691", "CVE-2026-151113"]
+
+
+def mock_response(status=200):
+    response = Mock()
+    response.status_code = status
+    response.url = "https://example.org/feed"
+    response.content = b"<rss/>"
+    return response
+
+
+class IntelReliabilityTests(unittest.TestCase):
+    def test_php_critical_headline_is_retained_without_cve(self):
+        entry = types.SimpleNamespace(
+            title="PHP fixes two critical RCE flaws in Apache mod_php",
+            summary="Security updates issued.", link="https://example.org/php-security",
+        )
+        parsed = types.SimpleNamespace(entries=[entry], version="rss20", bozo=False)
+        health = {}
+        feed = {"name": "Mock news", "url": "https://example.org/feed"}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed):
+            items = collect_news.collect_feed(feed, health, budget=[0])
+        self.assertEqual(len(items), 1)
+        self.assertTrue(items[0]["investigation_candidate"])
+        self.assertEqual(items[0]["cve_ids"], [])
+        self.assertEqual(items[0]["enrichment_status"], "rss_only")
+        self.assertEqual(health["Mock news"]["raw_entries"], 1)
+        self.assertEqual(health["Mock news"]["status"], "checked")
+        self.assertEqual(guidance.extract_targets(entry.title)["product"], "PHP mod_php")
+
+    def test_valid_empty_feed(self):
+        parsed = types.SimpleNamespace(entries=[], version="rss20", bozo=False)
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed):
+            self.assertEqual(collect_news.collect_feed({"name":"empty", "url":"https://example.org/feed"}, health), [])
+        self.assertEqual(health["empty"]["status"], "checked_empty")
+        self.assertIn("last_successful_check", health["empty"])
+
+    def test_nonfeed_http_success_is_not_a_successful_check(self):
+        parsed = types.SimpleNamespace(entries=[], version="", bozo=False)
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed):
+            self.assertEqual(collect_news.collect_feed({"name":"html", "url":"https://example.org/feed"}, health), [])
+        self.assertEqual(health["html"]["status"], "invalid_feed")
+        self.assertNotIn("last_successful_check", health["html"])
+
+    def test_http_error(self):
+        response = mock_response(403)
+        response.raise_for_status.side_effect = collect_news.requests.HTTPError("403")
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=response):
+            self.assertEqual(collect_news.collect_feed({"name":"blocked", "url":"https://example.org/feed"}, health), [])
+        self.assertEqual(health["blocked"]["status"], "failed")
+        self.assertEqual(health["blocked"]["http_status"], 403)
+
+    def test_cvss_4_and_3(self):
+        for text in ("CVSS v4.0 score of 9.3", "CVSS 4.0: 9.3", "CVSS v3.1 score: 9.3"):
+            with self.subTest(text=text):
+                self.assertEqual(enrich.extract_badges(text)["cvss_score"], 9.3)
+        self.assertEqual(collect_intel.extract_cvss({"metrics":{"cvssMetricV40":[{"cvssData":{"version":"4.0","baseScore":9.3,"baseSeverity":"CRITICAL"}}]}})["cvss_score"], 9.3)
+
+    def test_exploitation_not_equated_to_reporting(self):
+        for text in ("No reports of these vulnerabilities being exploited in the wild.", "The flaw is not actively exploited."):
+            badges = enrich.extract_badges(text)
+            self.assertFalse(badges["active_exploitation"])
+            self.assertEqual(badges["exploitation_status"], "no_known_exploitation")
+        badges = enrich.extract_badges("The flaw is reportedly being actively exploited.")
+        self.assertFalse(badges["active_exploitation"])
+        self.assertEqual(badges["exploitation_status"], "reported_unconfirmed")
+        self.assertTrue(enrich.extract_badges("Known exploited", kev=True)["active_exploitation"])
+
+    def test_five_php_advisories_with_vendor_critical_rating(self):
+        for i, cve in enumerate(PHP_IDS):
+            with self.subTest(cve=cve):
+                item = vendor_advisories.php_item({
+                    "ghsa_id": f"test-{i}", "cve_id": cve, "severity": "critical",
+                    "state": "published", "html_url": f"https://example.org/advisories/{i}",
+                    "published_at": "2026-12-17T14:00:00Z", "summary": "PHP security update",
+                    "vulnerabilities": [{"package": {"name":"PHP component"},
+                                         "vulnerable_version_range":"< 8.5.14",
+                                         "patched_versions":"8.5.14"}],
+                })
+                self.assertEqual(item["cve_ids"], [cve])
+                self.assertEqual(item["badges"]["cvss_rating"], "Critical")
+                self.assertTrue(item["investigation_candidate"])
+                self.assertFalse(item["badges"]["active_exploitation"])
+                self.assertEqual(item["impact"]["fixed_versions"], "8.5.14")
+                self.assertEqual(item["enrichment_status"], "primary_advisory")
+
+    def test_unpublished_vendor_advisory_not_collected(self):
+        self.assertIsNone(vendor_advisories.php_item({"ghsa_id":"private", "html_url":"https://example.org/private", "state":"draft", "published_at":"2026-12-17"}))
+
+
+if __name__ == "__main__":
+    unittest.main()
