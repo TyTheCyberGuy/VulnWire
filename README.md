@@ -263,3 +263,19 @@ at 500 entries; a short publisher feed cannot establish complete backfill.
 The public dashboard lists outstanding gaps; Emerging Threat Watch independently
 checks publisher pages and primary advisories, not inferred RSS success.
 No private acknowledgment or enterprise data is written here.
+
+### Collection reliability and output diagnostics
+
+The collection cadence remains unchanged. Individual collector failures no longer
+prevent the other collectors from running. The workflow publishes available data,
+then marks the run failed if a collector step failed. The unified feed provides
+`component_health` with per-component outcome, age, and actual source timestamp;
+`generated_at` alone does not establish freshness. News entries observed after
+this change include `last_observed_at` and `publication_to_collection_seconds`
+when a dated publication and observed first-seen timestamp exist. Archive
+carryover is marked separately. These are collection observations, not evidence
+of downstream notification or acknowledgment. Distinct vendor advisories and
+KEV records retain their identifiers even when titles resemble each other.
+Offline regression tests exercise malformed catalog input, source degradation,
+pre-CVE leads, correction evidence, changed vendor versions, and freshness.
+Downstream notification behavior must be tested separately by its operator.
