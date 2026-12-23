@@ -1,0 +1,10 @@
+name = "vulnwire-watchdog"
+main = "worker.mjs"
+compatibility_date = "2026-12-23"
+workers_dev = false
+preview_urls = false
+keep_vars = true
+[triggers]
+crons = ["*/30 * * * *"]
+[observability]
+enabled = true
