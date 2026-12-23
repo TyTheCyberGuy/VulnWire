@@ -121,8 +121,8 @@ def build_mover_item(m: dict, now_iso: str) -> dict:
     analysis = (
         f"EPSS exploitation probability for {cve_id} surged from "
         f"{m['previous']:.0%} to {m['score']:.0%} (percentile {m['percentile']:.0%}), "
-        f"indicating a significant increase in predicted or observed exploitation "
-        f"activity for this {year}-era vulnerability. It is not (yet) in CISA KEV — "
+        f"indicating a significant increase in predicted exploitation probability "
+        f"for this {year}-era vulnerability. It is not (yet) in CISA KEV — "
         f"this signal typically precedes KEV listing and press coverage. {desc}"
     )
     w5h = enrich.extract_w5h(f"EPSS Surge: {cve_id}", desc, {
@@ -147,8 +147,9 @@ def build_mover_item(m: dict, now_iso: str) -> dict:
         "badges": {
             "active_exploitation": False,
             "epss_surge": True,
-            "cvss_score": cvss["cvss_v3_score"],
+            "cvss_score": cvss["cvss_score"],
             "cvss_rating": cvss["rating"],
+            "cvss_version": cvss["cvss_version"],
             "epss_score": m["score"],
             "priority_label": priority["priority_label"],
         },
