@@ -24,6 +24,36 @@ def payload(items=None, timestamp=NOW.isoformat()):
 
 
 class Phase2Tests(unittest.TestCase):
+    def test_reviewed_oracle_link_exact_match_only(self):
+        name = "Oracle Security Alerts"
+        title = "Oracle Critical Security Patch Update Advisory - December 2026"
+        wrong = "https://www.oracle.com/security-alerts/cspunov2026.html"
+        right = "https://www.oracle.com/security-alerts/cspudec2026.html"
+        self.assertEqual(collect_news.reviewed_link(name, title, wrong), right)
+        self.assertEqual(collect_news.reviewed_link(name, title.replace("December", "November"), wrong), wrong)
+        self.assertEqual(collect_news.reviewed_link("Other publisher", title, wrong), wrong)
+        self.assertEqual(collect_news.reviewed_link(name, title, right), right)
+
+    def test_reviewed_oracle_archive_identity_preserves_first_seen(self):
+        old = {"source": "Oracle Security Alerts",
+               "title": "Oracle Critical Security Patch Update Advisory - December 2026",
+               "url": "https://www.oracle.com/security-alerts/cspunov2026.html",
+               "first_seen": NOW.isoformat()}
+        old["id"] = collect_news.make_id(old["url"])
+        corrected = collect_news.correct_previous_item(old)
+        self.assertEqual(corrected["first_seen"], old["first_seen"])
+        self.assertEqual(corrected["original_source_url"], old["url"])
+        self.assertEqual(corrected["id"], collect_news.make_id(corrected["url"]))
+        self.assertEqual(collect_news.correct_previous_item(corrected), corrected)
+        self.assertNotEqual(old["id"], corrected["id"])
+
+    def test_fortinet_fallback_keeps_primary_feed(self):
+        feed = next(f for f in collect_news.FEEDS if f["name"] == "Fortinet PSIRT")
+        self.assertTrue(feed["primary"])
+        self.assertEqual(feed["url"], "https://fortiguard.fortinet.com/rss/ir.xml")
+        self.assertEqual(collect_news.SOURCE_PUBLICATION_PAGES["Fortinet PSIRT"],
+                         "https://fortiguard.fortinet.com/psirt")
+
     def test_critical_release_without_score(self):
         item = vendor_advisories.php_item({'ghsa_id':'fixture', 'html_url':'https://example.org/a', 'published_at': NOW.isoformat(), 'severity':'critical', 'summary':'Security release'})
         self.assertTrue(item['investigation_candidate'])
