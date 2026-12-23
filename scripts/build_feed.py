@@ -66,11 +66,17 @@ def main() -> None:
 
     items.sort(key=lambda i: i.get("published") or "", reverse=True)
 
+    try:
+        news_metadata = json.loads(SOURCES[0].read_text())
+    except (OSError, json.JSONDecodeError):
+        news_metadata = {}
     OUT.write_text(json.dumps({
         "schema_version": FEED_SCHEMA,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source_run_id": os.environ.get("GITHUB_RUN_ID", "local"),
         "item_count": len(items),
+        "feed_health": news_metadata.get("feed_health", {}),
+        "feed_health_details": news_metadata.get("feed_health_details", {}),
         "items": items,
     }, indent=2))
     log.info("Unified feed: %d items -> %s", len(items), OUT)
