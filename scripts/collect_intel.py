@@ -82,19 +82,24 @@ def fetch_nvd_details(cve_id: str) -> dict | None:
 
 
 def extract_cvss(nvd_cve: dict | None) -> dict:
-    if not nvd_cve:
-        return {"cvss_v3_score": None, "cvss_v3_vector": None, "rating": "Unknown"}
-    metrics = nvd_cve.get("metrics", {})
-    for key in ("cvssMetricV31", "cvssMetricV30"):
-        if key in metrics and metrics[key]:
-            entry = metrics[key][0]
-            cvss_data = entry.get("cvssData", {})
-            return {
-                "cvss_v3_score": cvss_data.get("baseScore"),
-                "cvss_v3_vector": cvss_data.get("vectorString"),
-                "rating": cvss_data.get("baseSeverity", "Unknown").title(),
-            }
-    return {"cvss_v3_score": None, "cvss_v3_vector": None, "rating": "Unknown"}
+    metrics = (nvd_cve or {}).get("metrics", {})
+    result = {"cvss_score": None, "cvss_vector": None, "cvss_version": None,
+              "cvss_v3_score": None, "cvss_v3_vector": None, "rating": "Unknown"}
+    for key in ("cvssMetricV40", "cvssMetricV31", "cvssMetricV30"):
+        entries = metrics.get(key, [])
+        if not entries:
+            continue
+        cvss_data = entries[0].get("cvssData", {})
+        score = cvss_data.get("baseScore")
+        if score is None:
+            continue
+        version = cvss_data.get("version") or {"cvssMetricV40": "4.0", "cvssMetricV31": "3.1", "cvssMetricV30": "3.0"}[key]
+        if result["cvss_score"] is None:
+            result.update(cvss_score=score, cvss_vector=cvss_data.get("vectorString"),
+                          cvss_version=version, rating=cvss_data.get("baseSeverity", "Unknown").title())
+        if version.startswith("3") and result["cvss_v3_score"] is None:
+            result.update(cvss_v3_score=score, cvss_v3_vector=cvss_data.get("vectorString"))
+    return result
 
 
 def classify_tags(text: str) -> list[str]:
@@ -119,14 +124,15 @@ def build_item(kev_entry: dict, epss_map: dict) -> dict:
     priority = enrich.unified_priority(
         kev=True,
         ransomware=kev_entry.get("knownRansomwareCampaignUse", "Unknown") == "Known",
-        cvss=cvss["cvss_v3_score"],
+        cvss=cvss["cvss_score"],
         epss=epss_score,
     )
     targets = guidance.extract_targets(description, vendor=vendor, product=product)
     badges = enrich.extract_badges(
         f"{kev_entry.get('vulnerabilityName','')}. {description}",
-        kev=True, nvd_cvss=cvss["cvss_v3_score"], nvd_rating=cvss["rating"],
+        kev=True, nvd_cvss=cvss["cvss_score"], nvd_rating=cvss["rating"],
     )
+    badges["cvss_version"] = cvss["cvss_version"]
     badges["epss_score"] = epss_score
     badges["priority_label"] = priority["priority_label"]
     targets = guidance.extract_targets(description, vendor=vendor, product=product)
