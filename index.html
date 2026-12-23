@@ -1494,11 +1494,15 @@ function renderSourceHealth(news, intel) {
   const ageHours = d => d && Number.isFinite(Date.parse(d)) ? (Date.now() - Date.parse(d)) / 3600000 : Infinity;
   const feedStale = ageHours(news?.generated_at) > 4 || ageHours(intel?.generated_at) > 4;
   const manual = retired.filter(([, h]) => h.status === "manual");
-  const degraded = bad.length || older.length || undated.length || feedStale || manual.length;
+  const recovery = news?.source_recovery || {};
+  const recoveries = recovery.sources || {};
+  const unresolved = (recovery.fallback_required || []).length;
+  const alternativeCount = (recovery.alternatives_active || []).length;
+  const degraded = bad.length || older.length || undated.length || feedStale || manual.length || unresolved;
   const state = !sources.length ? "unknown" : degraded ? "degraded" : "checked";
   panel.dataset.state = state;
   summary.textContent = sources.length
-    ? "Source coverage: " + (sources.length - bad.length) + "/" + sources.length + " checked · " + bad.length + " failed/partial · " + older.length + " older publications" + (undated.length ? " · " + undated.length + " undated" : "") + (manual.length ? " · " + manual.length + " manual checks" : "") + (feedStale ? " · collection late" : "")
+    ? "Source coverage: " + (sources.length - bad.length) + "/" + sources.length + " checked · " + bad.length + " failed/partial · " + older.length + " older publications" + (undated.length ? " · " + undated.length + " undated" : "") + (manual.length ? " · " + manual.length + " manual checks" : "") + (unresolved ? " · " + unresolved + " fallback checks due" : "") + (alternativeCount ? " · " + alternativeCount + " alternate feeds active" : "") + (feedStale ? " · collection late" : "")
     : "Source coverage unknown — await the next collector refresh";
   const format = d => d && Number.isFinite(Date.parse(d)) ? new Date(d).toISOString().slice(0,16).replace("T"," ") + " UTC" : "unknown";
   meta.textContent = "News collected: " + format(news?.generated_at) + " · KEV/intel collected: " + format(intel?.generated_at) + " · older publications may be normal for low-frequency sources.";
@@ -1512,6 +1516,10 @@ function renderSourceHealth(news, intel) {
     row.appendChild(el("div", "", name + " — " + (h.status || "unknown").replaceAll("_", " ")));
     const description = h.reason || ("Raw " + (h.raw_entries ?? "unknown") + " · classified " + (h.classified_entries ?? "unknown") + (h.http_status ? " · HTTP " + h.http_status : "") + " · last check " + format(h.last_successful_check) + " · latest publication " + format(h.latest_published) + (h.publication_freshness_unknown ? " (freshness unknown)" : ""));
     row.appendChild(el("div", "coverage-meta", description));
+    const recoveryState = recoveries[name];
+    if (recoveryState && recoveryState.status !== "base_checked") {
+      row.appendChild(el("div", "coverage-meta", "Recovery: " + recoveryState.status.replaceAll("_", " ") + (recoveryState.reason ? " · " + recoveryState.reason : "") + (recoveryState.candidate_passes ? " · validations " + recoveryState.candidate_passes : "") + (recoveryState.outage_started ? " · gap since " + format(recoveryState.outage_started) : "")));
+    }
     grid.appendChild(row);
   }
 }
@@ -1604,3 +1612,4 @@ document.addEventListener("DOMContentLoaded", loadFeed);
 </script>
 </body>
 </html>
+

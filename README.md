@@ -236,3 +236,30 @@ own generation time.
 Verified endpoints now also include Red Hat and Oracle advisories, Help Net
 Security, PortSwigger Research, Rapid7 and Huntress. The critical/investigation
 filters and reported-versus-confirmed exploitation distinction remain unchanged.
+
+
+### Self-monitoring and conservative source recovery
+
+Each collection persists `source_recovery` in news.json and feed.json:
+per-source outage start, consecutive failure count, publication freshness warning,
+last discovery probe, candidate probation, validated alternative, fallback list,
+and a rolling 200-event audit. Older audit records remain in Git history.
+The original feed is always rechecked; no automatic code or configuration edits.
+A maximum of four degraded publishers are probed per run in oldest-probed order
+(active alternatives prioritized), with at most two advertised feed candidates
+per page. Discovery uses public HTTPS publisher pages and explicit RSS/Atom
+alternate links only; exact host, robots.txt, public DNS, no redirects or
+credentials, bounded response sizes. It does not guess URLs or bypass controls.
+An alternative must parse, have at least two dated/relevant same-publisher
+records, and (for an existing source) overlap a previously observed article.
+It must pass twice on distinct runs before activation; structured/primary
+advisories are never silently replaced by general research feeds. A working
+but older feed is not replaced merely due to age. Original endpoint recovery
+rolls back the alternative; failed alternatives revert to fallback-required.
+Manual publishers can use an explicitly advertised, twice-validated feed when
+available, otherwise remain independent publisher-page checks.
+On recovery the available feed is scanned over a bounded 30-day window, capped
+at 500 entries; a short publisher feed cannot establish complete backfill.
+The public dashboard lists outstanding gaps; Emerging Threat Watch independently
+checks publisher pages and primary advisories, not inferred RSS success.
+No private acknowledgment or enterprise data is written here.

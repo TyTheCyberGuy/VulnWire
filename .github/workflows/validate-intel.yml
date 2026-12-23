@@ -39,9 +39,14 @@ jobs:
           expected = ["PHP Security Advisories", "Dark Reading", "Crowdstrike Threat Research", "Recorded Future Research", "Fortinet Threat Research", "Trend Micro", "Intezer", "SpecterOps", "Sophos X-Ops Threat Research", "Red Hat Security Advisories", "Oracle Security Alerts", "Help Net Security", "PortSwigger Research", "Rapid7 Research", "Huntress Research"]
           failed = [name for name in expected if health.get(name, {}).get("status") not in ("checked", "checked_empty", "checked_filtered") or health.get(name, {}).get("raw_entries", 0) == 0]
           print("SOURCE_REGISTRY", json.dumps(data.get("source_registry", {}), sort_keys=True))
+          recovery = data["source_recovery"]
+          print("RECOVERY_SUMMARY", json.dumps({"sources": len(recovery["sources"]), "fallback_required": recovery["fallback_required"], "alternatives_active": recovery["alternatives_active"]}))
+          assert set(health).issubset(recovery["sources"])
+          assert all(name in recovery["sources"] for name, entry in data["source_registry"].items() if entry["status"] == "manual")
           if failed:
               raise SystemExit("Expected working source unavailable or empty: " + ", ".join(failed))
           php = health["PHP Security Advisories"]
           if php["status"] not in ("checked", "checked_empty"):
               raise SystemExit("PHP primary source unavailable or partial; review before deployment.")
           PY
+
