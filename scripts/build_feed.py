@@ -77,6 +77,7 @@ def main() -> None:
         "item_count": len(items),
         "news_generated_at": news_metadata.get("generated_at"),
         "source_registry": news_metadata.get("source_registry", {}),
+        "source_recovery": news_metadata.get("source_recovery", {}),
         "feed_health": news_metadata.get("feed_health", {}),
         "feed_health_details": news_metadata.get("feed_health_details", {}),
         "items": items,
@@ -86,3 +87,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
