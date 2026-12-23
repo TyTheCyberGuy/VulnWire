@@ -257,7 +257,11 @@ def collect_feed(feed, health=None, previous=None, budget=None):
         detail["http_status"] = resp.status_code
         detail["final_url"] = resp.url
         resp.raise_for_status()
-        parsed = feedparser.parse(resp.content, response_headers={"content-location": resp.url})
+        # Retain the original HTTP content type. With only content-location,
+        # feedparser can report NonXMLContentType on otherwise valid RSS.
+        headers = {k.lower(): v for k, v in resp.headers.items()}
+        headers["content-location"] = resp.url
+        parsed = feedparser.parse(resp.content, response_headers=headers)
         detail["raw_entries"] = len(parsed.entries)
         detail["entries_examined"] = min(len(parsed.entries), MAX_PER_FEED)
         detail["entry_limit_reached"] = len(parsed.entries) > MAX_PER_FEED
@@ -266,7 +270,13 @@ def collect_feed(feed, health=None, previous=None, budget=None):
             detail["status"] = "invalid_feed"
             log.warning("Invalid or non-RSS/Atom response from %s", name)
             return []
-        detail["status"] = "partial" if getattr(parsed, "bozo", False) else "checked"
+        warning = getattr(parsed, "bozo_exception", None)
+        if getattr(parsed, "bozo", False):
+            detail["parse_warning"] = type(warning).__name__
+            benign = detail["parse_warning"] in ("NonXMLContentType", "CharacterEncodingOverride")
+            detail["status"] = "checked" if benign and parsed.entries else "partial"
+        else:
+            detail["status"] = "checked"
     except Exception as exc:
         detail["error"] = type(exc).__name__
         log.warning("Failed to retrieve %s: %s", name, type(exc).__name__)
@@ -354,9 +364,9 @@ def collect_feed(feed, health=None, previous=None, budget=None):
         elif not items:
             detail["status"] = "checked_filtered"
         detail["last_successful_check"] = checked
-        latest = detail.get("latest_published")
-        if latest and (datetime.now(timezone.utc) - datetime.fromisoformat(latest)).total_seconds() > 7 * 86400:
-            detail["content_stale"] = True
+    latest = detail.get("latest_published")
+    if latest and (datetime.now(timezone.utc) - datetime.fromisoformat(latest)).total_seconds() > 7 * 86400:
+        detail["content_stale"] = True
     log.info("  -> %s | HTTP %s | raw=%d classified=%d", name, detail.get("http_status"), detail["raw_entries"], len(items))
     return items
 
