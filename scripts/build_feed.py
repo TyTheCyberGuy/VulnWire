@@ -75,6 +75,8 @@ def main() -> None:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source_run_id": os.environ.get("GITHUB_RUN_ID", "local"),
         "item_count": len(items),
+        "news_generated_at": news_metadata.get("generated_at"),
+        "source_registry": news_metadata.get("source_registry", {}),
         "feed_health": news_metadata.get("feed_health", {}),
         "feed_health_details": news_metadata.get("feed_health_details", {}),
         "items": items,

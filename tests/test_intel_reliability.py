@@ -81,6 +81,26 @@ class IntelReliabilityTests(unittest.TestCase):
         self.assertEqual(health["large"]["entries_examined"], 16)
         self.assertFalse(health["large"]["priority_window_truncated"])
 
+    def test_undated_feed_is_not_assumed_fresh(self):
+        entry = types.SimpleNamespace(title="Critical RCE in PHP", summary="Security update", link="https://example.org/advisory")
+        parsed = types.SimpleNamespace(entries=[entry], version="rss20", bozo=False)
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed):
+            collect_news.collect_feed({"name":"undated", "url":"https://example.org/feed"}, health, budget=[0])
+        self.assertTrue(health["undated"]["publication_freshness_unknown"])
+        self.assertEqual(health["undated"]["missing_publication_dates"], 1)
+
+    def test_registry_does_not_count_manual_sources_as_checked(self):
+        active = {feed["name"] for feed in collect_news.FEEDS}
+        for name, record in collect_news.SOURCE_REGISTRY.items():
+            with self.subTest(name=name):
+                self.assertNotIn(name, active)
+                self.assertIn(record["status"], ("manual", "consolidated"))
+                if record["status"] == "manual":
+                    self.assertTrue(record["url"].startswith("https://"))
+                else:
+                    self.assertIn(record["replacement"], active)
+
     def test_valid_empty_feed(self):
         parsed = types.SimpleNamespace(entries=[], version="rss20", bozo=False)
         health = {}

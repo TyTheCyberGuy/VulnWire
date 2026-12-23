@@ -53,7 +53,7 @@ FEEDS = [
     {"name": "The Hacker News",            "url": "https://feeds.feedburner.com/TheHackersNews",                                    "source_type": "news"},
     {"name": "BleepingComputer",           "url": "https://www.bleepingcomputer.com/feed/",                                         "source_type": "news"},
     {"name": "Krebs on Security",          "url": "https://krebsonsecurity.com/feed/",                                              "source_type": "news"},
-    {"name": "Dark Reading",               "url": "https://www.darkreading.com/rss/all.xml",                                        "source_type": "news"},
+    {"name": "Dark Reading",               "url": "https://www.darkreading.com/rss.xml",                                        "source_type": "news"},
     {"name": "SecurityWeek",               "url": "https://www.securityweek.com/feed/",                                             "source_type": "news"},
     {"name": "The Record",                 "url": "https://therecord.media/feed/",                                                  "source_type": "news"},
     {"name": "Ars Technica Security",      "url": "https://arstechnica.com/tag/security/feed/",                                     "source_type": "news"},
@@ -62,7 +62,6 @@ FEEDS = [
     {"name": "Infosecurity Magazine",      "url": "http://www.infosecurity-magazine.com/rss/news/",                                 "source_type": "news"},
     {"name": "Schneier on Security",       "url": "https://www.schneier.com/blog/atom.xml",                                         "source_type": "news"},
     {"name": "Troy Hunt",                  "url": "https://www.troyhunt.com/rss/",                                                  "source_type": "news"},
-    {"name": "HackerOne",                  "url": "https://www.hackerone.com/blog.rss",                                             "source_type": "news"},
     # Insurance industry
     {"name": "Insurance Journal",          "url": "https://www.insurancejournal.com/rss/news/national/",                            "source_type": "news"},
     {"name": "Reinsurance News",           "url": "https://www.reinsurancene.ws/feed/",                                             "source_type": "news"},
@@ -75,35 +74,28 @@ FEEDS = [
     {"name": "Check Point Research",       "url": "https://research.checkpoint.com/feed/",                                          "source_type": "vendor_research"},
     {"name": "SentinelOne Labs",           "url": "https://www.sentinelone.com/labs/feed/",                                         "source_type": "vendor_research"},
     {"name": "Qualys Blog",                "url": "https://blog.qualys.com/feed",                                                   "source_type": "vendor_research"},
-    {"name": "Microsoft MSRC",             "url": "https://msrc.microsoft.com/blog/feed",                                           "source_type": "vendor_research"},
     {"name": "Microsoft Security Blog",    "url": "https://www.microsoft.com/security/blog/feed/",                                  "source_type": "vendor_research"},
     {"name": "watchTowr Labs",             "url": "https://labs.watchtowr.com/rss/",                                                "source_type": "vendor_research"},
-    {"name": "Horizon3 Attack Research",   "url": "https://horizon3.ai/feed/",                                                      "source_type": "vendor_research"},
     {"name": "ZDI Published Advisories",   "url": "https://www.zerodayinitiative.com/rss/published/",                               "source_type": "vendor_research"},
-    {"name": "Crowdstrike Threat Research","url": "https://www.crowdstrike.com/blog/category/threat-intel-research/feed",           "source_type": "vendor_research"},
-    {"name": "Recorded Future Threat Intel","url": "https://www.recordedfuture.com/category/threat-intelligence/feed/",            "source_type": "vendor_research"},
-    {"name": "Recorded Future Vuln Mgmt", "url": "https://www.recordedfuture.com/category/vulnerability-management/feed/",         "source_type": "vendor_research"},
+    {"name": "Crowdstrike Threat Research","url": "https://www.crowdstrike.com/en-us/blog/feed",           "source_type": "vendor_research"},
+    {"name": "Recorded Future Research","url": "https://www.recordedfuture.com/feed",            "source_type": "vendor_research"},
     {"name": "Mandiant",                   "url": "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v",                                "source_type": "vendor_research"},
     {"name": "Bitdefender Labs",           "url": "https://www.bitdefender.com/blog/api/rss/labs/",                                 "source_type": "vendor_research"},
     {"name": "EclecticIQ",                 "url": "https://blog.eclecticiq.com/rss.xml",                                            "source_type": "vendor_research"},
     {"name": "Malwarebytes Labs",          "url": "https://blog.malwarebytes.com/feed/",                                            "source_type": "vendor_research"},
     {"name": "SecureList (Kaspersky)",     "url": "https://securelist.com/feed/",                                                   "source_type": "vendor_research"},
     {"name": "Proofpoint",                 "url": "https://www.proofpoint.com/us/rss.xml",                                          "source_type": "vendor_research"},
-    {"name": "IBM Security Intelligence",  "url": "https://securityintelligence.com/feed/",                                         "source_type": "vendor_research"},
-    {"name": "Fortinet Threat Research",   "url": "http://feeds.feedburner.com/fortinet/blog/threat-research",                      "source_type": "vendor_research"},
-    {"name": "Trend Micro",                "url": "http://feeds.trendmicro.com/TrendMicroSimplySecurity",                           "source_type": "vendor_research"},
+    {"name": "Fortinet Threat Research",   "url": "https://feeds.fortinet.com/fortinet/blog/threat-research",                      "source_type": "vendor_research"},
+    {"name": "Trend Micro",                "url": "https://feeds.feedburner.com/TrendMicroResearch",                           "source_type": "vendor_research"},
     {"name": "VirusTotal Blog",            "url": "https://blog.virustotal.com/feeds/posts/default",                                "source_type": "vendor_research"},
-    {"name": "Intezer",                    "url": "https://www.intezer.com/blog/feed/",                                             "source_type": "vendor_research"},
+    {"name": "Intezer",                    "url": "https://research.intezer.com/blog/index.xml",                                             "source_type": "vendor_research"},
     {"name": "Cofense",                    "url": "https://cofense.com/feed/",                                                      "source_type": "vendor_research"},
-    {"name": "Digital Shadows",            "url": "https://www.digitalshadows.com/blog-and-research/feed/",                         "source_type": "vendor_research"},
-    {"name": "SpecterOps",                 "url": "https://posts.specterops.io/feed",                                               "source_type": "vendor_research"},
+    {"name": "SpecterOps",                 "url": "https://specterops.io/feed/",                                               "source_type": "vendor_research"},
     {"name": "Quarkslab",                  "url": "https://blog.quarkslab.com/feeds/all.rss.xml",                                   "source_type": "vendor_research"},
-    {"name": "Secureworks",                "url": "https://www.secureworks.com/rss?feed=blog&category=research-intelligence",        "source_type": "vendor_research"},
+    {"name": "Sophos X-Ops Threat Research",                "url": "https://www.sophos.com/en-us/category/threat-research/feed",        "source_type": "vendor_research"},
     {"name": "Google Online Security",     "url": "https://googleonlinesecurity.blogspot.com/atom.xml",                             "source_type": "vendor_research"},
     {"name": "Broadcom Symantec",          "url": "https://sed-cms.broadcom.com/rss/v1/blogs/rss.xml",                              "source_type": "vendor_research"},
-    {"name": "Anomali",                    "url": "https://www.anomali.com/site/blog-rss",                                          "source_type": "vendor_research"},
     {"name": "Cloudflare Security",        "url": "https://blog.cloudflare.com/tag/security/rss",                                   "source_type": "vendor_research"},
-    {"name": "Fox-IT",                     "url": "https://blog.fox-it.com/feed/",                                                  "source_type": "vendor_research"},
     {"name": "0patch Blog",                "url": "https://blog.0patch.com/feeds/posts/default",                                    "source_type": "vendor_research"},
     {"name": "Virus Bulletin",             "url": "https://www.virusbulletin.com/rss",                                              "source_type": "vendor_research"},
     # Primary advisory subscriptions documented by the vendors themselves.
@@ -113,6 +105,12 @@ FEEDS = [
     {"name": "Fortinet PSIRT", "url": "https://fortiguard.fortinet.com/rss/ir.xml", "source_type": "vendor_research", "primary": True},
     {"name": "AWS Security Bulletins", "url": "https://aws.amazon.com/security/security-bulletins/rss/feed/", "source_type": "vendor_research", "primary": True},
     {"name": "Ubuntu Security Notices", "url": "https://ubuntu.com/security/notices/rss.xml", "source_type": "vendor_research", "primary": True},
+    {"name": "Red Hat Security Advisories", "url": "https://access.redhat.com/security/data/metrics/rhsa.rss", "source_type": "vendor_research", "primary": True},
+    {"name": "Oracle Security Alerts", "url": "https://www.oracle.com/ocom/groups/public/@otn/documents/webcontent/rss-otn-sec.xml", "source_type": "vendor_research", "primary": True},
+    {"name": "Help Net Security", "url": "https://www.helpnetsecurity.com/feed/", "source_type": "news"},
+    {"name": "PortSwigger Research", "url": "https://portswigger.net/research/rss", "source_type": "vendor_research"},
+    {"name": "Rapid7 Research", "url": "https://www.rapid7.com/blog/rss/", "source_type": "vendor_research"},
+    {"name": "Huntress Research", "url": "https://www.huntress.com/blog/rss.xml", "source_type": "vendor_research"},
     # Government / community advisories
     {"name": "CISA Advisories",            "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",                          "source_type": "gov_advisory"},
     {"name": "SANS ISC",                   "url": "https://isc.sans.edu/rssfeed_full.xml",                                          "source_type": "gov_advisory"},
@@ -122,6 +120,33 @@ FEEDS = [
     {"name": "US-CERT Current Activity",   "url": "https://us-cert.cisa.gov/ncas/current-activity.xml",                             "source_type": "gov_advisory"},
     {"name": "US-CERT Analysis Reports",   "url": "https://us-cert.cisa.gov/ncas/analysis-reports.xml",                             "source_type": "gov_advisory"},
 ]
+
+# Keep discontinued, consolidated, or inaccessible endpoints visible. These
+# records are NOT successfully checked RSS sources. A downstream consumer can
+# independently search the publisher's public page; no scraping/access bypass.
+SOURCE_REGISTRY = {
+    "HackerOne": {"status": "manual", "url": "https://www.hackerone.com/blog", "reason": "Old and candidate RSS endpoints returned 404; direct public publisher-page check required."},
+    "Horizon3 Attack Research": {"status": "manual", "url": "https://horizon3.ai/", "reason": "RSS access returned HTTP 403; use public publisher-page search, do not bypass controls."},
+    "IBM Security Intelligence": {"status": "manual", "url": "https://www.ibm.com/think/topics/cybersecurity", "reason": "Old feed failed; candidate URLs redirected to HTML. Check IBM public X-Force research separately."},
+    "Digital Shadows": {"status": "manual", "url": "https://www.reliaquest.com/blog/category/threat-research/", "reason": "Acquired by ReliaQuest; candidate successor feeds returned 404. Check successor research page; not equivalent full coverage."},
+    "Anomali": {"status": "manual", "url": "https://www.anomali.com/blog", "reason": "RSS redirected to HTML or returned 404; check the public blog."},
+    "Fox-IT": {"status": "manual", "url": "https://www.nccgroup.com/research/", "reason": "Old Fox-IT feed returned 404; NCC Group candidate feeds returned HTML/404. Check parent research page and public Fox-IT advisories."},
+    "Microsoft MSRC blog": {"status": "manual", "url": "https://www.microsoft.com/en-us/msrc/blog", "reason": "Legacy and candidate blog RSS redirect to HTML. Microsoft Security Update Guide is a verified independent primary advisory feed; blog coverage needs separate checks."},
+    "Recorded Future Vuln Mgmt": {"status": "consolidated", "replacement": "Recorded Future Research", "reason": "Both former category feeds returned 404; one publisher-wide feed is the verified alternative; exact category coverage is not guaranteed."},
+    "Recorded Future Threat Intel": {"status": "consolidated", "replacement": "Recorded Future Research", "reason": "Consolidated with the publisher-wide feed; category coverage is not guaranteed."},
+    "Secureworks": {"status": "consolidated", "replacement": "Sophos X-Ops Threat Research", "reason": "Secureworks was acquired by Sophos and CTU joined X-Ops. Successor threat-research RSS verified; historical coverage may differ."},
+}
+
+# These active feeds may have older publications or missing dates. Downstream
+# consumers should compare against the official publication page rather than
+# assume a working RSS endpoint is fresh.
+SOURCE_PUBLICATION_PAGES = {
+    "Mandiant": "https://cloud.google.com/blog/topics/threat-intelligence",
+    "Crowdstrike Threat Research": "https://www.crowdstrike.com/en-us/blog/",
+    "Trend Micro": "https://www.trendmicro.com/en_us/research.html",
+    "Intezer": "https://research.intezer.com/blog/",
+    "Oracle Security Alerts": "https://www.oracle.com/security-alerts/",
+}
 
 CATEGORY_KEYWORDS = {
     "data_breaches": [
@@ -284,6 +309,10 @@ def collect_feed(feed, health=None, previous=None, budget=None):
         detail["entry_limit_reached"] = len(parsed.entries) > len(selected)
         detail["priority_window_truncated"] = len(recent) > MAX_RECENT_PER_FEED
         detail["latest_published"] = max((d for d in dates if d), default=None)
+        detail["missing_publication_dates"] = sum(d is None for d in dates)
+        detail["publication_freshness_unknown"] = bool(dates) and not detail["latest_published"]
+        if name in SOURCE_PUBLICATION_PAGES:
+            detail["publication_page"] = SOURCE_PUBLICATION_PAGES[name]
         if not getattr(parsed, "version", ""):
             detail["status"] = "invalid_feed"
             log.warning("Invalid or non-RSS/Atom response from %s", name)
@@ -461,7 +490,7 @@ def main():
             detail["last_successful_check"] = old_health.get(name, {}).get("last_successful_check")
         log.info("SOURCE_HEALTH %s %s", name, json.dumps(detail, sort_keys=True))
 
-    degraded = [name for name, detail in feed_health_details.items() if detail["status"] in ("failed", "invalid_feed", "partial") or detail.get("content_stale")]
+    degraded = [name for name, detail in feed_health_details.items() if detail["status"] in ("failed", "invalid_feed", "partial") or detail.get("content_stale") or detail.get("publication_freshness_unknown")]
     if degraded:
         log.warning("Degraded source coverage (see individual diagnostics): %s", ", ".join(degraded))
 
@@ -525,6 +554,7 @@ def main():
         "categories":     list(CATEGORY_KEYWORDS.keys()),
         "feed_health":    feed_health,
         "feed_health_details": feed_health_details,
+        "source_registry": SOURCE_REGISTRY,
         "item_count":     len(all_items),
         "items":          strip_internal_keys(all_items),
     }
