@@ -4,11 +4,22 @@ on:
   schedule:
     # News + KEV intel refresh every 2 hours (RSS flows continuously;
     # KEV updates weekday business hours — 2h keeps both fresh).
-    - cron: "0 */2 * * *"
+    - cron: "17 */2 * * *"
+  # Refresh immediately when collector code or its workflow changes. Generated
+  # data-only commits cannot trigger this workflow.
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/collect.yml"
   workflow_dispatch: {}     # manual trigger from the Actions tab
 
 permissions:
   contents: write
+
+concurrency:
+  group: vulnwire-collection-main
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -16,6 +27,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,17 +53,18 @@ jobs:
         run: python scripts/collect_news.py
 
       - name: Run EPSS surge detector (daily — EPSS itself publishes once per day)
-        # The shell gates this to the 12:00 UTC run (or manual dispatch).
+        # Catch up on the first available run after noon UTC if the daily
+        # output has not refreshed; no dependency on an exact start hour.
         # Running it more often adds no signal and shrinks per-run deltas,
         # weakening surge detection.
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          HOUR=$(date -u +%H)
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$HOUR" = "12" ]; then
+          DUE=$(python -c 'import json, datetime as d; from pathlib import Path; now=d.datetime.now(d.timezone.utc); p=Path("data/movers.json"); last=json.loads(p.read_text()).get("generated_at","") if p.exists() else ""; target=(now if now.hour>=12 else now-d.timedelta(days=1)).date().isoformat(); print("yes" if last[:10]<target else "no")')
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$DUE" = "yes" ]; then
             python scripts/collect_epss_movers.py
           else
-            echo "Skipping EPSS movers — runs at 12:00 UTC only (EPSS publishes daily)."
+            echo "Skipping EPSS movers — daily output already refreshed."
           fi
 
       - name: Build unified integration feed
@@ -62,4 +76,5 @@ jobs:
           git config user.email "actions@github.com"
           git add data/intel.json data/news.json data/movers.json data/epss_state.json data/feed.json
           git diff --quiet --cached || git commit -m "chore: refresh VulnWire feeds"
-          git push
+          git pull --rebase origin main
+          git push origin main
