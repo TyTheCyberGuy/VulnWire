@@ -28,12 +28,39 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger("vulnwire-feed")
 
 
-def load(path: Path) -> list[dict]:
+def load_payload(path: Path) -> dict:
     try:
-        return json.loads(path.read_text()).get("items", [])
-    except (OSError, json.JSONDecodeError):
-        log.warning("Could not load %s — skipping", path)
-        return []
+        data = json.loads(path.read_text())
+        if not isinstance(data, dict) or not isinstance(data.get("items"), list) or any(not isinstance(i, dict) for i in data["items"]):
+            raise ValueError("invalid item list")
+        return data
+    except (OSError, ValueError):
+        log.warning("Could not load %s — unavailable", path)
+        return {}
+
+
+def age_hours(value, now):
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        age = (now - dt).total_seconds() / 3600
+        return round(age, 3) if age >= -5 / 60 else None
+    except (ValueError, TypeError):
+        return None
+
+
+def component_health(payload, outcome, now, maximum_age):
+    age = age_hours(payload.get("generated_at"), now)
+    if not payload or age is None:
+        status = "unavailable"
+    elif outcome in ("failure", "cancelled", "skipped"):
+        status = "degraded"
+    elif age > maximum_age:
+        status = "stale"
+    else:
+        status = "checked" if outcome == "success" else "timestamp_only"
+    return {"status": status, "step_outcome": outcome or "unknown", "generated_at": payload.get("generated_at"),
+            "source_run_id": payload.get("source_run_id"), "age_hours": age}
+
 
 
 def normalize(item: dict) -> dict:
@@ -42,6 +69,9 @@ def normalize(item: dict) -> dict:
     out = dict(item)
     if "id" not in out and out.get("cve_id"):
         out["id"] = out["cve_id"]
+    if out.get("cve_id"):
+        out.setdefault("type", "cve")
+        out.setdefault("cve_ids", [out["cve_id"]])
     if "url" not in out and out.get("sources"):
         nvd = next((s["url"] for s in out["sources"] if s.get("name") == "NVD"), None)
         out["url"] = nvd or out["sources"][0].get("url")
@@ -54,11 +84,13 @@ def normalize(item: dict) -> dict:
 
 
 def main() -> None:
+    now = datetime.now(timezone.utc)
+    payloads = [load_payload(path) for path in SOURCES]
     items, seen = [], set()
-    for path in SOURCES:
-        for raw in load(path):
+    for payload in payloads:
+        for raw in payload.get("items", []):
             item = normalize(raw)
-            key = item.get("id") or item.get("title")
+            key = (item.get("type"), item.get("id") or item.get("title"))
             if key in seen:
                 continue
             seen.add(key)
@@ -66,22 +98,32 @@ def main() -> None:
 
     items.sort(key=lambda i: i.get("published") or "", reverse=True)
 
-    try:
-        news_metadata = json.loads(SOURCES[0].read_text())
-    except (OSError, json.JSONDecodeError):
-        news_metadata = {}
-    OUT.write_text(json.dumps({
+    news_metadata = payloads[0]
+    components = {name: component_health(payload, os.environ.get(env), now, limit)
+                  for name, payload, env, limit in zip(("news", "intel", "movers"), payloads,
+                      ("NEWS_OUTCOME", "INTEL_OUTCOME", "MOVERS_OUTCOME"), (4, 4, 30))}
+    # A collector can succeed as a process but report degraded per-source coverage.
+    if components["news"]["status"] == "checked" and (news_metadata.get("source_recovery", {}).get("fallback_required") or
+            any(h.get("status") not in ("checked", "checked_empty", "checked_filtered") for h in news_metadata.get("feed_health_details", {}).values())):
+        components["news"]["status"] = "degraded"
+    # Atomic replacement: consumers never receive a partially written JSON file.
+    temporary = OUT.with_suffix(".tmp")
+    temporary.write_text(json.dumps({
         "schema_version": FEED_SCHEMA,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": now.isoformat(timespec="seconds"),
         "source_run_id": os.environ.get("GITHUB_RUN_ID", "local"),
         "item_count": len(items),
         "news_generated_at": news_metadata.get("generated_at"),
+        "intel_generated_at": payloads[1].get("generated_at"),
+        "movers_generated_at": payloads[2].get("generated_at"),
+        "component_health": components,
         "source_registry": news_metadata.get("source_registry", {}),
         "source_recovery": news_metadata.get("source_recovery", {}),
         "feed_health": news_metadata.get("feed_health", {}),
         "feed_health_details": news_metadata.get("feed_health_details", {}),
         "items": items,
     }, indent=2))
+    temporary.replace(OUT)
     log.info("Unified feed: %d items -> %s", len(items), OUT)
 
 
