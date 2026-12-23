@@ -106,9 +106,11 @@ FEEDS = [
     {"name": "0patch Blog",                "url": "https://blog.0patch.com/feeds/posts/default",                                    "source_type": "vendor_research"},
     {"name": "Virus Bulletin",             "url": "https://www.virusbulletin.com/rss",                                              "source_type": "vendor_research"},
     # Primary advisory subscriptions documented by the vendors themselves.
+    {"name": "PHP Release Announcements", "url": "https://news-web.php.net/group.php?format=rss&group=php.announce", "source_type": "vendor_research", "primary": True},
+    {"name": "Microsoft Security Update Guide", "url": "https://api.msrc.microsoft.com/update-guide/rss", "source_type": "vendor_research", "primary": True},
     {"name": "Cisco PSIRT", "url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml", "source_type": "vendor_research", "primary": True},
     {"name": "Fortinet PSIRT", "url": "https://fortiguard.fortinet.com/rss/ir.xml", "source_type": "vendor_research", "primary": True},
-    {"name": "AWS Security Bulletins", "url": "https://aws.amazon.com/security/security-bulletins/rss/", "source_type": "vendor_research", "primary": True},
+    {"name": "AWS Security Bulletins", "url": "https://aws.amazon.com/security/security-bulletins/rss/feed/", "source_type": "vendor_research", "primary": True},
     {"name": "Ubuntu Security Notices", "url": "https://ubuntu.com/security/notices/rss.xml", "source_type": "vendor_research", "primary": True},
     # Government / community advisories
     {"name": "CISA Advisories",            "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",                          "source_type": "gov_advisory"},
