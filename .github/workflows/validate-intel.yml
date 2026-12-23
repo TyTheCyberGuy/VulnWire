@@ -33,6 +33,9 @@ jobs:
           health = data["feed_health_details"]
           for name, details in health.items():
               print(name, details["status"], "HTTP", details.get("http_status"), "raw", details["raw_entries"], "classified", details["classified_entries"])
+          for item in data["items"]:
+              if item.get("source") == "PHP Security Advisories":
+                  print("PHP_ADVISORY", item.get("published"), item.get("cve_ids"), item.get("badges", {}).get("cvss_rating"), item.get("badges", {}).get("cvss_score"))
           php = health["PHP Security Advisories"]
           if php["status"] not in ("checked", "checked_empty"):
               raise SystemExit("PHP primary source unavailable or partial; review before deployment.")
