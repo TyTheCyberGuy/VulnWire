@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-22T18:46:20+00:00",
-  "source_run_id": "51139495987",
+  "generated_at": "2026-12-23T00:12:08+00:00",
+  "source_run_id": "51204926404",
   "item_count": 25,
   "items": [
     {
@@ -58,64 +58,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2025-4123",
-      "title": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
-      "vendor": "Grafana",
-      "product": "Grafana",
-      "description": "Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user\u2019s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized reading of resources.",
-      "date_added_to_kev": "2026-12-16",
-      "action_due_date": "2026-12-30",
-      "severity": {
-        "cvss_v3_score": 7.6,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:L",
-        "rating": "High"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 77,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 99% probability of exploitation within 30 days. CVSS v3 base score 7.6."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "web application"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Grafana",
-        "when": "2026-12-16",
-        "technology": "Grafana",
-        "upgrade_action": "Apply current vendor patches for Grafana per the advisory (CISA remediation due date: 2026-12-30)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; EPSS puts exploitation probability at 99% within 30 days."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 7.6,
-        "cvss_rating": "High",
-        "priority_label": "Patch within 48h",
-        "epss_score": 0.9881
-      },
-      "impact": {
-        "affected_versions": "Grafana (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Grafana installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123"
         }
       ]
     },
@@ -402,6 +344,63 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-138442",
+      "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "description": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (\u201cunsafe reflection\u201d) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+      "date_added_to_kev": "2026-12-22",
+      "action_due_date": "2026-12-25",
+      "severity": {
+        "cvss_v3_score": 10.0,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS v3 base score 10.0."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running ServiceNow AI Platform",
+        "when": "2026-12-22",
+        "technology": "ServiceNow AI Platform",
+        "upgrade_action": "Apply current vendor patches for ServiceNow AI Platform per the advisory (CISA remediation due date: 2026-12-25)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical; critical severity means full compromise is likely if reached; edge/network devices are internet-facing and a top initial-access vector."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 10.0,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "epss_score": 0.0158
+      },
+      "impact": {
+        "affected_versions": "ServiceNow AI Platform (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Identify all internet-facing ServiceNow AI Platform devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
         }
       ]
     },
@@ -978,6 +977,64 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-145459",
+      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "description": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "date_added_to_kev": "2026-12-22",
+      "action_due_date": "2026-12-25",
+      "severity": {
+        "cvss_v3_score": 7.0,
+        "cvss_v3_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "rating": "High"
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 52,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS v3 base score 7.0."
+      },
+      "vulnerability_class_tags": [
+        "web application",
+        "denial of service"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Apple iOS and iPadOS",
+        "when": "2026-12-22",
+        "technology": "Apple iOS and iPadOS",
+        "upgrade_action": "Apply current vendor patches for Apple iOS and iPadOS per the advisory (CISA remediation due date: 2026-12-25)",
+        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "cvss_score": 7.0,
+        "cvss_rating": "High",
+        "priority_label": "Expedited cycle",
+        "epss_score": 0.0036
+      },
+      "impact": {
+        "affected_versions": "Apple iOS and iPadOS (specific versions not provided, assume all vulnerable until vendor clarifies)",
+        "how_to_check": "Check MDM inventory for the named apps; review any linked accounts or API keys for exposure."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-152070",
       "title": "Acronis Backup Improper Authorization Vulnerability",
       "vendor": "Acronis",
@@ -1259,64 +1316,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2025-4576",
-      "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-      "vendor": "Liferay",
-      "product": "Portal and DXP",
-      "description": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry\u2019s cover image caption. The script could execute in a user\u2019s browser.",
-      "date_added_to_kev": "2026-12-16",
-      "action_due_date": "2026-12-19",
-      "severity": {
-        "cvss_v3_score": 6.1,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "rating": "Medium"
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 46,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 4% probability of exploitation within 30 days. CVSS v3 base score 6.1."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "web application"
-      ],
-      "impact_type": "Cross-Site Scripting",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Liferay Portal and DXP",
-        "when": "2026-12-16",
-        "technology": "Liferay Portal and DXP",
-        "upgrade_action": "Apply current vendor patches for Liferay Portal and DXP per the advisory (CISA remediation due date: 2026-12-19)",
-        "why_it_matters": "This matters because exploitation is confirmed or actively occurring, not theoretical."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "cvss_score": 6.1,
-        "cvss_rating": "Medium",
-        "priority_label": "Expedited cycle",
-        "epss_score": 0.0351
-      },
-      "impact": {
-        "affected_versions": "Liferay Portal and DXP (specific versions not provided, assume all vulnerable until vendor clarifies)",
-        "how_to_check": "Inventory all Liferay Portal and DXP installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576"
         }
       ]
     },
