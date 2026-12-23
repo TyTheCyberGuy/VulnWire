@@ -122,6 +122,15 @@ header::before {
 }
 .feed-meta .highlight { color: var(--green); }
 
+/* Source coverage is distinct from vulnerability severity. */
+.coverage-panel { border: 1px solid var(--border); background: var(--bg-secondary); border-radius: var(--radius); margin: 0 0 16px; padding: 12px 16px; font-size: 13px; }
+.coverage-panel summary { cursor: pointer; color: var(--text-body); font-weight: 600; }
+.coverage-panel[data-state="degraded"] summary, .coverage-panel[data-state="unknown"] summary { color: var(--amber); }
+.coverage-panel[data-state="checked"] summary { color: var(--green); }
+.coverage-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(235px,1fr)); gap: 6px 16px; margin-top: 12px; max-height: 320px; overflow: auto; }
+.coverage-row { padding: 7px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.coverage-meta { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.coverage-row[data-state="failed"], .coverage-row[data-state="invalid_feed"], .coverage-row[data-state="partial"], .coverage-row[data-state="manual"], .coverage-row[data-state="retired"] { color: var(--amber); }
 /* ─── Stats Strip ──────────────────────────────────────── */
 .stats-strip {
   display: grid;
@@ -789,6 +798,12 @@ footer .right { text-align: right; line-height: 1.8; }
   </div>
 </header>
 
+<details class="coverage-panel" id="coveragePanel" data-state="unknown">
+  <summary id="coverageSummary">Source coverage: awaiting collection data</summary>
+  <div class="coverage-meta" id="coverageMeta"></div>
+  <div class="coverage-grid" id="coverageGrid"></div>
+</details>
+
 <!-- ─── Stats Strip ─────────────────────────────────────────── -->
 <div class="stats-strip" id="statsStrip"></div>
 
@@ -850,7 +865,7 @@ footer .right { text-align: right; line-height: 1.8; }
 <!-- ─── Footer ──────────────────────────────────────────────── -->
 <footer>
   <div>
-    <span class="sys">STATUS: <b>OPERATIONAL</b></span>
+    <span class="sys">STATUS: <b id="systemStatus">UNKNOWN</b></span>
     &nbsp;&nbsp;
     <span>SOURCE: AUTOMATED OSINT SYNTHESIS · PUBLIC RSS + CISA KEV + NVD + FIRST EPSS</span>
   </div>
@@ -1465,12 +1480,50 @@ async function safeFetch(path) {
   } catch { return null; }
 }
 
+function renderSourceHealth(news, intel) {
+  const panel = document.getElementById("coveragePanel");
+  const summary = document.getElementById("coverageSummary");
+  const meta = document.getElementById("coverageMeta");
+  const grid = document.getElementById("coverageGrid");
+  const footer = document.getElementById("systemStatus");
+  const sources = Object.entries(news?.feed_health_details || {});
+  const retired = Object.entries(news?.source_registry || {});
+  const bad = sources.filter(([, h]) => !["checked","checked_empty","checked_filtered"].includes(h.status));
+  const older = sources.filter(([, h]) => h.content_stale);
+  const undated = sources.filter(([, h]) => h.publication_freshness_unknown);
+  const ageHours = d => d && Number.isFinite(Date.parse(d)) ? (Date.now() - Date.parse(d)) / 3600000 : Infinity;
+  const feedStale = ageHours(news?.generated_at) > 4 || ageHours(intel?.generated_at) > 4;
+  const manual = retired.filter(([, h]) => h.status === "manual");
+  const degraded = bad.length || older.length || undated.length || feedStale || manual.length;
+  const state = !sources.length ? "unknown" : degraded ? "degraded" : "checked";
+  panel.dataset.state = state;
+  summary.textContent = sources.length
+    ? "Source coverage: " + (sources.length - bad.length) + "/" + sources.length + " checked · " + bad.length + " failed/partial · " + older.length + " older publications" + (undated.length ? " · " + undated.length + " undated" : "") + (manual.length ? " · " + manual.length + " manual checks" : "") + (feedStale ? " · collection late" : "")
+    : "Source coverage unknown — await the next collector refresh";
+  const format = d => d && Number.isFinite(Date.parse(d)) ? new Date(d).toISOString().slice(0,16).replace("T"," ") + " UTC" : "unknown";
+  meta.textContent = "News collected: " + format(news?.generated_at) + " · KEV/intel collected: " + format(intel?.generated_at) + " · older publications may be normal for low-frequency sources.";
+  footer.textContent = state === "checked" ? "COLLECTION CHECKED" : state === "unknown" ? "COVERAGE UNKNOWN" : "COVERAGE DEGRADED";
+  footer.style.color = state === "checked" ? "var(--green)" : "var(--amber)";
+  grid.replaceChildren();
+  const ordered = [...sources].sort((a,b) => Number(["checked","checked_empty","checked_filtered"].includes(a[1].status)) - Number(["checked","checked_empty","checked_filtered"].includes(b[1].status)) || a[0].localeCompare(b[0]));
+  for (const [name, h] of [...ordered, ...retired]) {
+    const row = el("div", "coverage-row");
+    row.dataset.state = h.status || "unknown";
+    row.appendChild(el("div", "", name + " — " + (h.status || "unknown").replaceAll("_", " ")));
+    const description = h.reason || ("Raw " + (h.raw_entries ?? "unknown") + " · classified " + (h.classified_entries ?? "unknown") + (h.http_status ? " · HTTP " + h.http_status : "") + " · last check " + format(h.last_successful_check) + " · latest publication " + format(h.latest_published) + (h.publication_freshness_unknown ? " (freshness unknown)" : ""));
+    row.appendChild(el("div", "coverage-meta", description));
+    grid.appendChild(row);
+  }
+}
+
 async function loadFeed() {
   const [news, intel, movers] = await Promise.all([
     safeFetch("./data/news.json"),
     safeFetch("./data/intel.json"),
     safeFetch("./data/movers.json"),
   ]);
+
+  renderSourceHealth(news, intel);
 
   if (!news && !intel) {
     document.getElementById("cardGrid").innerHTML =
