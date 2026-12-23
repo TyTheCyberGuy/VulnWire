@@ -28,15 +28,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import feedparser
+import requests
 
 import enrich
 import guidance
+import vendor_advisories
 
 OUTPUT_PATH = Path("data/news.json")
-SCHEMA_VERSION = "3.2"
+SCHEMA_VERSION = "3.3"
 
 MAX_PER_FEED = int(os.environ.get("VULNWIRE_MAX_PER_FEED", "15"))
 FETCH_ARTICLES = os.environ.get("VULNWIRE_FETCH_ARTICLES", "false").lower() == "true"
+# Always preserve promising headlines, and enrich a bounded number even when
+# broad article retrieval is disabled. This is a discovery signal, not a verdict.
+LEAD_RE = re.compile(r"\b(?:critical|rce|remote (?:code|command) execution|command injection|authentication bypass|zero[- ]day|actively exploited|active exploitation|emergency patch|security release)\b", re.I)
+ARTICLE_BUDGET = max(0, int(os.environ.get("VULNWIRE_PRIORITY_ARTICLE_BUDGET", "12")))
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("vulnwire-news")
@@ -76,7 +82,7 @@ FEEDS = [
     {"name": "Crowdstrike Threat Research","url": "https://www.crowdstrike.com/blog/category/threat-intel-research/feed",           "source_type": "vendor_research"},
     {"name": "Recorded Future Threat Intel","url": "https://www.recordedfuture.com/category/threat-intelligence/feed/",            "source_type": "vendor_research"},
     {"name": "Recorded Future Vuln Mgmt", "url": "https://www.recordedfuture.com/category/vulnerability-management/feed/",         "source_type": "vendor_research"},
-    {"name": "Mandiant",                   "url": "https://www.mandiant.com/resources/blog/rss.xml",                                "source_type": "vendor_research"},
+    {"name": "Mandiant",                   "url": "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v",                                "source_type": "vendor_research"},
     {"name": "Bitdefender Labs",           "url": "https://www.bitdefender.com/blog/api/rss/labs/",                                 "source_type": "vendor_research"},
     {"name": "EclecticIQ",                 "url": "https://blog.eclecticiq.com/rss.xml",                                            "source_type": "vendor_research"},
     {"name": "Malwarebytes Labs",          "url": "https://blog.malwarebytes.com/feed/",                                            "source_type": "vendor_research"},
@@ -99,6 +105,11 @@ FEEDS = [
     {"name": "Fox-IT",                     "url": "https://blog.fox-it.com/feed/",                                                  "source_type": "vendor_research"},
     {"name": "0patch Blog",                "url": "https://blog.0patch.com/feeds/posts/default",                                    "source_type": "vendor_research"},
     {"name": "Virus Bulletin",             "url": "https://www.virusbulletin.com/rss",                                              "source_type": "vendor_research"},
+    # Primary advisory subscriptions documented by the vendors themselves.
+    {"name": "Cisco PSIRT", "url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml", "source_type": "vendor_research", "primary": True},
+    {"name": "Fortinet PSIRT", "url": "https://fortiguard.fortinet.com/rss/ir.xml", "source_type": "vendor_research", "primary": True},
+    {"name": "AWS Security Bulletins", "url": "https://aws.amazon.com/security/security-bulletins/rss/", "source_type": "vendor_research", "primary": True},
+    {"name": "Ubuntu Security Notices", "url": "https://ubuntu.com/security/notices/rss.xml", "source_type": "vendor_research", "primary": True},
     # Government / community advisories
     {"name": "CISA Advisories",            "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",                          "source_type": "gov_advisory"},
     {"name": "SANS ISC",                   "url": "https://isc.sans.edu/rssfeed_full.xml",                                          "source_type": "gov_advisory"},
@@ -229,12 +240,34 @@ def normalize_title_key(title):
     return " ".join(words[:12])
 
 
-def collect_feed(feed):
-    log.info("Fetching feed: %s", feed["name"])
+def collect_feed(feed, health=None, previous=None, budget=None):
+    """Preserve the list return type; populate optional diagnostics by source."""
+    name = feed["name"]
+    checked = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    detail = {"url": feed["url"], "checked_at": checked, "status": "failed", "raw_entries": 0, "classified_entries": 0}
+    if health is not None:
+        health[name] = detail
+    previous = previous or {}
+    budget = budget if budget is not None else [ARTICLE_BUDGET]
+    log.info("Fetching feed: %s", name)
     try:
-        parsed = feedparser.parse(feed["url"])
+        resp = requests.get(feed["url"], headers=enrich.UA, timeout=(4, 12))
+        detail["http_status"] = resp.status_code
+        detail["final_url"] = resp.url
+        resp.raise_for_status()
+        parsed = feedparser.parse(resp.content, response_headers={"content-location": resp.url})
+        detail["raw_entries"] = len(parsed.entries)
+        detail["entries_examined"] = min(len(parsed.entries), MAX_PER_FEED)
+        detail["entry_limit_reached"] = len(parsed.entries) > MAX_PER_FEED
+        detail["latest_published"] = max((parse_published(e) for e in parsed.entries if parse_published(e)), default=None)
+        if not getattr(parsed, "version", ""):
+            detail["status"] = "invalid_feed"
+            log.warning("Invalid or non-RSS/Atom response from %s", name)
+            return []
+        detail["status"] = "partial" if getattr(parsed, "bozo", False) else "checked"
     except Exception as exc:
-        log.warning("Failed to parse %s: %s", feed["name"], exc)
+        detail["error"] = type(exc).__name__
+        log.warning("Failed to retrieve %s: %s", name, type(exc).__name__)
         return []
 
     items = []
@@ -246,15 +279,27 @@ def collect_feed(feed):
         url = getattr(entry, "link", "")
         if not (title and url):
             continue
-        if is_ad_or_noise(title, rss_summary):
+        lead = bool(LEAD_RE.search(title + " " + rss_summary))
+        if not (lead or feed.get("primary")) and is_ad_or_noise(title, rss_summary):
             log.debug("Dropping ad/noise: %s", title[:80])
             continue
         categories = classify(title, rss_summary)
+        if not categories and (lead or feed.get("primary")):
+            categories = ["vulnerabilities"]
         if not categories:
             continue
 
-        article_text = enrich.fetch_article_text(url) if FETCH_ARTICLES else None
-        full_context = title + ". " + (article_text or rss_summary)
+        # Fetch bounded high-value leads rather than every news article. Do not
+        # use missing CVE/score as evidence of low severity. Retry incomplete
+        # recent leads on later runs; verified primary advisories are independent.
+        old = previous.get(make_id(url), {})
+        if normalize_title_key(old.get("title", "")) != normalize_title_key(title):
+            old = {}  # shared category URLs are not evidence of the same story
+        article_text = None
+        if (FETCH_ARTICLES or (lead and not old.get("cve_ids"))) and budget[0] > 0:
+            budget[0] -= 1
+            article_text = enrich.fetch_article_text(url)
+        full_context = title + ". " + rss_summary + (". " + article_text if article_text else "")
 
         badges = enrich.extract_badges(full_context)
         targets = guidance.extract_targets(full_context)
@@ -265,6 +310,10 @@ def collect_feed(feed):
             targets.get("special"),
         )
         cve_ids = enrich.extract_cves(full_context)
+        # Preserve already retrieved metadata when a later RSS-only update has
+        # no CVE identifiers. Retain source facts but never infer exploitation.
+        if not cve_ids and old.get("cve_ids"):
+            cve_ids = old["cve_ids"]
         w5h = enrich.extract_w5h(
             title,
             article_text or rss_summary,
@@ -292,9 +341,21 @@ def collect_feed(feed):
             "badges":        badges,
             "impact":        impact,
             "cve_ids":       cve_ids,
+            "investigation_candidate": lead,
+            "enrichment_status": "article" if article_text else ("rss_with_cve" if cve_ids else "rss_only"),
         })
 
-    log.info("  -> %d classified items from %s", len(items), feed["name"])
+    detail["classified_entries"] = len(items)
+    if detail["status"] == "checked":
+        if not parsed.entries:
+            detail["status"] = "checked_empty"
+        elif not items:
+            detail["status"] = "checked_filtered"
+        detail["last_successful_check"] = checked
+        latest = detail.get("latest_published")
+        if latest and (datetime.now(timezone.utc) - datetime.fromisoformat(latest)).total_seconds() > 7 * 86400:
+            detail["content_stale"] = True
+    log.info("  -> %s | HTTP %s | raw=%d classified=%d", name, detail.get("http_status"), detail["raw_entries"], len(items))
     return items
 
 
@@ -330,9 +391,8 @@ RETENTION_DAYS = int(os.environ.get("VULNWIRE_RETENTION_DAYS", "21"))
 
 def load_previous():
     try:
-        prev = json.loads(OUTPUT_PATH.read_text())
-        return {i["id"]: i for i in prev.get("items", [])}
-    except (OSError, json.JSONDecodeError, KeyError):
+        return json.loads(OUTPUT_PATH.read_text())
+    except (OSError, json.JSONDecodeError):
         return {}
 
 
@@ -342,14 +402,26 @@ def strip_internal_keys(items):
 
 def main():
     now = datetime.now(timezone.utc)
-    previous = load_previous()
-
+    previous_payload = load_previous()
+    previous = {i["id"]: i for i in previous_payload.get("items", []) if i.get("id")}
+    old_health = previous_payload.get("feed_health_details", {})
     all_items = []
     feed_health = {}
-    for feed in FEEDS:
-        got = collect_feed(feed)
+    feed_health_details = {}
+    # Structured vendor advisories run independently and before news enrichment.
+    vendor_items, vendor_health = vendor_advisories.collect_php()
+    all_items.extend(vendor_items)
+    feed_health["PHP Security Advisories"] = len(vendor_items)
+    feed_health_details["PHP Security Advisories"] = vendor_health
+    budget = [ARTICLE_BUDGET]
+    for feed in sorted(FEEDS, key=lambda f: not f.get("primary", False)):
+        got = collect_feed(feed, feed_health_details, previous, budget)
         feed_health[feed["name"]] = len(got)
         all_items.extend(got)
+    for name, detail in feed_health_details.items():
+        if not detail.get("last_successful_check"):
+            detail["last_successful_check"] = old_health.get(name, {}).get("last_successful_check")
+        log.info("SOURCE_HEALTH %s %s", name, json.dumps(detail, sort_keys=True))
 
     dead = [n for n, c in feed_health.items() if c == 0]
     if dead:
@@ -362,7 +434,16 @@ def main():
 
     for item in all_items:
         old = previous.get(item["id"]) or {}
-        item["first_seen"] = old.get("first_seen") or now.isoformat(timespec="seconds")
+        if normalize_title_key(old.get("title", "")) != normalize_title_key(item.get("title", "")):
+            old = {}
+        first_seen = old.get("first_seen")
+        if first_seen and item.get("published"):
+            try:
+                if datetime.fromisoformat(first_seen) < datetime.fromisoformat(item["published"]):
+                    first_seen = None
+            except (ValueError, TypeError):
+                first_seen = None
+        item["first_seen"] = first_seen or now.isoformat(timespec="seconds")
 
     current_ids = {i["id"] for i in all_items}
     cutoff = now.timestamp() - RETENTION_DAYS * 86400
@@ -372,7 +453,18 @@ def main():
         ts = old_item.get("published") or old_item.get("first_seen") or ""
         try:
             if datetime.fromisoformat(ts).timestamp() >= cutoff:
-                all_items.append(old_item)
+                # Old heuristic active flags were never KEV verification.
+                # Do not reclassify an old report as confirmed on archive carryover.
+                archived = dict(old_item)
+                badges = dict(archived.get("badges") or {})
+                if badges.get("active_exploitation") and not badges.get("exploitation_status"):
+                    badges["active_exploitation"] = False
+                    badges["exploitation_status"] = "reported_unconfirmed"
+                    badges["priority_label"] = "Investigation required"
+                archived["badges"] = badges
+                if "investigation_candidate" not in archived:
+                    archived["investigation_candidate"] = bool(LEAD_RE.search(archived.get("title") or ""))
+                all_items.append(archived)
         except ValueError:
             continue
 
@@ -397,6 +489,7 @@ def main():
         "source_run_id":  os.environ.get("GITHUB_RUN_ID", "local"),
         "categories":     list(CATEGORY_KEYWORDS.keys()),
         "feed_health":    feed_health,
+        "feed_health_details": feed_health_details,
         "item_count":     len(all_items),
         "items":          strip_internal_keys(all_items),
     }
