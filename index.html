@@ -926,12 +926,17 @@ function dedupeItems(items) {
 
   for (const item of sorted) {
     const url = (item.url || "").trim().replace(/\/$/, "").toLowerCase();
-    const normTitle = normalizeTitle(item.title || "");
+    const title = normalizeTitle(item.title || "");
+    const cves = [...(item.cve_ids || [])].sort().join(",");
+    const primary = item.enrichment_status === "primary_advisory";
+    // Separate distinct advisories even when headlines or landing URLs coincide.
+    const normTitle = primary ? "primary:" + (item.id || url) : title ? title + "|" + cves : "";
+    const urlKey = url && url !== "#" ? url + "|" + cves : "";
 
-    if (url && seenUrls.has(url)) continue;
+    if (urlKey && seenUrls.has(urlKey)) continue;
     if (normTitle && seenTitles.has(normTitle)) continue;
 
-    if (url) seenUrls.add(url);
+    if (urlKey) seenUrls.add(urlKey);
     if (normTitle) seenTitles.add(normTitle);
     out.push(item);
   }
@@ -978,7 +983,7 @@ function cveToCard(cve) {
     source:       (cve.sources && cve.sources[0]?.name) || "CISA KEV",
     url:          (cve.sources && cve.sources.find(s => s.name === "NVD")?.url) || "#",
     published:    cve.date_added_to_kev,
-    first_seen:   cve.date_added_to_kev || null,
+    first_seen:   cve.first_seen || null,
     categories:   ["vulnerabilities"],
     analysis:     cve.description || "",
     badges:       cve.badges || {},
@@ -1480,7 +1485,7 @@ async function safeFetch(path) {
   } catch { return null; }
 }
 
-function renderSourceHealth(news, intel) {
+function renderSourceHealth(news, intel, unified) {
   const panel = document.getElementById("coveragePanel");
   const summary = document.getElementById("coverageSummary");
   const meta = document.getElementById("coverageMeta");
@@ -1498,14 +1503,17 @@ function renderSourceHealth(news, intel) {
   const recoveries = recovery.sources || {};
   const unresolved = (recovery.fallback_required || []).length;
   const alternativeCount = (recovery.alternatives_active || []).length;
-  const degraded = bad.length || older.length || undated.length || feedStale || manual.length || unresolved;
+  const components = unified?.component_health || {};
+  // Do not claim health from a newly built feed if an input failed or is old.
+  const componentGaps = Object.entries(components).filter(([, h]) => !["checked"].includes(h.status));
+  const degraded = bad.length || older.length || undated.length || feedStale || manual.length || unresolved || componentGaps.length || !unified;
   const state = !sources.length ? "unknown" : degraded ? "degraded" : "checked";
   panel.dataset.state = state;
   summary.textContent = sources.length
     ? "Source coverage: " + (sources.length - bad.length) + "/" + sources.length + " checked · " + bad.length + " failed/partial · " + older.length + " older publications" + (undated.length ? " · " + undated.length + " undated" : "") + (manual.length ? " · " + manual.length + " manual checks" : "") + (unresolved ? " · " + unresolved + " fallback checks due" : "") + (alternativeCount ? " · " + alternativeCount + " alternate feeds active" : "") + (feedStale ? " · collection late" : "")
     : "Source coverage unknown — await the next collector refresh";
   const format = d => d && Number.isFinite(Date.parse(d)) ? new Date(d).toISOString().slice(0,16).replace("T"," ") + " UTC" : "unknown";
-  meta.textContent = "News collected: " + format(news?.generated_at) + " · KEV/intel collected: " + format(intel?.generated_at) + " · older publications may be normal for low-frequency sources.";
+  meta.textContent = "News collected: " + format(news?.generated_at) + " · KEV/intel collected: " + format(intel?.generated_at) + " · unified feed: " + format(unified?.generated_at) + (componentGaps.length ? " · component gaps: " + componentGaps.map(([name,h]) => name + " (" + h.status + ")").join(", ") : "") + (!unified ? " · unified feed unavailable" : "") + " · older publications may be normal for low-frequency sources.";
   footer.textContent = state === "checked" ? "COLLECTION CHECKED" : state === "unknown" ? "COVERAGE UNKNOWN" : "COVERAGE DEGRADED";
   footer.style.color = state === "checked" ? "var(--green)" : "var(--amber)";
   grid.replaceChildren();
@@ -1525,13 +1533,14 @@ function renderSourceHealth(news, intel) {
 }
 
 async function loadFeed() {
-  const [news, intel, movers] = await Promise.all([
+  const [news, intel, movers, unified] = await Promise.all([
     safeFetch("./data/news.json"),
     safeFetch("./data/intel.json"),
     safeFetch("./data/movers.json"),
+    safeFetch("./data/feed.json"),
   ]);
 
-  renderSourceHealth(news, intel);
+  renderSourceHealth(news, intel, unified);
 
   if (!news && !intel) {
     document.getElementById("cardGrid").innerHTML =
