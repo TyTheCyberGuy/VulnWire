@@ -70,6 +70,17 @@ class IntelReliabilityTests(unittest.TestCase):
         self.assertEqual(health["malformed"]["status"], "partial")
         self.assertNotIn("last_successful_check", health["malformed"])
 
+    def test_priority_news_beyond_ordinary_feed_limit(self):
+        entries = [types.SimpleNamespace(title=f"Routine update {i}", summary="", link=f"https://example.org/{i}") for i in range(15)]
+        entries.append(types.SimpleNamespace(title="Critical PHP RCE", summary="", link="https://example.org/critical"))
+        parsed = types.SimpleNamespace(entries=entries, version="rss20", bozo=False)
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed):
+            items = collect_news.collect_feed({"name":"large", "url":"https://example.org/feed"}, health, budget=[0])
+        self.assertTrue(any(item["title"] == "Critical PHP RCE" for item in items))
+        self.assertEqual(health["large"]["entries_examined"], 16)
+        self.assertFalse(health["large"]["priority_window_truncated"])
+
     def test_valid_empty_feed(self):
         parsed = types.SimpleNamespace(entries=[], version="rss20", bozo=False)
         health = {}
