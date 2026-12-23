@@ -13,7 +13,7 @@ try:
 except ImportError:
     sys.modules['feedparser'] = types.SimpleNamespace(parse=Mock())
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-import build_feed, collect_intel, collect_news, enrich, source_recovery, vendor_advisories
+import build_feed, collect_intel, collect_news, enrich, source_recovery, vendor_advisories, guidance
 
 NOW = dt.datetime(2026, 12, 23, 16, tzinfo=dt.timezone.utc)
 CVE = 'CVE-2099-12345'
@@ -109,6 +109,22 @@ class Phase2Tests(unittest.TestCase):
     def test_recovery_failure_requests_fallback(self):
         _, _, state, _=source_recovery.reconcile('example','https://example.org/feed','https://example.org/',{'status':'failed'},[],{},NOW,lambda _: ([], 'unavailable'),lambda *_: ({},[]),set())
         self.assertTrue(state['fallback_required']); self.assertTrue(state['outage_started']); self.assertIsNone(state.get('active_alternative'))
+
+    def test_no_rce_inside_ordinary_words(self):
+        self.assertIsNone(enrich.classify_impact('The source reports a resource allocation update.'))
+        self.assertEqual(enrich.classify_impact('Critical RCE in product'), 'Remote Code Execution')
+
+    def test_vendor_only_is_not_specific_product(self):
+        self.assertEqual(guidance.extract_targets('Fortinet FortiWeb notice')['product'], 'Fortinet FortiWeb')
+        self.assertIsNone(guidance.extract_targets('A financial exchange announced earnings')['product'])
+        self.assertIsNone(guidance.extract_targets('Ivanti ITSM update')['product'])
+        self.assertFalse(guidance.extract_targets('PHP storage extension')['is_appliance'])
+
+    def test_mover_badges_use_same_cvss_version(self):
+        item=build_feed.normalize({'type':'epss_mover','cve_id':CVE,'severity':{'cvss_score':9.3,'cvss_version':'4.0','rating':'Critical','cvss_v3_score':8.1},'badges':{'cvss_score':8.1,'cvss_rating':'Critical'}})
+        self.assertEqual(item['badges']['cvss_score'],9.3)
+        self.assertEqual(item['badges']['cvss_version'],'4.0')
+        self.assertEqual(item['badges']['cvss_rating'],'Critical')
 
     def test_production_workflow_isolates_collectors(self):
         content=(Path(__file__).resolve().parents[1]/'.github/workflows/collect.yml').read_text()
