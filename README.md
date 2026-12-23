@@ -218,3 +218,21 @@ days is marked as a freshness signal, not automatically as an outage.
 Test locally with `python -m unittest discover -s tests -v`. The validation
 workflow performs regression tests and a live, read-only collection probe on
 pull requests; it does not commit generated feed data or require secrets.
+
+### Source recovery and visibility
+
+The source registry records the legacy feeds that were consolidated or require
+direct publisher-page checks. It appears in both machine-readable JSON feeds and
+in the dashboard's expandable **Source coverage** section. A manual source is
+not a successfully checked RSS feed. A successor feed (e.g. Sophos X-Ops for
+Secureworks or consolidated Recorded Future research) is not guaranteed to
+include all previous category-specific posts. The dashboard flags missing or
+late collection timestamps, stale-looking publication dates, unknown publication
+freshness, partial sources and failures; it does not equate HTTP 200 with
+complete threat coverage. Old publication dates can be normal for a low-volume
+publisher. The unified feed includes `news_generated_at` separately from its
+own generation time.
+
+Verified endpoints now also include Red Hat and Oracle advisories, Help Net
+Security, PortSwigger Research, Rapid7 and Huntress. The critical/investigation
+filters and reported-versus-confirmed exploitation distinction remain unchanged.
