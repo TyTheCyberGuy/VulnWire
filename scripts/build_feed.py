@@ -77,6 +77,11 @@ def normalize(item: dict) -> dict:
         out["url"] = nvd or out["sources"][0].get("url")
     if "source" not in out and out.get("sources"):
         out["source"] = out["sources"][0].get("name", "Unknown")
+    if out.get("type") == "epss_mover" and isinstance(out.get("severity"), dict):
+        severity = out["severity"]
+        if severity.get("cvss_score") is not None:
+            out["badges"] = {**(out.get("badges") or {}), "cvss_score": severity["cvss_score"],
+                             "cvss_rating": severity.get("rating"), "cvss_version": severity.get("cvss_version")}
     out.setdefault("categories", ["vulnerabilities"])
     if "published" not in out:
         out["published"] = out.get("date_added_to_kev") or out.get("first_seen")
