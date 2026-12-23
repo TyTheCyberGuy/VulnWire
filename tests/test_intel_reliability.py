@@ -27,6 +27,7 @@ def mock_response(status=200):
     response.status_code = status
     response.url = "https://example.org/feed"
     response.content = b"<rss/>"
+    response.headers = {"Content-Type": "application/rss+xml"}
     return response
 
 
@@ -48,6 +49,26 @@ class IntelReliabilityTests(unittest.TestCase):
         self.assertEqual(health["Mock news"]["raw_entries"], 1)
         self.assertEqual(health["Mock news"]["status"], "checked")
         self.assertEqual(guidance.extract_targets(entry.title)["product"], "PHP mod_php")
+
+    def test_benign_parser_warning_preserves_success(self):
+        entry = types.SimpleNamespace(title="Critical RCE in PHP", summary="Security update", link="https://example.org/advisory")
+        warning = type("NonXMLContentType", (Exception,), {})()
+        parsed = types.SimpleNamespace(entries=[entry], version="rss20", bozo=True, bozo_exception=warning)
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed) as parser:
+            self.assertEqual(len(collect_news.collect_feed({"name":"feed", "url":"https://example.org/feed"}, health, budget=[0])), 1)
+        self.assertEqual(health["feed"]["status"], "checked")
+        self.assertEqual(health["feed"]["parse_warning"], "NonXMLContentType")
+        self.assertEqual(parser.call_args.kwargs["response_headers"]["content-type"], "application/rss+xml")
+
+    def test_malformed_feed_not_counted_as_success(self):
+        warning = type("SAXParseException", (Exception,), {})()
+        parsed = types.SimpleNamespace(entries=[], version="rss20", bozo=True, bozo_exception=warning)
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed):
+            self.assertEqual(collect_news.collect_feed({"name":"malformed", "url":"https://example.org/feed"}, health), [])
+        self.assertEqual(health["malformed"]["status"], "partial")
+        self.assertNotIn("last_successful_check", health["malformed"])
 
     def test_valid_empty_feed(self):
         parsed = types.SimpleNamespace(entries=[], version="rss20", bozo=False)
@@ -90,7 +111,7 @@ class IntelReliabilityTests(unittest.TestCase):
         self.assertEqual(badges["exploitation_status"], "reported_unconfirmed")
         self.assertTrue(enrich.extract_badges("Known exploited", kev=True)["active_exploitation"])
 
-    def test_five_php_advisories_with_vendor_critical_rating(self):
+    def test_php_fixture_ids_with_synthetic_vendor_critical_rating(self):
         for i, cve in enumerate(PHP_IDS):
             with self.subTest(cve=cve):
                 item = vendor_advisories.php_item({
