@@ -55,7 +55,11 @@ def fetch_kev(max_items: int) -> list[dict]:
     resp = requests.get(CISA_KEV_URL, timeout=30)
     resp.raise_for_status()
     data = resp.json()
-    vulns = data.get("vulnerabilities", [])
+    vulns = data.get("vulnerabilities")
+    if not isinstance(vulns, list) or not vulns or any(not isinstance(v, dict) or not v.get("cveID") or not v.get("dateAdded") for v in vulns):
+        raise ValueError("CISA KEV response missing valid catalog records")
+    if isinstance(data.get("count"), int) and data["count"] != len(vulns):
+        raise ValueError("CISA KEV catalog count mismatch")
     # Most recently added first
     vulns.sort(key=lambda v: v.get("dateAdded", ""), reverse=True)
     log.info("Fetched %d KEV entries, using most recent %d", len(vulns), min(max_items, len(vulns)))
