@@ -804,7 +804,9 @@ footer .right { text-align: right; line-height: 1.8; }
   <div class="filter-btns" id="filterBtns">
     <button class="filter-btn" data-filter="active_exploitation">🔴 Active Exploit</button>
     <button class="filter-btn" data-filter="kev">KEV Listed</button>
-    <button class="filter-btn" data-filter="critical">CVSS Critical</button>
+    <button class="filter-btn" data-filter="critical">Critical severity</button>
+    <button class="filter-btn" data-filter="investigation">Investigation leads</button>
+    <button class="filter-btn" data-filter="reported_exploitation">Reported exploit</button>
     <button class="filter-btn" data-filter="ransomware">Ransomware</button>
     <button class="filter-btn" data-filter="zero_day">Zero-Day</button>
     <button class="filter-btn" data-filter="epss_surge">EPSS Surge</button>
@@ -1059,7 +1061,9 @@ function applyFilters(items) {
     switch (activeFilter) {
       case "active_exploitation": out = out.filter(i => i.badges?.active_exploitation); break;
       case "kev":                 out = out.filter(i => i.badges?.active_exploitation || i.type === "cve"); break;
-      case "critical":            out = out.filter(i => (i.badges?.cvss_score || 0) >= 9.0); break;
+      case "critical":            out = out.filter(i => (i.badges?.cvss_score || 0) >= 9.0 || i.badges?.cvss_rating?.toLowerCase() === "critical"); break;
+      case "investigation":       out = out.filter(i => i.investigation_candidate); break;
+      case "reported_exploitation": out = out.filter(i => i.badges?.exploitation_status === "reported_unconfirmed"); break;
       case "ransomware":          out = out.filter(i => (i.categories || []).includes("ransomware") || (i.threat_actors || []).some(a => /lockbit|blackcat|alphv|clop|akira|royal|conti|ryuk/i.test(a))); break;
       case "zero_day":            out = out.filter(i => (i.categories || []).includes("zero_day")); break;
       case "epss_surge":          out = out.filter(i => i.badges?.epss_surge || i.type === "epss_mover"); break;
@@ -1097,7 +1101,7 @@ function cardSeverityClass(item) {
   if (item.badges?.active_exploitation)         return "sev-emergency critical";
   if (item.type === "epss_mover")               return "sev-surge";
   const cvss = item.badges?.cvss_score;
-  if (cvss >= 9.0)                              return "sev-emergency";
+  if (cvss >= 9.0 || item.badges?.cvss_rating?.toLowerCase() === "critical") return "sev-high";
   if (cvss >= 7.0)                              return "sev-high";
   if (cvss >= 4.0)                              return "sev-medium";
   return "";
@@ -1108,7 +1112,7 @@ function priorityBadgeClass(label) {
   const l = label.toLowerCase();
   if (l.includes("emergency"))  return "b-priority-emergency";
   if (l.includes("48"))         return "b-priority-48h";
-  if (l.includes("expedited"))  return "b-priority-exp";
+  if (l.includes("expedited") || l.includes("investigation")) return "b-priority-exp";
   return "b-priority-std";
 }
 
@@ -1128,11 +1132,14 @@ function makeBadgeRow(item) {
 
   if (isNew(item))                     add("b-new",   "● NEW");
   if (badges.active_exploitation)      add("b-exploit b-kev", "⚠ ACTIVE EXPLOITATION");
+  else if (badges.exploitation_status === "reported_unconfirmed") add("b-priority-exp", "EXPLOITATION REPORTED — UNCONFIRMED");
+  if (item.investigation_candidate) add("b-priority-exp", "INVESTIGATION LEAD");
   if ((item.categories||[]).includes("zero_day")) add("b-zeroday", "ZERO-DAY");
   if ((item.categories||[]).includes("ransomware") || (item.threat_actors||[]).some(a => /lockbit|blackcat|alphv|clop|akira|royal|conti|ryuk/i.test(a)))
     add("b-ransomware", "RANSOMWARE");
   if (badges.cvss_score != null)
-    add(cvssClass(badges.cvss_score), `CVSS ${badges.cvss_score} ${badges.cvss_rating || ""}`.trim());
+    add(cvssClass(badges.cvss_score), `CVSS ${badges.cvss_version || ""} ${badges.cvss_score} ${badges.cvss_rating || ""}`.trim());
+  else if (badges.cvss_rating?.toLowerCase() === "critical") add("b-cvss-crit", "CRITICAL — VENDOR RATING");
   if (badges.epss_surge)               add("b-surge",  "EPSS SURGE");
   if (badges.epss_score != null)       add("b-epss",   `EPSS ${(badges.epss_score * 100).toFixed(0)}%`);
   if (badges.priority_label)           add(priorityBadgeClass(badges.priority_label), `⏱ ${badges.priority_label}`);
@@ -1315,7 +1322,7 @@ function renderStats() {
   strip.textContent = "";
   const active    = allItems.filter(i => i.badges?.active_exploitation).length;
   const newCount  = allItems.filter(isNew).length;
-  const critCount = allItems.filter(i => (i.badges?.cvss_score || 0) >= 9.0).length;
+  const critCount = allItems.filter(i => (i.badges?.cvss_score || 0) >= 9.0 || i.badges?.cvss_rating?.toLowerCase() === "critical").length;
   const epssCount = allItems.filter(i => i.type === "epss_mover" || i.badges?.epss_surge).length;
   const ransCount = allItems.filter(i => (i.categories||[]).includes("ransomware")).length;
 
