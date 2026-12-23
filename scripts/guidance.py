@@ -28,6 +28,8 @@ KNOWN_PRODUCTS = [
     ("Google Chrome", ["chrome"]),
     ("Mozilla Firefox", ["firefox"]),
     ("Apache Log4j", ["log4j", "log4shell"]),
+    ("PHP mod_php", ["mod_php", "apache2handler"]),
+    ("PHP", ["php"]),
     ("Apache HTTP Server", ["apache http", "apache httpd", "httpd", "apache"]),
     ("VMware ESXi/vCenter", ["esxi", "vcenter", "vmware"]),
     ("Atlassian Confluence", ["confluence"]),
@@ -53,7 +55,7 @@ APPLIANCE_TERMS = [
 
 def _find_product(text_lower: str) -> str | None:
     for name, terms in KNOWN_PRODUCTS:
-        if any(term in text_lower for term in terms):
+        if any(re.search(r"\b" + re.escape(term) + r"\b", text_lower) if term == "php" else term in text_lower for term in terms):
             return name
     return None
 
