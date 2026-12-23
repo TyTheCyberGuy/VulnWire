@@ -427,7 +427,7 @@ THREAT_ACTORS = [
 def classify_impact(text: str) -> str | None:
     low = (text or "").lower()
     for label, keywords in IMPACT_TYPES:
-        if any(kw in low for kw in keywords):
+        if any(re.search(r"\b" + re.escape(kw) + r"\b", low) if kw in {"rce", "sqli", "xss", "ssrf"} else kw in low for kw in keywords):
             return label
     return None
 
