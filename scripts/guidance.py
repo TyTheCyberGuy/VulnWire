@@ -17,12 +17,13 @@ PORT_RE = re.compile(r"\bport\s+(\d{1,5})\b|\b(\d{2,5})/(?:tcp|udp)\b|\b(?:tcp|u
 # Products/vendors worth recognizing, mapped to a clean display name.
 # Order matters: more specific terms first.
 KNOWN_PRODUCTS = [
-    ("Fortinet FortiOS", ["fortios", "fortigate", "fortinet"]),
+    ("Fortinet FortiWeb", ["fortiweb"]),
+    ("Fortinet FortiOS", ["fortios", "fortigate"]),
     ("Palo Alto PAN-OS", ["pan-os", "globalprotect", "palo alto"]),
-    ("Cisco ASA/IOS", ["cisco asa", "cisco ios", "cisco"]),
+    ("Cisco ASA/IOS", ["cisco asa", "cisco ios"]),
     ("Citrix NetScaler ADC", ["netscaler", "citrix adc", "citrix"]),
-    ("Ivanti Connect Secure", ["ivanti", "pulse secure", "connect secure"]),
-    ("Microsoft Exchange", ["exchange server", "exchange", "outlook web"]),
+    ("Ivanti Connect Secure", ["ivanti connect secure", "pulse secure", "connect secure"]),
+    ("Microsoft Exchange", ["exchange server", "microsoft exchange", "outlook web"]),
     ("Microsoft SharePoint", ["sharepoint"]),
     ("Microsoft Windows", ["windows server", "windows"]),
     ("Google Chrome", ["chrome"]),
@@ -90,8 +91,8 @@ def extract_targets(text: str, vendor: str | None = None, product: str | None = 
         if p and 1 <= int(p) <= 65535 and p not in ports:
             ports.append(p)
 
-    is_appliance = any(term in tl for term in APPLIANCE_TERMS)
-    if display and any(term in display.lower() for term in APPLIANCE_TERMS):
+    is_appliance = any(re.search(r"\b" + re.escape(term) + r"\b", tl) for term in APPLIANCE_TERMS)
+    if display and any(re.search(r"\b" + re.escape(term) + r"\b", display.lower()) for term in APPLIANCE_TERMS):
         is_appliance = True
 
     return {
