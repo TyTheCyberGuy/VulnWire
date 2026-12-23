@@ -1556,6 +1556,7 @@ async function loadFeed() {
   const cveItems   = (intel?.items  || []).map(cveToCard);
   const moverItems = (movers?.items || []).map(m => ({
     ...m,
+    badges: m.severity?.cvss_score != null ? {...m.badges, cvss_score: m.severity.cvss_score, cvss_rating: m.severity.rating, cvss_version: m.severity.cvss_version} : m.badges,
     priority_reason: m.priority?.reason || null,
   }));
 
