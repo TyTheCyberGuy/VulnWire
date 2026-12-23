@@ -33,6 +33,7 @@ import requests
 import enrich
 import guidance
 import vendor_advisories
+import source_recovery
 
 OUTPUT_PATH = Path("data/news.json")
 SCHEMA_VERSION = "3.3"
@@ -268,7 +269,7 @@ def normalize_title_key(title):
     return " ".join(words[:12])
 
 
-def collect_feed(feed, health=None, previous=None, budget=None):
+def collect_feed(feed, health=None, previous=None, budget=None, response=None, window_days=7):
     """Preserve the list return type; populate optional diagnostics by source."""
     name = feed["name"]
     checked = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -279,7 +280,7 @@ def collect_feed(feed, health=None, previous=None, budget=None):
     budget = budget if budget is not None else [ARTICLE_BUDGET]
     log.info("Fetching feed: %s", name)
     try:
-        resp = requests.get(feed["url"], headers=enrich.UA, timeout=(4, 12))
+        resp = response if response is not None else requests.get(feed["url"], headers=enrich.UA, timeout=(4, 12))
         detail["http_status"] = resp.status_code
         detail["final_url"] = resp.url
         resp.raise_for_status()
@@ -291,7 +292,7 @@ def collect_feed(feed, health=None, previous=None, budget=None):
         detail["raw_entries"] = len(parsed.entries)
         # Preserve the ordinary feed limit, but also examine all recent priority
         # leads and primary advisory records, regardless of feed ordering.
-        cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+        cutoff = datetime.now(timezone.utc) - timedelta(days=window_days)
         dates = [parse_published(e) for e in parsed.entries]
         recent = []
         for i, entry in enumerate(parsed.entries):
@@ -302,9 +303,10 @@ def collect_feed(feed, health=None, previous=None, budget=None):
             if date and datetime.fromisoformat(date) < cutoff:
                 continue
             context = str(getattr(entry, "title", "")) + " " + str(getattr(entry, "summary", "") or getattr(entry, "description", ""))
-            if feed.get("primary") or LEAD_RE.search(context):
+            if window_days > 7 or feed.get("primary") or LEAD_RE.search(context):
                 recent.append(i)
         selected = [parsed.entries[i] for i in recent[:MAX_RECENT_PER_FEED]]
+        detail["lookback_days"] = window_days
         detail["entries_examined"] = len(selected)
         detail["entry_limit_reached"] = len(parsed.entries) > len(selected)
         detail["priority_window_truncated"] = len(recent) > MAX_RECENT_PER_FEED
@@ -481,10 +483,65 @@ def main():
     feed_health["PHP Security Advisories"] = len(vendor_items)
     feed_health_details["PHP Security Advisories"] = vendor_health
     budget = [ARTICLE_BUDGET]
-    for feed in sorted(FEEDS, key=lambda f: not f.get("primary", False)):
-        got = collect_feed(feed, feed_health_details, previous, budget)
-        feed_health[feed["name"]] = len(got)
+    old_recovery = previous_payload.get("source_recovery", {})
+    prior_states = old_recovery.get("sources", {})
+    states, events = {}, list(old_recovery.get("audit", []))
+    registry = {name: dict(value) for name, value in SOURCE_REGISTRY.items()}
+    base_results = {}
+    feeds = sorted(FEEDS, key=lambda f: not f.get("primary", False))
+    for feed in feeds:
+        name = feed["name"]
+        prior = prior_states.get(name, {})
+        window = 30 if prior.get("outage_started") else 7
+        got = collect_feed(feed, feed_health_details, previous, budget, window_days=window)
+        base_results[name] = (feed, got, feed_health_details[name])
+    # Manual publishers remain visible even when no syndicated feed is available.
+    for name, entry in registry.items():
+        if entry["status"] == "manual":
+            base_results[name] = ({"name": name, "url": None, "source_type": "vendor_research"},
+                                  [], {"status": "manual", "raw_entries": 0, "classified_entries": 0})
+    # Bounded round robin: oldest attempted first; active alternatives prioritized.
+    pending = [n for n,(f,_,d) in base_results.items() if d["status"] in source_recovery.HARD or d["status"]=="manual" or d.get("content_stale") or d.get("publication_freshness_unknown")]
+    pending.sort(key=lambda n: (not bool(prior_states.get(n, {}).get("active_alternative")), prior_states.get(n, {}).get("last_probe") or "", n))
+    permitted = set(pending[:source_recovery.MAX_PROBES])
+    for name, (feed, got, detail) in base_results.items():
+        manual = name in registry and registry[name]["status"] == "manual"
+        page = registry[name]["url"] if manual else SOURCE_PUBLICATION_PAGES.get(name)
+        if not page and feed.get("url") and not feed.get("primary"):
+            # Only use exact configured host; shared syndication services cannot
+            # attest a publisher's identity. Root discovery still requires overlap.
+            h = source_recovery.host(feed["url"])
+            if h and not any(part in h for part in ("feedburner", "blogspot", "wordpress.com", "github.io")):
+                page = "https://" + h + "/"
+        def probe(candidate, publisher):
+            response = source_recovery.public_fetch(candidate, {source_recovery.host(publisher)})
+            diagnostics = {}
+            candidate_items = collect_feed({**feed, "url": candidate}, diagnostics, previous, [0], response=response, window_days=30)
+            return diagnostics[name], candidate_items
+        known = {i.get("url") for i in previous.values() if i.get("source") == name}
+        got, detail, state, new_events = source_recovery.reconcile(
+            name, feed["url"], page, detail, got, prior_states.get(name, {}), now,
+            source_recovery.discover, probe, known, primary=feed.get("primary", False),
+            manual=manual, permitted=name in permitted)
+        states[name] = state
+        events.extend(new_events)
+        if manual and state["status"] != "alternative_checked":
+            continue
+        if manual:
+            registry[name]["status"] = "alternative_checked"
+            registry[name]["reason"] = "Publisher-advertised RSS validated across distinct runs; original page remains monitored."
+        feed_health[name] = len(got)
+        feed_health_details[name] = detail
         all_items.extend(got)
+    # PHP's structured API is deliberately independent; record failures and
+    # request vendor-page fallback instead of replacing its structured data.
+    _, _, states[vendor_advisories.NAME], new_events = source_recovery.reconcile(
+        vendor_advisories.NAME, vendor_advisories.PHP_URL, "https://www.php.net/", vendor_health, vendor_items,
+        prior_states.get(vendor_advisories.NAME, {}), now, source_recovery.discover,
+        lambda *_: ({}, []), set(), primary=True, permitted=False)
+    events.extend(new_events)
+    recovery = source_recovery.summary(states, events)
+    log.info("SOURCE_RECOVERY %s", json.dumps({"fallback_required": recovery["fallback_required"], "alternatives_active": recovery["alternatives_active"]}))
     for name, detail in feed_health_details.items():
         if not detail.get("last_successful_check"):
             detail["last_successful_check"] = old_health.get(name, {}).get("last_successful_check")
@@ -554,7 +611,8 @@ def main():
         "categories":     list(CATEGORY_KEYWORDS.keys()),
         "feed_health":    feed_health,
         "feed_health_details": feed_health_details,
-        "source_registry": SOURCE_REGISTRY,
+        "source_registry": registry,
+        "source_recovery": recovery,
         "item_count":     len(all_items),
         "items":          strip_internal_keys(all_items),
     }
@@ -571,3 +629,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
