@@ -19,23 +19,6 @@ jobs:
           python-version: '3.12'
       - run: pip install requests feedparser
       - run: python -m unittest discover -s tests -v
-      - name: Test proposed source endpoints (diagnostic only)
-        run: |
-          python - <<'PY'
-          import json, sys
-          from concurrent.futures import ThreadPoolExecutor
-          sys.path.insert(0, "scripts")
-          from collect_news import collect_feed
-          candidates = [["Dark Reading","https://www.darkreading.com/rss.xml"],["HackerOne","https://www.hackerone.com/blog/feed"],["HackerOne RSS","https://www.hackerone.com/blog/rss.xml"],["Horizon3","https://www.horizon3.ai/feed/"],["CrowdStrike","https://www.crowdstrike.com/en-us/blog/feed"],["CrowdStrike alternate","https://www.crowdstrike.com/blog/feed/"],["Recorded Future","https://www.recordedfuture.com/feed"],["IBM X-Force","https://www.ibm.com/think/topics/security/rss"],["IBM Security","https://www.ibm.com/blogs/security/feed/"],["Fortinet Threat Research","https://feeds.fortinet.com/fortinet/blog/threat-research"],["Trend Micro Research","https://feeds.feedburner.com/TrendMicroResearch"],["Trend Micro official","https://www.trendmicro.com/en_us/research.rss"],["Intezer Research","https://research.intezer.com/blog/index.xml"],["ReliaQuest","https://www.reliaquest.com/blog/category/threat-research/feed/"],["ReliaQuest general","https://www.reliaquest.com/blog/feed/"],["SpecterOps","https://specterops.io/feed/"],["SpecterOps blog","https://specterops.io/blog/feed/"],["Sophos threat research","https://www.sophos.com/en-us/category/threat-research/feed"],["Sophos news","https://news.sophos.com/en-us/category/threat-research/feed/"],["Anomali","https://www.anomali.com/blog/rss.xml"],["Anomali blog","https://www.anomali.com/blog/feed/"],["NCC Group Research","https://research.nccgroup.com/feed/"],["NCC Group new","https://www.nccgroup.com/research-blog/feed"],["MSRC","https://msrc.microsoft.com/blog/feed.xml"],["MSRC category","https://msrc.microsoft.com/blog/categories/msrc/feed"],["Red Hat advisories","https://access.redhat.com/security/data/metrics/rhsa.rss"],["Oracle Security Alerts","https://www.oracle.com/ocom/groups/public/@otn/documents/webcontent/rss-otn-sec.xml"],["Google Threat Intelligence direct","https://cloud.google.com/blog/topics/threat-intelligence/rss/"],["Help Net Security","https://www.helpnetsecurity.com/feed/"],["PortSwigger Research","https://portswigger.net/research/rss"],["Rapid7","https://www.rapid7.com/blog/rss/"],["Huntress","https://www.huntress.com/blog/rss.xml"],["CISA KEV alternate source","https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]]
-          def probe(pair):
-              name, url = pair
-              health = {}
-              collect_feed({"name":name,"url":url}, health, budget=[0])
-              return name, health[name]
-          with ThreadPoolExecutor(max_workers=6) as pool:
-              for name, health in pool.map(probe, candidates):
-                  print("CANDIDATE",name,json.dumps(health,sort_keys=True))
-          PY
       - name: Probe sources without publishing
         env:
           VULNWIRE_PRIORITY_ARTICLE_BUDGET: '0'
@@ -53,6 +36,11 @@ jobs:
           for item in data["items"]:
               if item.get("source") == "PHP Security Advisories":
                   print("PHP_ADVISORY", item.get("published"), item.get("cve_ids"), item.get("badges", {}).get("cvss_rating"), item.get("badges", {}).get("cvss_score"))
+          expected = ["PHP Security Advisories", "Dark Reading", "Crowdstrike Threat Research", "Recorded Future Research", "Fortinet Threat Research", "Trend Micro", "Intezer", "SpecterOps", "Sophos X-Ops Threat Research", "Red Hat Security Advisories", "Oracle Security Alerts", "Help Net Security", "PortSwigger Research", "Rapid7 Research", "Huntress Research"]
+          failed = [name for name in expected if health.get(name, {}).get("status") not in ("checked", "checked_empty", "checked_filtered") or health.get(name, {}).get("raw_entries", 0) == 0]
+          print("SOURCE_REGISTRY", json.dumps(data.get("source_registry", {}), sort_keys=True))
+          if failed:
+              raise SystemExit("Expected working source unavailable or empty: " + ", ".join(failed))
           php = health["PHP Security Advisories"]
           if php["status"] not in ("checked", "checked_empty"):
               raise SystemExit("PHP primary source unavailable or partial; review before deployment.")
