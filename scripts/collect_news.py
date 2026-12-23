@@ -129,7 +129,7 @@ SOURCE_REGISTRY = {
     "HackerOne": {"status": "manual", "url": "https://www.hackerone.com/blog", "reason": "Old and candidate RSS endpoints returned 404; direct public publisher-page check required."},
     "Horizon3 Attack Research": {"status": "manual", "url": "https://horizon3.ai/", "reason": "RSS access returned HTTP 403; use public publisher-page search, do not bypass controls."},
     "IBM Security Intelligence": {"status": "manual", "url": "https://www.ibm.com/think/topics/cybersecurity", "reason": "Old feed failed; candidate URLs redirected to HTML. Check IBM public X-Force research separately."},
-    "Digital Shadows": {"status": "manual", "url": "https://www.reliaquest.com/blog/category/threat-research/", "reason": "Acquired by ReliaQuest; candidate successor feeds returned 404. Check successor research page; not equivalent full coverage."},
+    "Digital Shadows": {"status": "manual", "url": "https://reliaquest.com/blog", "reason": "Acquired by ReliaQuest; candidate successor feeds returned 404. Check successor research page; not equivalent full coverage."},
     "Anomali": {"status": "manual", "url": "https://www.anomali.com/blog", "reason": "RSS redirected to HTML or returned 404; check the public blog."},
     "Fox-IT": {"status": "manual", "url": "https://www.nccgroup.com/research/", "reason": "Old Fox-IT feed returned 404; NCC Group candidate feeds returned HTML/404. Check parent research page and public Fox-IT advisories."},
     "Microsoft MSRC blog": {"status": "manual", "url": "https://www.microsoft.com/en-us/msrc/blog", "reason": "Legacy and candidate blog RSS redirect to HTML. Microsoft Security Update Guide is a verified independent primary advisory feed; blog coverage needs separate checks."},
@@ -147,6 +147,19 @@ SOURCE_PUBLICATION_PAGES = {
     "Trend Micro": "https://www.trendmicro.com/en_us/research.html",
     "Intezer": "https://research.intezer.com/blog/",
     "Oracle Security Alerts": "https://www.oracle.com/security-alerts/",
+    "Fortinet PSIRT": "https://fortiguard.fortinet.com/psirt",
+    "Bitdefender Labs": "https://www.bitdefender.com/en-us/blog/labs/",
+    "SentinelOne Labs": "https://www.sentinelone.com/labs/",
+    "Google Online Security": "https://security.googleblog.com/",
+}
+
+# Reviewed exact title/link mismatch, verified against both official Oracle
+# advisory pages on 2026-12-23. Do not guess URLs for other titles.
+REVIEWED_LINK_CORRECTIONS = {
+    ("Oracle Security Alerts",
+     "Oracle Critical Security Patch Update Advisory - December 2026",
+     "https://www.oracle.com/security-alerts/cspunov2026.html"):
+        "https://www.oracle.com/security-alerts/cspudec2026.html",
 }
 
 CATEGORY_KEYWORDS = {
@@ -248,6 +261,21 @@ def make_id(url):
     return hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
 
 
+def reviewed_link(source, title, url):
+    return REVIEWED_LINK_CORRECTIONS.get((source, title, url), url)
+
+
+def correct_previous_item(item):
+    original = item.get("url")
+    corrected = reviewed_link(item.get("source"), item.get("title"), original)
+    if corrected == original:
+        return item
+    # Migrate the exact observed item so the corrected URL does not create
+    # duplicate archive rows or reset the original collection timestamp.
+    return {**item, "id": make_id(corrected), "url": corrected,
+            "original_source_url": original}
+
+
 def parse_published(entry):
     for attr in ("published_parsed", "updated_parsed"):
         val = getattr(entry, attr, None)
@@ -342,6 +370,10 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
         url = getattr(entry, "link", "")
         if not (title and url):
             continue
+        original_url = url
+        url = reviewed_link(name, title, url)
+        if url != original_url:
+            detail["reviewed_link_corrections"] = detail.get("reviewed_link_corrections", 0) + 1
         lead = bool(LEAD_RE.search(title + " " + rss_summary))
         if not (lead or feed.get("primary")) and is_ad_or_noise(title, rss_summary):
             log.debug("Dropping ad/noise: %s", title[:80])
@@ -375,7 +407,7 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
         cve_ids = enrich.extract_cves(full_context)
         # Preserve already retrieved metadata when a later RSS-only update has
         # no CVE identifiers. Retain source facts but never infer exploitation.
-        if not cve_ids and old.get("cve_ids"):
+        if not cve_ids and old.get("cve_ids") and not old.get("original_source_url"):
             cve_ids = old["cve_ids"]
         w5h = enrich.extract_w5h(
             title,
@@ -396,6 +428,7 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
             "_title_key":    normalize_title_key(title),
             "source":        feed["name"],
             "url":           url,
+            **({"original_source_url": original_url} if url != original_url else {}),
             "published":     parse_published(entry),
             "categories":    categories,
             "w5h":           w5h,
@@ -472,7 +505,11 @@ def strip_internal_keys(items):
 def main():
     now = datetime.now(timezone.utc)
     previous_payload = load_previous()
-    previous = {i["id"]: i for i in previous_payload.get("items", []) if i.get("id")}
+    previous = {}
+    for original in previous_payload.get("items", []):
+        if original.get("id"):
+            item = correct_previous_item(original)
+            previous[item["id"]] = item
     old_health = previous_payload.get("feed_health_details", {})
     all_items = []
     feed_health = {}
