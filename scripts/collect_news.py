@@ -565,6 +565,16 @@ def main():
             except (ValueError, TypeError):
                 first_seen = None
         item["first_seen"] = first_seen or now.isoformat(timespec="seconds")
+        item["last_observed_at"] = now.isoformat(timespec="seconds")
+        # This measures collection latency, not notification delivery or an
+        # inferred time of vulnerability discovery. Unknown dates stay unknown.
+        try:
+            published = datetime.fromisoformat(item["published"].replace("Z", "+00:00"))
+            observed = datetime.fromisoformat(item["first_seen"].replace("Z", "+00:00"))
+            seconds = (observed - published).total_seconds()
+            item["publication_to_collection_seconds"] = round(seconds) if seconds >= 0 else None
+        except (KeyError, AttributeError, ValueError, TypeError):
+            item["publication_to_collection_seconds"] = None
 
     current_ids = {i["id"] for i in all_items}
     cutoff = now.timestamp() - RETENTION_DAYS * 86400
@@ -577,6 +587,7 @@ def main():
                 # Old heuristic active flags were never KEV verification.
                 # Do not reclassify an old report as confirmed on archive carryover.
                 archived = dict(old_item)
+                archived["archived_carryover"] = True
                 badges = dict(archived.get("badges") or {})
                 if badges.get("active_exploitation") and not badges.get("exploitation_status"):
                     badges["active_exploitation"] = False
