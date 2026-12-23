@@ -24,7 +24,7 @@ import json
 import logging
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 import feedparser
@@ -38,6 +38,7 @@ OUTPUT_PATH = Path("data/news.json")
 SCHEMA_VERSION = "3.3"
 
 MAX_PER_FEED = int(os.environ.get("VULNWIRE_MAX_PER_FEED", "15"))
+MAX_RECENT_PER_FEED = max(MAX_PER_FEED, int(os.environ.get("VULNWIRE_MAX_RECENT_PER_FEED", "500")))
 FETCH_ARTICLES = os.environ.get("VULNWIRE_FETCH_ARTICLES", "false").lower() == "true"
 # Always preserve promising headlines, and enrich a bounded number even when
 # broad article retrieval is disabled. This is a discovery signal, not a verdict.
@@ -263,9 +264,26 @@ def collect_feed(feed, health=None, previous=None, budget=None):
         headers["content-location"] = resp.url
         parsed = feedparser.parse(resp.content, response_headers=headers)
         detail["raw_entries"] = len(parsed.entries)
-        detail["entries_examined"] = min(len(parsed.entries), MAX_PER_FEED)
-        detail["entry_limit_reached"] = len(parsed.entries) > MAX_PER_FEED
-        detail["latest_published"] = max((parse_published(e) for e in parsed.entries if parse_published(e)), default=None)
+        # Preserve the ordinary feed limit, but also examine all recent priority
+        # leads and primary advisory records, regardless of feed ordering.
+        cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+        dates = [parse_published(e) for e in parsed.entries]
+        recent = []
+        for i, entry in enumerate(parsed.entries):
+            if i < MAX_PER_FEED:
+                recent.append(i)
+                continue
+            date = dates[i]
+            if date and datetime.fromisoformat(date) < cutoff:
+                continue
+            context = str(getattr(entry, "title", "")) + " " + str(getattr(entry, "summary", "") or getattr(entry, "description", ""))
+            if feed.get("primary") or LEAD_RE.search(context):
+                recent.append(i)
+        selected = [parsed.entries[i] for i in recent[:MAX_RECENT_PER_FEED]]
+        detail["entries_examined"] = len(selected)
+        detail["entry_limit_reached"] = len(parsed.entries) > len(selected)
+        detail["priority_window_truncated"] = len(recent) > MAX_RECENT_PER_FEED
+        detail["latest_published"] = max((d for d in dates if d), default=None)
         if not getattr(parsed, "version", ""):
             detail["status"] = "invalid_feed"
             log.warning("Invalid or non-RSS/Atom response from %s", name)
@@ -277,13 +295,15 @@ def collect_feed(feed, health=None, previous=None, budget=None):
             detail["status"] = "checked" if benign and parsed.entries else "partial"
         else:
             detail["status"] = "checked"
+        if detail["priority_window_truncated"]:
+            detail["status"] = "partial"
     except Exception as exc:
         detail["error"] = type(exc).__name__
         log.warning("Failed to retrieve %s: %s", name, type(exc).__name__)
         return []
 
     items = []
-    for entry in parsed.entries[:MAX_PER_FEED]:
+    for entry in selected:
         title = clean_text(getattr(entry, "title", ""))
         rss_summary = clean_text(
             getattr(entry, "summary", "") or getattr(entry, "description", "")
@@ -375,6 +395,8 @@ def dedupe(items):
     def quality_score(item):
         b = item.get("badges", {})
         score = 0
+        if item.get("enrichment_status") == "primary_advisory":
+            score += 1000
         if b.get("active_exploitation"):
             score += 100
         score += (b.get("cvss_score") or 0) * 5
@@ -389,6 +411,10 @@ def dedupe(items):
     seen_ids, seen_titles, out = set(), set(), []
     for item in sorted_items:
         tid = normalize_title_key(item.get("title", ""))
+        if item.get("enrichment_status") == "primary_advisory":
+            tid = tid + "|" + item["id"]
+        elif item.get("cve_ids"):
+            tid = tid + "|" + ",".join(sorted(item["cve_ids"]))
         if item["id"] in seen_ids or (tid and tid in seen_titles):
             continue
         seen_ids.add(item["id"])
@@ -435,12 +461,9 @@ def main():
             detail["last_successful_check"] = old_health.get(name, {}).get("last_successful_check")
         log.info("SOURCE_HEALTH %s %s", name, json.dumps(detail, sort_keys=True))
 
-    dead = [n for n, c in feed_health.items() if c == 0]
-    if dead:
-        log.warning(
-            "Feeds returning 0 items (dead URL or no matching articles): %s",
-            ", ".join(dead),
-        )
+    degraded = [name for name, detail in feed_health_details.items() if detail["status"] in ("failed", "invalid_feed", "partial") or detail.get("content_stale")]
+    if degraded:
+        log.warning("Degraded source coverage (see individual diagnostics): %s", ", ".join(degraded))
 
     all_items = dedupe(all_items)
 
