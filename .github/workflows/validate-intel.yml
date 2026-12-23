@@ -1,0 +1,42 @@
+name: Validate intel reliability
+on:
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'index.html'
+      - '.github/workflows/validate-intel.yml'
+permissions:
+  contents: read
+jobs:
+  regression-and-source-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests feedparser
+      - run: python -m unittest discover -s tests -v
+      - name: Probe sources without publishing
+        env:
+          VULNWIRE_PRIORITY_ARTICLE_BUDGET: '0'
+          VULNWIRE_FETCH_ARTICLES: 'false'
+        run: |
+          python scripts/collect_news.py
+          python scripts/build_feed.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/news.json").read_text())
+          health = data["feed_health_details"]
+          for name, details in health.items():
+              print(name, details["status"], "HTTP", details.get("http_status"), "raw", details["raw_entries"], "classified", details["classified_entries"])
+          for item in data["items"]:
+              if item.get("source") == "PHP Security Advisories":
+                  print("PHP_ADVISORY", item.get("published"), item.get("cve_ids"), item.get("badges", {}).get("cvss_rating"), item.get("badges", {}).get("cvss_score"))
+          php = health["PHP Security Advisories"]
+          if php["status"] not in ("checked", "checked_empty"):
+              raise SystemExit("PHP primary source unavailable or partial; review before deployment.")
+          PY

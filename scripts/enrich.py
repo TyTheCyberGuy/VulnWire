@@ -19,13 +19,16 @@ Everything is deterministic and public-source. No API keys, no cost.
 
 import html
 import re
+import ipaddress
+import socket
+from urllib.parse import urlsplit
 
 import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; VulnWireBot/1.0; +https://github.com)"}
 
 CVE_RE = re.compile(r"CVE-\d{4}-\d{4,7}", re.I)
-CVSS_RE = re.compile(r"CVSS(?:\s*v?3(?:\.\d)?)?\s*(?:score|base score)?\s*(?:of|:)?\s*(\d{1,2}\.\d)", re.I)
+CVSS_RE = re.compile(r"CVSS(?:\s*v?[34](?:\.\d)?)?\s*(?:score|base score)?\s*(?:of|:)?\s*(\d{1,2}(?:\.\d+)?)\b", re.I)
 VERSION_RE = re.compile(
     r"(?:versions?\s+(?:prior to|before|up to|through|below)\s+[\w.\-]+"
     r"|versions?\s+[\w.\-]+\s+(?:and|or)\s+(?:earlier|below|prior)"
@@ -59,10 +62,27 @@ def fetch_article_text(url: str, max_paragraphs: int = 8) -> str | None:
     """Best-effort full-text fetch. Returns None on any failure so the
     caller falls back to the RSS summary."""
     try:
-        resp = requests.get(url, headers=UA, timeout=12)
-        resp.raise_for_status()
+        parsed = urlsplit(url)
+        if parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username or parsed.password:
+            return None
+        addresses = socket.getaddrinfo(parsed.hostname, parsed.port or (443 if parsed.scheme == "https" else 80), type=socket.SOCK_STREAM)
+        if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
+            return None
+        # Do not follow untrusted article redirects to a different destination.
+        # Bound retrieval size and time, and do not send credentials.
+        with requests.get(url, headers=UA, timeout=(4, 10), stream=True, allow_redirects=False) as resp:
+            if resp.status_code != 200:
+                return None
+            chunks = []
+            length = 0
+            for chunk in resp.iter_content(chunk_size=65536):
+                length += len(chunk)
+                if length > 2_000_000:
+                    return None
+                chunks.append(chunk)
+            article = b"".join(chunks).decode(resp.encoding or "utf-8", errors="replace")
         # Grab paragraph blocks; article lead paragraphs come first.
-        paras = re.findall(r"<p[^>]*>(.*?)</p>", resp.text, flags=re.S | re.I)
+        paras = re.findall(r"<p[^>]*>(.*?)</p>", article, flags=re.S | re.I)
         cleaned = []
         for p in paras:
             text = _strip_html(p)
@@ -77,7 +97,7 @@ def fetch_article_text(url: str, max_paragraphs: int = 8) -> str | None:
                 break
         joined = " ".join(cleaned)
         return joined if len(joined) > 120 else None
-    except requests.RequestException:
+    except (requests.RequestException, OSError, ValueError, LookupError):
         return None
 
 
@@ -123,7 +143,20 @@ def synthesize_analysis(title: str, rss_summary: str, article_text: str | None, 
 
 def extract_badges(text: str, kev: bool = False, nvd_cvss: float | None = None, nvd_rating: str | None = None) -> dict:
     low = (text or "").lower()
-    active = kev or any(t in low for t in EXPLOITED_TERMS)
+    # Phrases in press coverage are leads, never confirmed exploitation.
+    # Negative or speculative statements do not become active-exploitation badges.
+    reported = False
+    no_known = False
+    for term in EXPLOITED_TERMS:
+        for match in re.finditer(re.escape(term), low):
+            before = low[max(0, match.start() - 120):match.start()]
+            after = low[match.end():match.end() + 75]
+            if re.search(r"(?:no|not|never|without|lack of|no evidence|no reports|not aware)[^.;!?]{0,90}$", before) or re.match(r"[^.;!?]{0,35}\b(?:not confirmed|not observed|not reported|unknown)\b", after):
+                no_known = True
+            else:
+                reported = True
+    active = kev
+    exploitation_status = "confirmed_kev" if kev else ("reported_unconfirmed" if reported else ("no_known_exploitation" if no_known else "unknown"))
 
     cvss = nvd_cvss
     rating = nvd_rating
@@ -131,7 +164,9 @@ def extract_badges(text: str, kev: bool = False, nvd_cvss: float | None = None, 
         m = CVSS_RE.search(text or "")
         if m:
             try:
-                cvss = float(m.group(1))
+                value = float(m.group(1))
+                if 0 <= value <= 10:
+                    cvss = value
             except ValueError:
                 cvss = None
     if cvss is not None and not rating:
@@ -139,8 +174,10 @@ def extract_badges(text: str, kev: bool = False, nvd_cvss: float | None = None, 
 
     if active and (cvss is None or cvss >= 9.0):
         priority = "Emergency out-of-band"
-    elif active or (cvss is not None and cvss >= 9.0):
+    elif active:
         priority = "Patch within 48h"
+    elif reported or (cvss is not None and cvss >= 9.0):
+        priority = "Investigation required"
     elif cvss is not None and cvss >= 7.0:
         priority = "Expedited cycle"
     else:
@@ -148,6 +185,7 @@ def extract_badges(text: str, kev: bool = False, nvd_cvss: float | None = None, 
 
     return {
         "active_exploitation": active,
+        "exploitation_status": exploitation_status,
         "cvss_score": cvss,
         "cvss_rating": rating,
         "priority_label": priority,
@@ -161,7 +199,7 @@ def extract_impact(text: str, product: str | None, is_appliance: bool, special: 
         affected = m.group(0).strip().rstrip(".,;")
         affected = affected[0].upper() + affected[1:]
     elif product:
-        affected = f"{product} (specific versions not provided, assume all vulnerable until vendor clarifies)"
+        affected = f"{product} (affected versions not provided; verify with vendor)"
     else:
         affected = "Not specified in source reporting."
 
@@ -245,7 +283,7 @@ def unified_priority(kev: bool, ransomware: bool, cvss: float | None, epss: floa
             score += 12
         elif cvss >= 4.0:
             score += 5
-        reasons.append(f"CVSS v3 base score {cvss}.")
+        reasons.append(f"CVSS base score {cvss}.")
     # Floor: very high EPSS is urgent even without KEV listing — this is the
     # "old CVE waking up" case, where prediction precedes confirmation.
     if epss is not None and epss >= 0.7 and score < 60:
@@ -328,15 +366,17 @@ def extract_w5h(title: str, text: str, badges: dict, targets: dict,
     # WHY IT MATTERS — fully our own templated wording from derived signals
     why_parts = []
     if badges.get("active_exploitation"):
-        why_parts.append("exploitation is confirmed or actively occurring, not theoretical")
+        why_parts.append("known exploitation is supported by CISA KEV")
+    elif badges.get("exploitation_status") == "reported_unconfirmed":
+        why_parts.append("exploitation has been reported; verify the evidence before escalation")
     epss = badges.get("epss_score")
     if epss is not None and epss >= 0.3:
         why_parts.append(f"EPSS puts exploitation probability at {epss:.0%} within 30 days")
     cvss = badges.get("cvss_score")
     if cvss is not None and cvss >= 9.0:
-        why_parts.append("critical severity means full compromise is likely if reached")
+        why_parts.append("critical severity warrants checking the actual affected configuration and impact")
     if targets.get("is_appliance"):
-        why_parts.append("edge/network devices are internet-facing and a top initial-access vector")
+        why_parts.append("edge/network devices may expose an initial-access path; verify reachability")
     if any(k in low for k in ("insurance", "insurer", "broker", "financial", "bank", "retirement", "wealth", "benefits")):
         why_parts.append("directly relevant to financial services and insurance sector exposure")
     why = ("This matters because " + "; ".join(why_parts) + ".") if why_parts else \
@@ -357,6 +397,7 @@ def extract_w5h(title: str, text: str, badges: dict, targets: dict,
 # ---------------------------------------------------------------------------
 IMPACT_TYPES = [
     ("Remote Code Execution", ["remote code execution", "rce", "execute arbitrary code", "code execution"]),
+    ("Command Injection", ["command injection", "execute arbitrary commands", "remote command execution"]),
     ("Authentication Bypass", ["authentication bypass", "auth bypass", "bypass authentication"]),
     ("Privilege Escalation", ["privilege escalation", "elevation of privilege", "local privilege"]),
     ("SQL Injection", ["sql injection", "sqli"]),

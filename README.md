@@ -190,3 +190,31 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
 The included `data/*.json` are sample data; the first real run overwrites them.
+
+## Intelligence reliability and primary sources
+
+The public PHP repository advisories are ingested independently via GitHub's
+published repository-advisory API. The vendor CVE, component, severity and
+version ranges are used when present; missing facts remain unknown. PHP release announcements, Microsoft Security Update Guide, Cisco PSIRT,
+Fortinet PSIRT, AWS Security Bulletins, and Ubuntu Security Notices are monitored
+through their official RSS subscriptions. Mandiant is monitored through the
+Google Cloud Threat Intelligence subscription.
+
+Critical/RCE/exploitation headlines are retained as investigation leads even
+when a feed has no CVE or score. A bounded article-fetch budget (default 12,
+`VULNWIRE_PRIORITY_ARTICLE_BUDGET`) supplements RSS data; setting it to zero
+disables article retrieval. The investigation-lead flag is **not** a verified
+emergency or an assertion of local exposure. Reported exploitation is separate
+from confirmed KEV exploitation. CVSS v4 is supported alongside v3.
+
+The existing numeric `feed_health` map remains compatible. Both news.json and
+feed.json now also provide `feed_health_details`: HTTP status, raw and classified
+entry counts, checked_at, last_successful_check, latest source publication,
+and status (checked, checked_empty, checked_filtered, partial, invalid_feed,
+failed). A low-volume source may legitimately return no articles; a failed
+source must not advance its last-success timestamp. Content older than seven
+days is marked as a freshness signal, not automatically as an outage.
+
+Test locally with `python -m unittest discover -s tests -v`. The validation
+workflow performs regression tests and a live, read-only collection probe on
+pull requests; it does not commit generated feed data or require secrets.
