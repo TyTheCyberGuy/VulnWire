@@ -195,7 +195,7 @@ The included `data/*.json` are sample data; the first real run overwrites them.
 
 The public PHP repository advisories are ingested independently via GitHub's
 published repository-advisory API. The vendor CVE, component, severity and
-version ranges are used when present; missing facts remain unknown. Cisco PSIRT,
+version ranges are used when present; missing facts remain unknown. PHP release announcements, Microsoft Security Update Guide, Cisco PSIRT,
 Fortinet PSIRT, AWS Security Bulletins, and Ubuntu Security Notices are monitored
 through their official RSS subscriptions. Mandiant is monitored through the
 Google Cloud Threat Intelligence subscription.
