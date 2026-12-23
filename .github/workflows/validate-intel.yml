@@ -6,6 +6,7 @@ on:
       - 'tests/**'
       - 'index.html'
       - '.github/workflows/validate-intel.yml'
+      - '.github/workflows/collect.yml'
 permissions:
   contents: read
 jobs:
@@ -39,6 +40,10 @@ jobs:
           expected = ["PHP Security Advisories", "Dark Reading", "Crowdstrike Threat Research", "Recorded Future Research", "Fortinet Threat Research", "Trend Micro", "Intezer", "SpecterOps", "Sophos X-Ops Threat Research", "Red Hat Security Advisories", "Oracle Security Alerts", "Help Net Security", "PortSwigger Research", "Rapid7 Research", "Huntress Research"]
           failed = [name for name in expected if health.get(name, {}).get("status") not in ("checked", "checked_empty", "checked_filtered") or health.get(name, {}).get("raw_entries", 0) == 0]
           print("SOURCE_REGISTRY", json.dumps(data.get("source_registry", {}), sort_keys=True))
+          merged = json.loads(Path("data/feed.json").read_text())
+          assert merged["news_generated_at"] == data["generated_at"]
+          assert set(merged["component_health"]) == {"news", "intel", "movers"}
+          assert all(i.get("type") and i.get("cve_ids") for i in merged["items"] if i.get("cve_id"))
           recovery = data["source_recovery"]
           print("RECOVERY_SUMMARY", json.dumps({"sources": len(recovery["sources"]), "fallback_required": recovery["fallback_required"], "alternatives_active": recovery["alternatives_active"]}))
           assert set(health).issubset(recovery["sources"])
