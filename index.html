@@ -1168,6 +1168,14 @@ function cvssClass(score) {
 /* ════════════════════════════════════════════════════════
    BADGE ROW BUILDER
    ════════════════════════════════════════════════════════ */
+function formatEpss(score) {
+  const pct = Number(score) * 100;
+  const rounded = pct.toFixed(1);
+  if (pct > 0 && rounded === "0.0") return ">0%";
+  if (pct < 100 && rounded === "100.0") return "<100%";
+  return `${rounded}%`;
+}
+  
 function makeBadgeRow(item) {
   const badges = item.badges || {};
   const row = el("div", "badge-row");
@@ -1184,7 +1192,7 @@ function makeBadgeRow(item) {
     add(cvssClass(badges.cvss_score), `CVSS ${badges.cvss_version || ""} ${badges.cvss_score} ${badges.cvss_rating || ""}`.trim());
   else if (badges.cvss_rating?.toLowerCase() === "critical") add("b-cvss-crit", "CRITICAL — VENDOR RATING");
   if (badges.epss_surge)               add("b-surge",  "EPSS SURGE");
-  if (badges.epss_score != null)       add("b-epss",   `EPSS ${(badges.epss_score * 100).toFixed(0)}%`);
+  if (badges.epss_score != null)       add("b-epss",   `EPSS est. ${formatEpss(badges.epss_score)}`);
   if (badges.priority_label)           add(priorityBadgeClass(badges.priority_label), `⏱ ${badges.priority_label}`);
 
   return row.children.length ? row : null;
