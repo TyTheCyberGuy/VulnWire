@@ -1,9 +1,11 @@
 name: Validate intel reliability
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'scripts/**'
       - 'tests/**'
+      - 'watchdog/**'
       - 'index.html'
       - 'alert-inbox.js'
       - 'dashboard.js'
