@@ -19,11 +19,9 @@ Everything is deterministic and public-source. No API keys, no cost.
 
 import html
 import re
-import ipaddress
-import socket
-from urllib.parse import urlsplit
 
 import requests
+import public_urls
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; VulnWireBot/1.0; +https://github.com)"}
 
@@ -58,29 +56,27 @@ def _strip_html(raw: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(no_tags)).strip()
 
 
-def fetch_article_text(url: str, max_paragraphs: int = 8) -> str | None:
+def fetch_article_text(url: str, max_paragraphs: int = 8, *, allowed_hosts=frozenset()) -> str | None:
     """Best-effort full-text fetch. Returns None on any failure so the
     caller falls back to the RSS summary."""
     try:
-        parsed = urlsplit(url)
-        if parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username or parsed.password:
-            return None
-        addresses = socket.getaddrinfo(parsed.hostname, parsed.port or (443 if parsed.scheme == "https" else 80), type=socket.SOCK_STREAM)
-        if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
+        if not public_urls.allowed_article(url, allowed_hosts):
             return None
         # Do not follow untrusted article redirects to a different destination.
         # Bound retrieval size and time, and do not send credentials.
-        with requests.get(url, headers=UA, timeout=(4, 10), stream=True, allow_redirects=False) as resp:
-            if resp.status_code != 200:
-                return None
-            chunks = []
-            length = 0
-            for chunk in resp.iter_content(chunk_size=65536):
-                length += len(chunk)
-                if length > 2_000_000:
+        with requests.Session() as session:
+            session.trust_env = False
+            with session.get(url, headers=UA, timeout=(4, 10), stream=True, allow_redirects=False) as resp:
+                if resp.status_code != 200:
                     return None
-                chunks.append(chunk)
-            article = b"".join(chunks).decode(resp.encoding or "utf-8", errors="replace")
+                chunks = []
+                length = 0
+                for chunk in resp.iter_content(chunk_size=65536):
+                    length += len(chunk)
+                    if length > 2_000_000:
+                        return None
+                    chunks.append(chunk)
+                article = b"".join(chunks).decode(resp.encoding or "utf-8", errors="replace")
         # Grab paragraph blocks; article lead paragraphs come first.
         paras = re.findall(r"<p[^>]*>(.*?)</p>", article, flags=re.S | re.I)
         cleaned = []
