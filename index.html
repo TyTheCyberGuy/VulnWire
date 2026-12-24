@@ -1170,7 +1170,7 @@ function cvssClass(score) {
    ════════════════════════════════════════════════════════ */
 function formatEpss(score) {
   const pct = Number(score) * 100;
-  const rounded = pct.toFixed(1);
+  const rounded = (Math.floor(pct * 10 + 0.5) / 10).toFixed(1);
   if (pct > 0 && rounded === "0.0") return ">0%";
   if (pct < 100 && rounded === "100.0") return "<100%";
   return `${rounded}%`;
