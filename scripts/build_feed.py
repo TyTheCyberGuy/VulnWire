@@ -18,7 +18,7 @@ import json
 import advisory_state
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 FEED_SCHEMA = "1.0"
@@ -89,6 +89,44 @@ def normalize(item: dict) -> dict:
     return out
 
 
+def watch_summary(feed, now, limit=50):
+    """Bounded public delta/health view for low-bandwidth monitor triage."""
+    advisory = feed.get("advisory_intelligence", {})
+    changes = advisory.get("changes", [])
+    recent = []
+    cutoff = now - timedelta(hours=72)
+    def recent_date(value):
+        # KEV additions and some disclosures are date-only. Include the entire
+        # boundary calendar day conservatively; exact time remains unknown.
+        parsed = advisory_state.timestamp(value)
+        return bool(parsed and (parsed >= cutoff if parsed.tzinfo else
+                                len(value) == 10 and parsed.date() >= cutoff.date()))
+    for item in feed.get("items", []):
+        if not (advisory_state.eligible(item) and
+                (item.get("investigation_candidate") or item.get("type") in ("cve", "epss_mover"))):
+            continue
+        if not any(recent_date(item.get(field)) for field in ("first_seen", "published")):
+            continue
+        recent.append({k: item.get(k) for k in ("id", "type", "title", "source", "url", "published",
+                                              "first_seen", "cve_ids", "archived_carryover")})
+    recent.sort(key=lambda i: i.get("first_seen") or i.get("published") or "", reverse=True)
+    # Select explicit public metadata rather than copying full records or analysis.
+    change_refs = [{k: e.get(k) for k in ("id", "record_id", "observed_at", "changed_fields",
+                                        "cve_ids", "title", "source", "url")} for e in changes[:limit]]
+    recovery = feed.get("source_recovery") or {}
+    return {"schema_version": "1.0", "kind": "bounded_watch_summary",
+            **{k: feed.get(k) for k in ("generated_at", "source_run_id", "item_count", "component_health",
+                                      "news_generated_at", "intel_generated_at", "movers_generated_at",
+                                      "reliability_metrics", "feed_health_details", "source_registry")},
+            "source_recovery": {k: recovery.get(k) for k in ("fallback_required", "alternatives_active", "sources")},
+            "change_count": len(changes), "changes_truncated": len(changes) > limit,
+            "recent_changes": change_refs, "recent_leads_window_hours": 72,
+            "recent_lead_count": len(recent), "recent_leads_truncated": len(recent) > limit,
+            "recent_leads": recent[:limit],
+            "current_emergency_candidates": advisory.get("emergency_candidates", []),
+            "limitations": "Metadata and leads only; not complete coverage, verified exploitation, or notification receipt. Consult original sources/full feed for material details."}
+
+
 def main() -> None:
     now = datetime.now(timezone.utc)
     payloads = [load_payload(path) for path in SOURCES]
@@ -120,7 +158,7 @@ def main() -> None:
     reliability = advisory_state.metrics(items, health, recovery)
     # Atomic replacement: consumers never receive a partially written JSON file.
     temporary = OUT.with_suffix(".tmp")
-    temporary.write_text(json.dumps({
+    feed = {
         "schema_version": FEED_SCHEMA,
         "generated_at": now.isoformat(timespec="seconds"),
         "source_run_id": os.environ.get("GITHUB_RUN_ID", "local"),
@@ -136,8 +174,13 @@ def main() -> None:
         "feed_health": news_metadata.get("feed_health", {}),
         "feed_health_details": news_metadata.get("feed_health_details", {}),
         "items": items,
-    }, indent=2))
+    }
+    temporary.write_text(json.dumps(feed, indent=2))
+    summary = OUT.with_name("watch_summary.json")
+    summary_temporary = summary.with_suffix(".tmp")
+    summary_temporary.write_text(json.dumps(watch_summary(feed, now), separators=(",", ":")))
     temporary.replace(OUT)
+    summary_temporary.replace(summary)
     log.info("Unified feed: %d items -> %s", len(items), OUT)
 
 

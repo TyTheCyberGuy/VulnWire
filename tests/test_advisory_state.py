@@ -57,9 +57,42 @@ class StateTests(unittest.TestCase):
         self.assertEqual(len(result["emergency_candidates"]), 1)
     def test_emergency_revision_reopens(self):
         old = state([kev()])
-        item = kev(); item["badges"]["cvss_score"] = 10
+        item = kev(); item["impact"] = {"fixed_versions": "2.1"}
         new = state([item], {"advisory_intelligence": old})
         self.assertNotEqual(old["emergency_candidates"][0]["id"], new["emergency_candidates"][0]["id"])
+
+    def test_score_metadata_does_not_reopen_but_remains_audited(self):
+        old = state([kev()])
+        item = kev(); item["badges"]["cvss_score"] = 10
+        new = state([item], {"advisory_intelligence": old})
+        self.assertEqual(old["emergency_candidates"], new["emergency_candidates"])
+        self.assertEqual(new["changes"][0]["changed_fields"], ["cvss_score"])
+
+    def test_legacy_candidate_id_migrates_without_reopening(self):
+        old = state([kev()])
+        record = next(iter(old["records"].values()))
+        record.pop("review_id")
+        legacy_id = a.candidate_id(record["facts"], record["alert_revision"])
+        self.assertEqual(legacy_id, old["emergency_candidates"][0]["id"])
+        item = kev(); item["badges"]["cvss_score"] = 10
+        now = state([item], {"advisory_intelligence": old})
+        self.assertEqual(now["emergency_candidates"][0]["id"], legacy_id)
+
+    def test_priority_escalation_still_reopens(self):
+        old = state([kev()])
+        item = kev(); item["badges"]["priority_label"] = "Patch within 48h"
+        lower = state([item], {"advisory_intelligence": old})
+        self.assertEqual(lower["emergency_candidates"], [])
+        raised = state([kev()], {"advisory_intelligence": lower})
+        self.assertNotEqual(old["emergency_candidates"][0]["id"], raised["emergency_candidates"][0]["id"])
+
+    def test_checked_sources_deduplicate_publisher_not_claim(self):
+        second = vendor(); second["id"] = "another-story"
+        comp = {**COMP, "news": {"status":"checked", "step_outcome":"success"}}
+        group = state([kev(), vendor(), second], comp=comp)["cves"][CVE]
+        self.assertEqual(group["checked_evidence_sources"], {"confirmed_kev":["CISA KEV"], "reported_unconfirmed":["Vendor"]})
+        self.assertEqual(len(group["references"]), 2)  # identical public references collapse
+
     def test_new_kev_evidence_distinct_from_advisory_revision(self):
         old = state([vendor()])
         new = state([vendor(), kev()], {"advisory_intelligence": old})
