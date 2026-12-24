@@ -804,6 +804,17 @@ footer .right { text-align: right; line-height: 1.8; }
   <div class="coverage-grid" id="coverageGrid"></div>
 </details>
 
+<details class="coverage-panel" id="inboxPanel" data-state="unknown">
+  <summary id="inboxSummary">Private emergency review inbox — awaiting feed</summary>
+  <div class="coverage-meta" id="inboxStatus">Stored only in this browser. Not a notification or company exposure assessment.</div>
+  <div class="coverage-grid" id="inboxGrid"></div>
+</details>
+<details class="coverage-panel" id="changesPanel" data-state="unknown">
+  <summary id="changesSummary">Advisory changes — awaiting feed</summary>
+  <div class="coverage-meta" id="changesMeta"></div>
+  <div class="coverage-grid" id="changesGrid"></div>
+</details>
+
 <!-- ─── Stats Strip ─────────────────────────────────────────── -->
 <div class="stats-strip" id="statsStrip"></div>
 
@@ -878,6 +889,7 @@ footer .right { text-align: right; line-height: 1.8; }
 
 </div><!-- /.shell -->
 
+<script src="./alert-inbox.js"></script>
 <script>
 "use strict";
 
@@ -901,6 +913,7 @@ const TABS = [
    ════════════════════════════════════════════════════════ */
 let allItems   = [];
 let cveIndex   = {};
+let maturityIndex = {};
 let activeTab  = "all";
 let activeFilter = null;
 let searchQuery  = "";
@@ -930,8 +943,8 @@ function dedupeItems(items) {
     const cves = [...(item.cve_ids || [])].sort().join(",");
     const primary = item.enrichment_status === "primary_advisory";
     // Separate distinct advisories even when headlines or landing URLs coincide.
-    const normTitle = primary ? "primary:" + (item.id || url) : title ? title + "|" + cves : "";
-    const urlKey = url && url !== "#" ? url + "|" + cves : "";
+    const normTitle = primary || item.type === "cve" || item.type === "epss_mover" ? item.type + ":" + (item.id || url) : title ? title + "|" + cves : "";
+    const urlKey = url && url !== "#" ? url + "|" + cves + "|" + (primary || item.type === "cve" || item.type === "epss_mover" ? item.type + ":" + (item.id || url) : "news") : "";
 
     if (urlKey && seenUrls.has(urlKey)) continue;
     if (normTitle && seenTitles.has(normTitle)) continue;
@@ -1301,6 +1314,8 @@ function makeCveCard(cveId, refs) {
   nvd.append(el("span", null, "NVD DB"), el("span", null, "↗"));
   top.append(pill, nvd);
   card.appendChild(top);
+  const maturity = maturityIndex[cveId]?.maturity;
+  if (maturity) card.appendChild(el("div", "coverage-meta", "Public evidence: " + maturity.replaceAll("_", " ") + " — not a local exposure assessment."));
 
   card.appendChild(el("div", "ref-label", `Referenced in ${refs.length} Intelligence Report${refs.length !== 1 ? "s" : ""}`));
 
@@ -1388,10 +1403,10 @@ function renderFilterBtns() {
   document.querySelectorAll(".filter-btn").forEach(btn => {
     const f = btn.dataset.filter;
     btn.classList.toggle("active-filter", f === activeFilter);
-    btn.addEventListener("click", () => {
+    btn.onclick = () => {
       activeFilter = activeFilter === f ? null : f;
       renderAll();
-    });
+    };
   });
 }
 
@@ -1532,6 +1547,71 @@ function renderSourceHealth(news, intel, unified) {
   }
 }
 
+function renderPrivateInbox(unified) {
+  const summary = document.getElementById("inboxSummary");
+  const status = document.getElementById("inboxStatus");
+  const grid = document.getElementById("inboxGrid");
+  grid.replaceChildren();
+  try {
+    const api = window.VulnWireInbox;
+    let data = api.read(localStorage);
+    const observed = unified?.advisory_intelligence?.emergency_history ?? unified?.advisory_intelligence?.emergency_candidates;
+    // Do not import an old snapshot as if it were newly verified.
+    const age = Date.now() - Date.parse(unified?.generated_at);
+    if (Array.isArray(observed) && age >= -300000 && age <= 4 * 3600000) {
+      const merged = api.merge(data, observed, new Date().toISOString());
+      if (JSON.stringify(data) !== JSON.stringify(merged)) localStorage.setItem(api.KEY, JSON.stringify(merged));
+      data = merged;
+    }
+    const due = api.pending(data);
+    summary.textContent = "Private emergency review inbox — " + due.length + " unacknowledged";
+    status.textContent = "This browser only; clearing site data removes history. Public KEV emergency candidates (up to 30 days of catch-up), not verified company exposure; acknowledgment is not remediation." + (!Array.isArray(observed) ? " New candidates unavailable." : "");
+    for (const item of due) {
+      const row = el("div", "coverage-row");
+      const link = el("a", "nvd-link", item.cve_id);
+      link.href = "https://nvd.nist.gov/vuln/detail/" + item.cve_id;
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      const button = el("button", "filter-btn", "Acknowledge");
+      button.addEventListener("click", () => {
+        try {
+          // Re-read to preserve changes made by another tab.
+          const updated = api.acknowledge(api.read(localStorage), item.id, new Date().toISOString());
+          localStorage.setItem(api.KEY, JSON.stringify(updated));
+          renderPrivateInbox(unified);
+        } catch { status.textContent = "Acknowledgment was not saved; try again when local storage is available."; }
+      });
+      row.append(link, el("div", "coverage-meta", "First seen here: " + formatDate(item.first_seen)), button);
+      grid.appendChild(row);
+    }
+  } catch {
+    summary.textContent = "Private emergency review inbox — unavailable";
+    status.textContent = "Browser storage unavailable or invalid. No acknowledgment was saved.";
+  }
+}
+function renderAdvisoryChanges(unified) {
+  const summary = document.getElementById("changesSummary");
+  const meta = document.getElementById("changesMeta");
+  const grid = document.getElementById("changesGrid");
+  grid.replaceChildren();
+  const evidence = unified?.advisory_intelligence;
+  maturityIndex = evidence?.cves || {};
+  if (!evidence) { summary.textContent = "Advisory changes unavailable — awaiting upgraded collector"; return; }
+  const changes = evidence.changes || [];
+  summary.textContent = "Advisory changes — " + changes.length + " recorded in last 30 days";
+  const m = unified.reliability_metrics;
+  meta.textContent = "Observed changes, not new critical alerts." + (m ? " · " + m.sources_checked + "/" + m.sources_total + " sources checked · " + m.fallback_required + " fallback checks due · publication-to-collection p95 " + (m.publication_delay_p95_seconds == null ? "unknown" : Math.round(m.publication_delay_p95_seconds/60) + " min") + " (" + m.publication_delay_sample_count + " sampled records; not alert delivery latency)" : "");
+  for (const change of changes) {
+    const row = el("div", "coverage-row");
+    row.append(el("div", "", (change.cve_ids || []).join(", ") + " — " + (change.title || change.source || "Advisory")),
+      el("div", "coverage-meta", formatDate(change.observed_at) + " · " + (change.changed_fields || []).join(", ").replaceAll("_", " ")));
+    for (const field of change.changed_fields || []) {
+      if (field === "new_kev_evidence") continue;
+      row.append(el("div", "coverage-meta", field.replaceAll("_", " ") + ": " + JSON.stringify(change.before?.[field] ?? null) + " → " + JSON.stringify(change.after?.[field] ?? null)));
+    }
+    grid.appendChild(row);
+  }
+}
+
 async function loadFeed() {
   const [news, intel, movers, unified] = await Promise.all([
     safeFetch("./data/news.json"),
@@ -1541,6 +1621,8 @@ async function loadFeed() {
   ]);
 
   renderSourceHealth(news, intel, unified);
+  renderPrivateInbox(unified);
+  renderAdvisoryChanges(unified);
 
   if (!news && !intel) {
     document.getElementById("cardGrid").innerHTML =
