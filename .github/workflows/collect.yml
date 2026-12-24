@@ -95,7 +95,7 @@ jobs:
         run: |
           git config user.name "vulnwire-bot"
           git config user.email "actions@github.com"
-          git add data/intel.json data/news.json data/movers.json data/epss_state.json data/feed.json
+          git add data/intel.json data/news.json data/movers.json data/epss_state.json data/feed.json data/watch_summary.json
           git diff --quiet --cached || git commit -m "chore: refresh VulnWire feeds"
           git pull --rebase origin main
           git push origin main

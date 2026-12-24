@@ -309,7 +309,10 @@ The review inbox imports the existing **Emergency out-of-band** candidates
 that have confirmed KEV evidence from a current collector observation. The
 candidate ID is stable across unchanged observations, and public candidate
 history supports catch-up for 30 days (up to 500 entries); material revisions can
-reopen review. It is separate from Emerging Threat Watch's P1 criteria, which
+reopen review. Score/rating/version-only updates and NVD reference tags remain
+audited but do not reopen review when material scope, exploitation, impact,
+fix and priority are unchanged. This preserves prior candidate IDs on upgrade.
+It is separate from Emerging Threat Watch's P1 criteria, which
 are not changed. Acknowledgments and pending entries are stored in the
 current browser's local storage, not the public repository or feed; entries
 persist after the feed rotates. This is not authentication-backed private
@@ -338,3 +341,30 @@ node --test tests/alert-inbox.test.cjs watchdog/worker.test.mjs
 The pull-request validation still runs the existing read-only live source
 probe and now runs the private-inbox tests. No collector cadence or production
 deployment configuration changes are required.
+
+
+### Low-bandwidth monitoring and collaboration
+
+The collector also publishes `data/watch_summary.json` from the same in-memory
+public snapshot and commits it alongside the full feed. It contains component
+and source health, up to 50 recent change references, up to 50 qualifying
+investigation/KEV/EPSS lead references first seen or published within 72 hours,
+and current public emergency candidates. Count and truncation fields identify
+bounded views. It is a starting point, not complete coverage or a replacement
+for the full feed, original dated publisher evidence, or independent checks.
+No additional external requests, scan slots, or paid services are introduced.
+
+Checked publisher labels are deduplicated by publisher within each exploitation
+evidence class; two publications repeating one report are not independent
+confirmation. Review the original source before escalating.
+
+For collaborative development, use feature branches, pull requests and
+the existing regression/source-probe workflow; never commit credentials,
+private ACKs or enterprise inventory. Production branch enforcement is an
+owner decision: blocking force-push/deletion can be evaluated independently
+of required pull requests. The collector currently commits generated data
+directly to `main`; do not enable a PR-only rule without verifying an approved
+automation bypass or a safe alternative publication design. No protection
+rule is changed by this code. Cloudflare build watch paths should remain
+restricted to `watchdog/**`, not generated feed data. Verify Pages and
+collector outcomes independently of Cloudflare build status.

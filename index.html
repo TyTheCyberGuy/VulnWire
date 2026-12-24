@@ -1329,6 +1329,9 @@ function makeCveCard(cveId, refs) {
   if (Array.isArray(group?.checked_evidence)) {
     const labels = group.checked_evidence.map(value => value.replaceAll("_", " "));
     card.appendChild(el("div", "coverage-meta", "Collector-checked evidence: " + (labels.join(", ") || "none in this snapshot") + " — source check, not independent confirmation."));
+    const sourceLabels = Object.entries(group.checked_evidence_sources || {}).map(([value, sources]) =>
+      value.replaceAll("_", " ") + ": " + sources.join(", "));
+    if (sourceLabels.length) card.appendChild(el("div", "coverage-meta", "Checked publisher references: " + sourceLabels.join(" · ") + " (may repeat the same underlying claim)."));
     if (refEvidence.includes("exploit_reference_tagged") && !group.checked_exploit_reference_evidence?.includes("exploit_reference_tagged")) {
       card.appendChild(el("div", "coverage-meta", "Exploit-reference tag not rechecked in this snapshot."));
     }
