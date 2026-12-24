@@ -1,8 +1,12 @@
-# Exact runtime resolution from the passing reliability CI; hash verification follows before merge.
-certifi==2026.11.20
-charset-normalizer==3.5.3
-feedparser==6.0.14
-feedparser-sgmllib==2.2.0
-idna==3.22
-requests==2.34.2
-urllib3==2.8.1
+# Runtime lock: official PyPI wheels verified by CI, Python 3.12/Linux x86_64.
+# Update exact versions and approved wheel hashes together, then run validation.
+--index-url https://pypi.org/simple
+--only-binary=:all:
+--require-hashes
+certifi==2026.11.20 --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+charset-normalizer==3.5.3 --hash=sha256:e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6
+feedparser==6.0.14 --hash=sha256:e35e3f760151b0c3b22cac9684155cae186a233e16c49bcbc6c49e91e3131137
+feedparser-sgmllib==2.2.0 --hash=sha256:291234ce8ef9c212f25736a006b38c2cda22efa06ac1b1965290c96cde32b19e
+idna==3.22 --hash=sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
+requests==2.34.2 --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
+urllib3==2.8.1 --hash=sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435
