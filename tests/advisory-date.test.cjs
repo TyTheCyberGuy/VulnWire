@@ -25,3 +25,18 @@ test("CVE card normalization preserves KEV date provenance", () => {
   const unknown = cveToCard({ cve_id: "CVE-2025-0000", w5h: { when: "2025-03-21" } });
   assert.equal(dateLabel(unknown, unknown.w5h.when), "Source Date");
 });
+test("date-only days are stable across timezones", (t) => {
+  const formatMatch = html.match(/function formatDate\(iso\) \{[\s\S]*?\n\s*\}/);
+  assert.ok(formatMatch, "formatDate not found");
+  const formatDate = vm.runInNewContext(`(${formatMatch[0]})`);
+  const oldTZ = process.env.TZ;
+  t.after(() => { if (oldTZ === undefined) delete process.env.TZ; else process.env.TZ = oldTZ; });
+  process.env.TZ = "America/Los_Angeles";
+  assert.equal(formatDate("2026-12-16"), "Dec 16, 2026");
+  assert.equal(formatDate("2026-12-16T00:30:00Z"), "Dec 15, 2026");
+  process.env.TZ = "Pacific/Kiritimati";
+  assert.equal(formatDate("2026-12-16"), "Dec 16, 2026");
+  assert.equal(formatDate("2026-12-16T15:00:00Z"), "Dec 17, 2026");
+  assert.equal(formatDate("bad"), null);
+  assert.equal(formatDate(null), null);
+});
