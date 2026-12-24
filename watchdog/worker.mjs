@@ -15,15 +15,17 @@ export function decide(latestRuns, successfulRuns, now = Date.now()) {
       !latestRuns.length || !successfulRuns.length || !Number.isFinite(now))
     return { action: 'hold', reason: 'missing-run-history' };
   // Never dispatch while a run is queued, waiting, in progress, or unknown.
-  if (latestRuns.some(run => !run || run.status !== 'completed'))
+  if (latestRuns.some(run => !run || run.status !== 'completed' || typeof run.conclusion !== 'string' || !run.conclusion))
     return { action: 'hold', reason: 'collector-active-or-status-unknown' };
   const success = successfulRuns[0];
   if (!success || success.status !== 'completed' || success.conclusion !== 'success')
     return { action: 'hold', reason: 'invalid-success-history' };
-  const completed = timestamp(success.updated_at, now);
+  const reportedSuccess = timestamp(success.updated_at, now);
   const attempts = latestRuns.map(run => timestamp(run.updated_at, now));
-  if (completed === null || attempts.some(t => t === null))
+  if (reportedSuccess === null || attempts.some(t => t === null))
     return { action: 'hold', reason: 'invalid-run-timestamps' };
+  // The two API reads can lag one another. Honor the newest confirmed success.
+  const completed = Math.max(reportedSuccess, ...latestRuns.filter(run => run.conclusion === 'success').map(run => timestamp(run.updated_at, now)));
   const ageMinutes = Math.max(0, Math.round((now - completed) / MINUTE));
   if (now - completed < STALE)
     return { action: 'hold', reason: 'recent-success', ageMinutes };

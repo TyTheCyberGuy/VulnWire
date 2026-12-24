@@ -78,7 +78,7 @@ jobs:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
           RECOVERY_DISPATCH: ${{ inputs.recovery || false }}
         run: |
-          DUE=$(python -c 'import json, datetime as d; from pathlib import Path; now=d.datetime.now(d.timezone.utc); p=Path("data/movers.json"); last=json.loads(p.read_text()).get("generated_at","") if p.exists() else ""; target=(now if now.hour>=12 else now-d.timedelta(days=1)).date().isoformat(); print("yes" if last[:10]<target else "no")')
+          DUE=$(python scripts/epss_due.py)
           if { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$RECOVERY_DISPATCH" != "true" ]; } || [ "$DUE" = "yes" ]; then
             python scripts/collect_epss_movers.py
           else
@@ -102,7 +102,13 @@ jobs:
           git push origin main
 
       - name: Surface collector failures after publishing available data
-        if: steps.intel.outcome == 'failure' || steps.news.outcome == 'failure' || steps.movers.outcome == 'failure'
         run: |
-          echo "::error::At least one collector failed; prior data was retained where available. Review component_health in feed.json."
-          exit 1
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/feed.json").read_text())
+          failed = [name for name, health in data["component_health"].items()
+                    if health["status"] == "unavailable" or health["step_outcome"] in ("failure", "cancelled")]
+          if failed:
+              raise SystemExit("Collector/input failure; review component_health: " + ", ".join(failed))
+          PY

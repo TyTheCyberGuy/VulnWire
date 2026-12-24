@@ -112,7 +112,7 @@ def discover(page):
 
 def healthy_candidate(detail, items, page, now, known_urls, require_overlap):
     latest = date(detail.get("latest_published"))
-    if detail.get("status") not in GOOD or detail.get("raw_entries", 0) < 2 or not latest or not (now - timedelta(days=30) <= latest <= now + timedelta(days=1)):
+    if detail.get("status") not in GOOD or detail.get("raw_entries", 0) < 2 or not latest or detail.get("publication_freshness_unknown") or not (now - timedelta(days=30) <= latest <= now):
         return False
     # Only use same-publisher links; a generic syndication redirect is not evidence.
     links = {i.get("url") for i in items if host(i.get("url") or "") == host(page)}

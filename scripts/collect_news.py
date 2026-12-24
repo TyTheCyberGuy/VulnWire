@@ -143,6 +143,7 @@ SOURCE_REGISTRY = {
 # consumers should compare against the official publication page rather than
 # assume a working RSS endpoint is fresh.
 SOURCE_PUBLICATION_PAGES = {
+    "PHP Release Announcements": "https://www.php.net/",
     "Mandiant": "https://cloud.google.com/blog/topics/threat-intelligence",
     "Crowdstrike Threat Research": "https://www.crowdstrike.com/en-us/blog/",
     "Trend Micro": "https://www.trendmicro.com/en_us/research.html",

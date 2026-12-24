@@ -60,3 +60,6 @@ test('API errors and ambiguous dispatch do not retry',async()=>{
   assert.equal((await check(env,async(u,o)=>{n++;if(o.method==='POST') throw new Error('network');return response({workflow_runs:[stale]});},now)).action,'dispatch-unknown');
   assert.equal(n,3);
 });
+
+test('newer success in latest history prevents duplicate dispatch',()=>assert.equal(decide([run(90),stale],[stale],now).reason,'recent-success'));
+test('unknown completed conclusion fails closed',()=>assert.equal(decide([{...run(90),conclusion:null},stale],[stale],now).action,'hold'));

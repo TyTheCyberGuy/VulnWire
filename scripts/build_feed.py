@@ -29,11 +29,34 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger("vulnwire-feed")
 
 
+def valid_item(item):
+    if not isinstance(item, dict):
+        return False
+    if not any(isinstance(item.get(k), str) and item[k] for k in ("id", "cve_id")):
+        return False
+    for key in ("id", "type", "cve_id", "title", "source", "published", "first_seen", "date_added_to_kev"):
+        if item.get(key) is not None and not isinstance(item[key], str):
+            return False
+    for key in ("badges", "impact", "severity", "exploit_reference"):
+        if item.get(key) is not None and not isinstance(item[key], dict):
+            return False
+    for key in ("cve_ids", "categories"):
+        if item.get(key) is not None and (not isinstance(item[key], list) or any(not isinstance(v, str) for v in item[key])):
+            return False
+    sources = item.get("sources")
+    return sources is None or (isinstance(sources, list) and all(isinstance(v, dict) and "url" in v for v in sources))
+
+
 def load_payload(path: Path) -> dict:
     try:
         data = json.loads(path.read_text())
-        if not isinstance(data, dict) or not isinstance(data.get("items"), list) or any(not isinstance(i, dict) for i in data["items"]):
+        if not isinstance(data, dict) or not isinstance(data.get("items"), list) or any(not valid_item(i) for i in data["items"]):
             raise ValueError("invalid item list")
+        for key in ("feed_health_details", "source_recovery", "source_registry", "feed_health"):
+            if key in data and not isinstance(data[key], dict):
+                raise ValueError("invalid metadata object")
+        if any(not isinstance(v, dict) for v in data.get("feed_health_details", {}).values()):
+            raise ValueError("invalid source status")
         return data
     except (OSError, ValueError):
         log.warning("Could not load %s — unavailable", path)
@@ -130,18 +153,6 @@ def watch_summary(feed, now, limit=50):
 def main() -> None:
     now = datetime.now(timezone.utc)
     payloads = [load_payload(path) for path in SOURCES]
-    items, seen = [], set()
-    for payload in payloads:
-        for raw in payload.get("items", []):
-            item = normalize(raw)
-            key = (item.get("type"), item.get("id") or item.get("title"))
-            if key in seen:
-                continue
-            seen.add(key)
-            items.append(item)
-
-    items.sort(key=lambda i: i.get("published") or "", reverse=True)
-
     news_metadata = payloads[0]
     components = {name: component_health(payload, os.environ.get(env), now, limit)
                   for name, payload, env, limit in zip(("news", "intel", "movers"), payloads,
@@ -150,8 +161,34 @@ def main() -> None:
     if components["news"]["status"] == "checked" and (news_metadata.get("source_recovery", {}).get("fallback_required") or
             any(h.get("status") not in ("checked", "checked_empty", "checked_filtered") for h in news_metadata.get("feed_health_details", {}).values())):
         components["news"]["status"] = "degraded"
-    # Compare against the last published snapshot; public facts only.
+    # Never interpret missing, corrupt, stale, or failed input as current evidence.
+    # Retain prior records for that component, explicitly marked historical.
     previous = load_payload(OUT) if OUT.exists() else {}
+    if OUT.exists() and not previous:
+        raise ValueError("Prior unified feed invalid; refusing to reset evidence history")
+    items, seen = [], set()
+    def component(item):
+        return {"cve": "intel", "epss_mover": "movers"}.get(item.get("type"), "news")
+    def add(item):
+        key = (item.get("type"), item.get("id") or item.get("title"))
+        if key not in seen:
+            seen.add(key)
+            items.append(item)
+    for name, payload in zip(("news", "intel", "movers"), payloads):
+        info = components[name]
+        historical = info["status"] in ("unavailable", "stale") or info["step_outcome"] in ("failure", "cancelled", "skipped")
+        if historical:
+            prior_items = [i for i in previous.get("items", []) if component(i) == name]
+            current_items = [] if info["status"] == "unavailable" else [normalize(i) for i in payload.get("items", [])]
+            for item in prior_items + current_items:
+                add({**item, "archived_carryover": True})
+            info["fallback"] = "historical" if prior_items or current_items else "no_usable_history"
+        else:
+            for raw in payload.get("items", []):
+                add(normalize(raw))
+    if all(info["status"] == "unavailable" for info in components.values()):
+        raise ValueError("All components unavailable; preserving last published snapshot")
+    items.sort(key=lambda i: i.get("published") or "", reverse=True)
     health = news_metadata.get("feed_health_details", {})
     recovery = news_metadata.get("source_recovery", {})
     advisory = advisory_state.build_state(items, previous, components, health, now)
