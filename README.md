@@ -279,3 +279,47 @@ KEV records retain their identifiers even when titles resemble each other.
 Offline regression tests exercise malformed catalog input, source degradation,
 pre-CVE leads, correction evidence, changed vendor versions, and freshness.
 Downstream notification behavior must be tested separately by its operator.
+
+
+### Advisory intelligence, private review inbox and operational metrics
+
+The unified feed adds `advisory_intelligence` (version 1.0) and
+`reliability_metrics` without replacing existing fields or priority rules.
+It records material observed changes to CVE identifiers, exploitation evidence,
+CVSS, impact, affected/fixed versions and priority, plus newly observed KEV
+evidence. Previous public output provides the baseline. Changes are retained
+for 30 days (up to 500 events) and record snapshots for 90 days; no claim of
+complete historical coverage is made. Missing enrichment is not a verified
+correction. Failed sources and archive carryover cannot create revisions.
+The CVE evidence index groups references without treating a multi-CVE article
+as proof of exploitation for each CVE. KEV confirmation, unconfirmed reporting,
+no-known-exploitation reports and unknown status remain distinct. This does not
+validate public PoCs or weaponization; EPSS remains prediction, not proof.
+
+The review inbox imports the existing **Emergency out-of-band** candidates
+that have confirmed KEV evidence from a current collector observation. The
+candidate ID is stable across unchanged observations, and public candidate
+history supports catch-up for 30 days (up to 500 entries); material revisions can
+reopen review. It is separate from Emerging Threat Watch's P1 criteria, which
+are not changed. Acknowledgments and pending entries are stored in the
+current browser's local storage, not the public repository or feed; entries
+persist after the feed rotates. This is not authentication-backed private
+storage, cross-device sync, background notification, a guarantee of delivery,
+or proof of remediation. Shared browser profiles can see the same local state;
+clearing site data removes it. Avoid storing organizational details here.
+The public feed continues to contain only public-source facts.
+
+The dashboard displays source check counts, fallback gaps, and sampled
+publication-to-collection delay (p50/p95 seconds in JSON), not downstream
+alert latency or a measure of total intelligence coverage. Review the
+existing per-source and component health for failures and stale inputs.
+
+Offline tests:
+```
+python -m unittest discover -s tests -v
+node --test tests/alert-inbox.test.cjs watchdog/worker.test.mjs
+```
+
+The pull-request validation still runs the existing read-only live source
+probe and now runs the private-inbox tests. No collector cadence or production
+deployment configuration changes are required.

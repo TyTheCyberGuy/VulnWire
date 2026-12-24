@@ -15,6 +15,7 @@ Consume it at: https://<user>.github.io/<repo>/data/feed.json
 """
 
 import json
+import advisory_state
 import logging
 import os
 from datetime import datetime, timezone
@@ -111,6 +112,12 @@ def main() -> None:
     if components["news"]["status"] == "checked" and (news_metadata.get("source_recovery", {}).get("fallback_required") or
             any(h.get("status") not in ("checked", "checked_empty", "checked_filtered") for h in news_metadata.get("feed_health_details", {}).values())):
         components["news"]["status"] = "degraded"
+    # Compare against the last published snapshot; public facts only.
+    previous = load_payload(OUT) if OUT.exists() else {}
+    health = news_metadata.get("feed_health_details", {})
+    recovery = news_metadata.get("source_recovery", {})
+    advisory = advisory_state.build_state(items, previous, components, health, now)
+    reliability = advisory_state.metrics(items, health, recovery)
     # Atomic replacement: consumers never receive a partially written JSON file.
     temporary = OUT.with_suffix(".tmp")
     temporary.write_text(json.dumps({
@@ -122,6 +129,8 @@ def main() -> None:
         "intel_generated_at": payloads[1].get("generated_at"),
         "movers_generated_at": payloads[2].get("generated_at"),
         "component_health": components,
+        "advisory_intelligence": advisory,
+        "reliability_metrics": reliability,
         "source_registry": news_metadata.get("source_registry", {}),
         "source_recovery": news_metadata.get("source_recovery", {}),
         "feed_health": news_metadata.get("feed_health", {}),

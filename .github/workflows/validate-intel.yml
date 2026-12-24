@@ -5,6 +5,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'index.html'
+      - 'alert-inbox.js'
       - '.github/workflows/validate-intel.yml'
       - '.github/workflows/collect.yml'
 permissions:
@@ -20,6 +21,10 @@ jobs:
           python-version: '3.12'
       - run: pip install requests feedparser
       - run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/alert-inbox.test.cjs
       - name: Probe sources without publishing
         env:
           VULNWIRE_PRIORITY_ARTICLE_BUDGET: '0'
