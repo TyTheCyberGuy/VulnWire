@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-24T05:35:12+00:00",
-  "source_run_id": "51518205522",
+  "generated_at": "2026-12-24T05:42:46+00:00",
+  "source_run_id": "51519499374",
   "item_count": 25,
   "items": [
     {
@@ -1013,6 +1013,73 @@
       ]
     },
     {
+      "cve_id": "CVE-2022-26771",
+      "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "description": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
+      "date_added_to_kev": "2026-12-16",
+      "action_due_date": "2026-12-19",
+      "severity": {
+        "cvss_score": 7.8,
+        "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 7.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "rating": "High"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 53,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 3% probability of exploitation within 30 days. CVSS base score 7.8."
+      },
+      "vulnerability_class_tags": [
+        "general"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Apple Multiple Products",
+        "when": "2026-12-16",
+        "technology": "Apple Multiple Products",
+        "upgrade_action": "Apply current vendor patches for Apple Multiple Products per the advisory (CISA remediation due date: 2026-12-19)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 7.8,
+        "cvss_rating": "High",
+        "priority_label": "Expedited cycle",
+        "cvss_version": "3.1",
+        "epss_score": 0.028
+      },
+      "impact": {
+        "affected_versions": "Apple Multiple Products (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Apple Multiple Products installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-156442",
       "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
       "vendor": "Quantum",
@@ -1417,6 +1484,73 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-155111",
+      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "description": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "date_added_to_kev": "2026-12-18",
+      "action_due_date": "2026-12-21",
+      "severity": {
+        "cvss_score": 8.1,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 8.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "High"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 52,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 8.1."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Mitel MiCollab",
+        "when": "2026-12-18",
+        "technology": "Mitel MiCollab",
+        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 8.1,
+        "cvss_rating": "High",
+        "priority_label": "Expedited cycle",
+        "cvss_version": "3.1",
+        "epss_score": 0.0174
+      },
+      "impact": {
+        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-146879",
       "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
       "vendor": "Mitel",
@@ -1484,140 +1618,6 @@
       ]
     },
     {
-      "cve_id": "CVE-2022-26771",
-      "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-      "vendor": "Apple",
-      "product": "Multiple Products",
-      "description": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
-      "date_added_to_kev": "2026-12-16",
-      "action_due_date": "2026-12-19",
-      "severity": {
-        "cvss_score": null,
-        "cvss_vector": null,
-        "cvss_version": null,
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
-      },
-      "exploit_reference": {
-        "status": "unknown",
-        "source": "NVD",
-        "count": null
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 41,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 3% probability of exploitation within 30 days."
-      },
-      "vulnerability_class_tags": [
-        "general"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Apple Multiple Products",
-        "when": "2026-12-16",
-        "technology": "Apple Multiple Products",
-        "upgrade_action": "Apply current vendor patches for Apple Multiple Products per the advisory (CISA remediation due date: 2026-12-19)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
-        "priority_label": "Expedited cycle",
-        "cvss_version": null,
-        "epss_score": 0.028
-      },
-      "impact": {
-        "affected_versions": "Apple Multiple Products (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Apple Multiple Products installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-155111",
-      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
-      "severity": {
-        "cvss_score": null,
-        "cvss_vector": null,
-        "cvss_version": null,
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
-      },
-      "exploit_reference": {
-        "status": "unknown",
-        "source": "NVD",
-        "count": null
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 40,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
-        "priority_label": "Expedited cycle",
-        "cvss_version": null,
-        "epss_score": 0.0174
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
-        }
-      ]
-    },
-    {
       "cve_id": "CVE-2026-154269",
       "title": "Drupal Core Missing Authorization Vulnerability",
       "vendor": "Drupal",
@@ -1626,26 +1626,26 @@
       "date_added_to_kev": "2026-12-17",
       "action_due_date": "2026-12-20",
       "severity": {
-        "cvss_score": null,
-        "cvss_vector": null,
-        "cvss_version": null,
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
+        "cvss_score": 5.3,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 5.3,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "rating": "Medium"
       },
       "exploit_reference": {
-        "status": "unknown",
+        "status": "no_exploit_tag_observed",
         "source": "NVD",
-        "count": null
+        "count": 0
       },
       "exploitation": {
         "is_kev": true,
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 40,
+        "priority_score": 45,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 5.3."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce"
@@ -1663,10 +1663,10 @@
       "badges": {
         "active_exploitation": true,
         "exploitation_status": "confirmed_kev",
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
+        "cvss_score": 5.3,
+        "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "cvss_version": null,
+        "cvss_version": "3.1",
         "epss_score": 0.0169
       },
       "impact": {
