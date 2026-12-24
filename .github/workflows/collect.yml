@@ -102,7 +102,13 @@ jobs:
           git push origin main
 
       - name: Surface collector failures after publishing available data
-        if: steps.intel.outcome == 'failure' || steps.news.outcome == 'failure' || steps.movers.outcome == 'failure'
         run: |
-          echo "::error::At least one collector failed; prior data was retained where available. Review component_health in feed.json."
-          exit 1
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/feed.json").read_text())
+          failed = [name for name, health in data["component_health"].items()
+                    if health["status"] == "unavailable" or health["step_outcome"] in ("failure", "cancelled")]
+          if failed:
+              raise SystemExit("Collector/input failure; review component_health: " + ", ".join(failed))
+          PY
