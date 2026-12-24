@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test tests/alert-inbox.test.cjs
+      - run: node --test tests/*.test.cjs
       - name: Probe sources without publishing
         env:
           VULNWIRE_PRIORITY_ARTICLE_BUDGET: '0'
