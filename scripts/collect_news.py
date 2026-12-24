@@ -321,8 +321,16 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
         detail["raw_entries"] = len(parsed.entries)
         # Preserve the ordinary feed limit, but also examine all recent priority
         # leads and primary advisory records, regardless of feed ordering.
-        cutoff = datetime.now(timezone.utc) - timedelta(days=window_days)
-        dates = [parse_published(e) for e in parsed.entries]
+        observed = datetime.fromisoformat(checked)
+        cutoff = observed - timedelta(days=window_days)
+        reported_dates = [parse_published(e) for e in parsed.entries]
+        # Publisher errors or scheduled entries must not establish current
+        # freshness. Preserve their reported date separately, but treat
+        # publication time as unknown and keep their investigation leads.
+        dates = [d if d and datetime.fromisoformat(d) <= observed else None
+                 for d in reported_dates]
+        future_dates = sum(d is not None and valid is None
+                           for d, valid in zip(reported_dates, dates))
         recent = []
         for i, entry in enumerate(parsed.entries):
             if i < MAX_PER_FEED:
@@ -334,14 +342,16 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
             context = str(getattr(entry, "title", "")) + " " + str(getattr(entry, "summary", "") or getattr(entry, "description", ""))
             if window_days > 7 or feed.get("primary") or LEAD_RE.search(context):
                 recent.append(i)
-        selected = [parsed.entries[i] for i in recent[:MAX_RECENT_PER_FEED]]
+        selected = [(parsed.entries[i], dates[i], reported_dates[i])
+                    for i in recent[:MAX_RECENT_PER_FEED]]
         detail["lookback_days"] = window_days
         detail["entries_examined"] = len(selected)
         detail["entry_limit_reached"] = len(parsed.entries) > len(selected)
         detail["priority_window_truncated"] = len(recent) > MAX_RECENT_PER_FEED
         detail["latest_published"] = max((d for d in dates if d), default=None)
-        detail["missing_publication_dates"] = sum(d is None for d in dates)
-        detail["publication_freshness_unknown"] = bool(dates) and not detail["latest_published"]
+        detail["missing_publication_dates"] = sum(d is None for d in reported_dates)
+        detail["future_publication_dates"] = future_dates
+        detail["publication_freshness_unknown"] = bool(future_dates or (dates and not detail["latest_published"]))
         if name in SOURCE_PUBLICATION_PAGES:
             detail["publication_page"] = SOURCE_PUBLICATION_PAGES[name]
         if not getattr(parsed, "version", ""):
@@ -368,7 +378,7 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
     approved_hosts = {public_urls.web_host(u, https_only=True)
                       for u in (feed["url"], SOURCE_PUBLICATION_PAGES.get(name))}
     approved_hosts.discard(None)
-    for entry in selected:
+    for entry, published, reported_published in selected:
         title = clean_text(getattr(entry, "title", ""))
         rss_summary = clean_text(
             getattr(entry, "summary", "") or getattr(entry, "description", "")
@@ -426,7 +436,7 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
             badges,
             targets,
             impact.get("affected_versions"),
-            parse_published(entry),
+            published,
         )
         impact_type = enrich.classify_impact(full_context)
         threat_actors = enrich.extract_threat_actors(full_context)
@@ -440,7 +450,8 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
             "source":        feed["name"],
             "url":           url,
             **({"original_source_url": original_url} if url != original_url else {}),
-            "published":     parse_published(entry),
+            "published":     published,
+            **({"reported_future_publication": reported_published} if reported_published and not published else {}),
             "categories":    categories,
             "w5h":           w5h,
             "impact_type":   impact_type,
@@ -460,7 +471,7 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
             detail["status"] = "checked_filtered"
         detail["last_successful_check"] = checked
     latest = detail.get("latest_published")
-    if latest and (datetime.now(timezone.utc) - datetime.fromisoformat(latest)).total_seconds() > 7 * 86400:
+    if latest and (observed - datetime.fromisoformat(latest)).total_seconds() > 7 * 86400:
         detail["content_stale"] = True
     log.info("  -> %s | HTTP %s | raw=%d classified=%d", name, detail.get("http_status"), detail["raw_entries"], len(items))
     return items

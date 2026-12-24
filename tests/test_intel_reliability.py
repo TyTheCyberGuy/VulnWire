@@ -3,6 +3,7 @@ import sys
 import types
 import unittest
 from pathlib import Path
+from datetime import datetime, timezone, timedelta
 from unittest.mock import Mock, patch
 
 # GitHub Actions provides the real dependency; the unit mocks below also run
@@ -89,6 +90,39 @@ class IntelReliabilityTests(unittest.TestCase):
             collect_news.collect_feed({"name":"undated", "url":"https://example.org/feed"}, health, budget=[0])
         self.assertTrue(health["undated"]["publication_freshness_unknown"])
         self.assertEqual(health["undated"]["missing_publication_dates"], 1)
+
+    def test_future_date_cannot_mask_stale_source_or_create_fresh_publication(self):
+        now = datetime.now(timezone.utc)
+        old = now - timedelta(days=10)
+        future = now + timedelta(days=40)
+        def entry(title, slug, date):
+            return types.SimpleNamespace(title=title, summary="Security advisory", link=f"https://example.org/{slug}", published_parsed=date.utctimetuple())
+        parsed = types.SimpleNamespace(entries=[entry("Critical RCE in PHP", "future", future), entry("Critical RCE in PHP", "old", old)], version="rss20", bozo=False)
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed):
+            items = collect_news.collect_feed({"name":"dated", "url":"https://example.org/feed"}, health, budget=[0])
+        detail = health["dated"]
+        self.assertEqual(detail["future_publication_dates"], 1)
+        self.assertEqual(detail["missing_publication_dates"], 0)
+        self.assertEqual(detail["latest_published"], old.isoformat(timespec="seconds"))
+        self.assertTrue(detail["publication_freshness_unknown"])
+        self.assertTrue(detail["content_stale"])
+        future_item = next(i for i in items if i["url"].endswith("/future"))
+        self.assertIsNone(future_item["published"])
+        self.assertEqual(future_item["reported_future_publication"], future.isoformat(timespec="seconds"))
+        self.assertTrue(future_item["investigation_candidate"])
+
+    def test_all_future_dates_do_not_establish_any_publication_freshness(self):
+        future = datetime.now(timezone.utc) + timedelta(days=40)
+        entry = types.SimpleNamespace(title="Critical RCE in PHP", summary="Security advisory", link="https://example.org/future", published_parsed=future.utctimetuple())
+        parsed = types.SimpleNamespace(entries=[entry], version="rss20", bozo=False)
+        health = {}
+        with patch.object(collect_news.requests, "get", return_value=mock_response()), patch.object(collect_news.feedparser, "parse", return_value=parsed):
+            items = collect_news.collect_feed({"name":"future", "url":"https://example.org/feed"}, health, budget=[0])
+        self.assertEqual(health["future"]["future_publication_dates"], 1)
+        self.assertIsNone(health["future"]["latest_published"])
+        self.assertTrue(health["future"]["publication_freshness_unknown"])
+        self.assertIsNone(items[0]["published"])
 
     def test_registry_does_not_count_manual_sources_as_checked(self):
         active = {feed["name"] for feed in collect_news.FEEDS}
