@@ -1003,6 +1003,7 @@ function cveToCard(cve) {
     source:       (cve.sources && cve.sources[0]?.name) || "CISA KEV",
     url:          (cve.sources && cve.sources.find(s => s.name === "NVD")?.url) || "#",
     published:    cve.date_added_to_kev,
+    date_added_to_kev: cve.date_added_to_kev || null,
     first_seen:   cve.first_seen || null,
     categories:   ["vulnerabilities"],
     analysis:     cve.description || "",
