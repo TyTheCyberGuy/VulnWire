@@ -78,7 +78,7 @@ jobs:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
           RECOVERY_DISPATCH: ${{ inputs.recovery || false }}
         run: |
-          DUE=$(python -c 'import json, datetime as d; from pathlib import Path; now=d.datetime.now(d.timezone.utc); p=Path("data/movers.json"); last=json.loads(p.read_text()).get("generated_at","") if p.exists() else ""; target=(now if now.hour>=12 else now-d.timedelta(days=1)).date().isoformat(); print("yes" if last[:10]<target else "no")')
+          DUE=$(python scripts/epss_due.py)
           if { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$RECOVERY_DISPATCH" != "true" ]; } || [ "$DUE" = "yes" ]; then
             python scripts/collect_epss_movers.py
           else
