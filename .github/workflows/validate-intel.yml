@@ -36,6 +36,8 @@ jobs:
           node-version: "22"
       - run: node --check dashboard.js
       - run: node --test tests/alert-inbox.test.cjs tests/security-utils.test.cjs watchdog/worker.test.mjs
+      - name: Browser smoke (local synthetic fixtures, no external requests)
+        run: node tests/browser-smoke.cjs
       - name: Probe sources without publishing
         env:
           VULNWIRE_PRIORITY_ARTICLE_BUDGET: '0'

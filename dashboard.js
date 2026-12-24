@@ -516,7 +516,7 @@ function renderTabs() {
    FILTER BUTTONS
    ════════════════════════════════════════════════════════ */
 function renderFilterBtns() {
-  document.querySelectorAll(".filter-btn").forEach(btn => {
+  document.querySelectorAll("#filterBtns [data-filter]").forEach(btn => {
     const f = btn.dataset.filter;
     btn.classList.toggle("active-filter", f === activeFilter);
     btn.onclick = () => {
