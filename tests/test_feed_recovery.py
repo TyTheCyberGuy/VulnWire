@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import build_feed as f
+from epss_due import due
 
 class FeedRecoveryTests(unittest.TestCase):
     def setUp(self):
@@ -75,6 +76,22 @@ class FeedRecoveryTests(unittest.TestCase):
         for path in self.paths: path.unlink()
         with self.assertRaises(ValueError): f.main()
         self.assertEqual(self.out.read_bytes(),previous)
+
+    def test_epss_corrupt_missing_and_future_artifacts_are_due(self):
+        from datetime import timezone
+        now = datetime(2026, 12, 24, 14, tzinfo=timezone.utc)
+        path = self.paths[2]
+        self.write(path, [self.mover], now.isoformat())
+        self.assertFalse(due(path, now))
+        self.write(path, [self.mover], (now-timedelta(days=1)).isoformat())
+        self.assertTrue(due(path, now))
+        self.assertFalse(due(path, now.replace(hour=9)))
+        self.write(path, [self.mover], (now+timedelta(days=1)).isoformat())
+        self.assertTrue(due(path, now))
+        path.write_text("bad")
+        self.assertTrue(due(path, now))
+        path.unlink()
+        self.assertTrue(due(path, now))
 
     def test_corrupt_baseline_does_not_silently_reset_history(self):
         self.out.write_text("broken")
