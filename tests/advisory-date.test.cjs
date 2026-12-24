@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const html = fs.readFileSync("index.html", "utf8");
+const html = fs.readFileSync("dashboard.js", "utf8");
 const match = html.match(/function makeW5HBox\(w5h, item\) \{[\s\S]*?\n\}/);
 assert.ok(match, "makeW5HBox not found");
 const el = (tag, cls, text) => ({ tag, cls, text, children: [], append(...nodes) { this.children.push(...nodes); }, appendChild(node) { this.children.push(node); } });

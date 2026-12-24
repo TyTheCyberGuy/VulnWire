@@ -368,3 +368,29 @@ automation bypass or a safe alternative publication design. No protection
 rule is changed by this code. Cloudflare build watch paths should remain
 restricted to `watchdog/**`, not generated feed data. Verify Pages and
 collector outcomes independently of Cloudflare build status.
+
+
+### Security hardening
+
+The static dashboard uses a restrictive meta Content Security Policy with
+same-origin external JavaScript, no inline scripts, and no external
+fetch connections. It renders feed strings as text and refuses executable,
+credential-bearing, nonstandard-port, or obvious nonpublic source links.
+Ordinary publisher URLs remain clickable; a blocked link does not remove the
+underlying advisory. These are defense-in-depth controls, not a security
+certification or DNS-level browser navigation guarantee.
+
+Optional full-text article retrieval is restricted to explicitly configured
+HTTPS feed/publisher hosts, public DNS answers, bounded bodies and timeouts,
+no redirects and no environment credentials. A blocked enrichment keeps
+RSS evidence and records a diagnostic where the host is not approved.
+This reduces arbitrary outbound requests; DNS checks are not a complete
+network sandbox.
+
+Workflow actions are pinned to verified upstream commit SHAs; direct Python
+dependencies have explicit versions in requirements.txt. The existing PR job
+audits resolved dependencies with pip-audit and runs security and watchdog
+regression tests. Audit failure holds production merge. Transitive hash
+locking, dependency provenance, independent penetration testing, and
+ongoing vulnerability response still require further work. No schedule,
+priority formula, or paid service is introduced.

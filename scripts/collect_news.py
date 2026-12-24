@@ -34,6 +34,7 @@ import enrich
 import guidance
 import vendor_advisories
 import source_recovery
+import public_urls
 
 OUTPUT_PATH = Path("data/news.json")
 SCHEMA_VERSION = "3.3"
@@ -362,6 +363,11 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
         return []
 
     items = []
+    # Optional full-text enrichment may contact only the explicitly configured
+    # feed/publisher hosts (not arbitrary entry links or redirected hosts).
+    approved_hosts = {public_urls.web_host(u, https_only=True)
+                      for u in (feed["url"], SOURCE_PUBLICATION_PAGES.get(name))}
+    approved_hosts.discard(None)
     for entry in selected:
         title = clean_text(getattr(entry, "title", ""))
         rss_summary = clean_text(
@@ -392,8 +398,13 @@ def collect_feed(feed, health=None, previous=None, budget=None, response=None, w
             old = {}  # shared category URLs are not evidence of the same story
         article_text = None
         if (FETCH_ARTICLES or (lead and not old.get("cve_ids"))) and budget[0] > 0:
-            budget[0] -= 1
-            article_text = enrich.fetch_article_text(url)
+            if public_urls.web_host(url, https_only=True) in approved_hosts:
+                budget[0] -= 1
+                article_text = enrich.fetch_article_text(url, allowed_hosts=approved_hosts)
+            else:
+                detail["article_fetch_blocked_unapproved_host"] = detail.get("article_fetch_blocked_unapproved_host", 0) + 1
+                # Preserve RSS evidence and investigation leads even when the
+                # optional fetch is blocked; do not infer missing evidence.
         full_context = title + ". " + rss_summary + (". " + article_text if article_text else "")
 
         badges = enrich.extract_badges(full_context)
