@@ -1285,7 +1285,7 @@ function makeW5HBox(w5h, item) {
   const rows = [
     ["Affected Scope",       w5h.who_impacted],
     ["Assets & Data",        w5h.what_impacted],
-    ["Disclosure Date",      w5h.when],
+    [item?.date_added_to_kev && w5h.when === item.date_added_to_kev ? "CISA KEV Added" : "Source Date",      w5h.when],
     ["Affected Products",    w5h.technology],
     ["Remediation",          w5h.upgrade_action],
     ["Risk Assessment",      w5h.why_it_matters],
