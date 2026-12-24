@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: "22"
       - run: node --check dashboard.js
-      - run: node --test tests/alert-inbox.test.cjs tests/security-utils.test.cjs watchdog/worker.test.mjs
+      - run: node --test tests/*.test.cjs watchdog/worker.test.mjs
       - name: Browser smoke (local synthetic fixtures, no external requests)
         run: node tests/browser-smoke.cjs
       - name: Probe sources without publishing
