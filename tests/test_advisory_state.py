@@ -86,6 +86,32 @@ class StateTests(unittest.TestCase):
         self.assertEqual(old["emergency_candidates"], new["emergency_candidates"])
         self.assertEqual(new["cves"][CVE]["exploit_reference_evidence"], ["exploit_reference_tagged"])
         self.assertEqual(new["cves"][CVE]["maturity"], "confirmed_kev")
+    def test_source_attribution_distinguishes_checked_and_carried_evidence(self):
+        item = kev(); item["archived_carryover"] = True
+        comp = {**COMP, "news": {"status": "degraded", "step_outcome": "success"}}
+        result = state([item, vendor()], comp=comp)["cves"][CVE]
+        self.assertEqual(result["maturity"], "confirmed_kev")
+        self.assertEqual(result["checked_evidence"], ["reported_unconfirmed"])
+        refs = {r["source"]: r for r in result["references"]}
+        self.assertFalse(refs["CISA KEV"]["collector_checked"])
+        self.assertTrue(refs["Vendor"]["collector_checked"])
+        self.assertEqual(refs["CISA KEV"]["exploitation_evidence"], "confirmed_kev")
+
+    def test_timestamp_only_and_failed_sources_not_collector_checked(self):
+        for comp in ({"intel": {"status": "timestamp_only"}}, {"intel": {"status": "degraded", "step_outcome": "failure"}}):
+            group = state([kev()], comp=comp)["cves"][CVE]
+            self.assertEqual(group["checked_evidence"], [])
+            self.assertFalse(group["references"][0]["collector_checked"])
+
+    def test_multi_cve_no_source_level_exploit_attribution(self):
+        item = vendor()
+        item["cve_ids"].append("CVE-2099-1235")
+        comp = {**COMP, "news": {"status": "checked", "step_outcome": "success"}}
+        for group in state([item], comp=comp)["cves"].values():
+            self.assertEqual(group["checked_evidence"], [])
+            self.assertFalse(group["references"][0]["single_cve_attribution"])
+            self.assertNotIn("exploitation_evidence", group["references"][0])
+
     def test_metrics_not_detection_claim(self):
         result = a.metrics([{"publication_to_collection_seconds": 12}, {"publication_to_collection_seconds": 30}, {"archived_carryover": True, "publication_to_collection_seconds": 100}], {"A": {"status": "checked_empty"}, "B": {"status": "failed"}}, {"fallback_required": ["B"]})
         self.assertEqual(result["publication_delay_sample_count"], 2)

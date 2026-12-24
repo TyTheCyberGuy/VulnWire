@@ -807,6 +807,13 @@ footer .right { text-align: right; line-height: 1.8; }
 <details class="coverage-panel" id="inboxPanel" data-state="unknown">
   <summary id="inboxSummary">Private emergency review inbox — awaiting feed</summary>
   <div class="coverage-meta" id="inboxStatus">Stored only in this browser. Not a notification or company exposure assessment.</div>
+  <div>
+    <button type="button" class="filter-btn" id="inboxExport" disabled>Download private backup</button>
+    <button type="button" class="filter-btn" id="inboxImport" disabled>Restore private backup</button>
+    <input type="file" id="inboxBackupFile" accept=".json,application/json" hidden>
+  </div>
+  <div class="coverage-meta">Backups contain your CVE review history and acknowledgment dates. Keep them in private storage; transfer only between devices you trust.</div>
+  <div class="coverage-meta" id="inboxBackupStatus" role="status"></div>
   <div class="coverage-grid" id="inboxGrid"></div>
 </details>
 <details class="coverage-panel" id="changesPanel" data-state="unknown">
@@ -1314,10 +1321,18 @@ function makeCveCard(cveId, refs) {
   nvd.append(el("span", null, "NVD DB"), el("span", null, "↗"));
   top.append(pill, nvd);
   card.appendChild(top);
-  const maturity = maturityIndex[cveId]?.maturity;
-  const refEvidence = maturityIndex[cveId]?.exploit_reference_evidence || [];
+  const group = maturityIndex[cveId];
+  const maturity = group?.maturity;
+  const refEvidence = group?.exploit_reference_evidence || [];
   if (refEvidence.includes("exploit_reference_tagged")) card.appendChild(el("div", "coverage-meta", "NVD tagged an exploit reference — working PoC, weaponization and active exploitation not established by this tag."));
   if (maturity) card.appendChild(el("div", "coverage-meta", "Public evidence: " + maturity.replaceAll("_", " ") + " — not a local exposure assessment."));
+  if (Array.isArray(group?.checked_evidence)) {
+    const labels = group.checked_evidence.map(value => value.replaceAll("_", " "));
+    card.appendChild(el("div", "coverage-meta", "Collector-checked evidence: " + (labels.join(", ") || "none in this snapshot") + " — source check, not independent confirmation."));
+    if (refEvidence.includes("exploit_reference_tagged") && !group.checked_exploit_reference_evidence?.includes("exploit_reference_tagged")) {
+      card.appendChild(el("div", "coverage-meta", "Exploit-reference tag not rechecked in this snapshot."));
+    }
+  }
 
   card.appendChild(el("div", "ref-label", `Referenced in ${refs.length} Intelligence Report${refs.length !== 1 ? "s" : ""}`));
 
@@ -1554,6 +1569,11 @@ function renderPrivateInbox(unified) {
   const status = document.getElementById("inboxStatus");
   const grid = document.getElementById("inboxGrid");
   grid.replaceChildren();
+  const exportButton = document.getElementById("inboxExport");
+  const importButton = document.getElementById("inboxImport");
+  const fileInput = document.getElementById("inboxBackupFile");
+  const backupStatus = document.getElementById("inboxBackupStatus");
+  exportButton.disabled = importButton.disabled = true;
   try {
     const api = window.VulnWireInbox;
     let data = api.read(localStorage);
@@ -1565,6 +1585,41 @@ function renderPrivateInbox(unified) {
       if (JSON.stringify(data) !== JSON.stringify(merged)) localStorage.setItem(api.KEY, JSON.stringify(merged));
       data = merged;
     }
+    exportButton.disabled = importButton.disabled = false;
+    exportButton.onclick = () => {
+      try {
+        const raw = api.exportBackup(api.read(localStorage));
+        const url = URL.createObjectURL(new Blob([raw], {type: "application/json"}));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "vulnwire-private-inbox.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        backupStatus.textContent = "Backup download requested. Keep this file private.";
+      } catch {
+        backupStatus.textContent = "Backup could not be created; local history was not changed.";
+      }
+    };
+    importButton.onclick = () => fileInput.click();
+    fileInput.onchange = async () => {
+      const file = fileInput.files?.[0];
+      fileInput.value = "";
+      if (!file) return;
+      try {
+        if (file.size > api.BACKUP_LIMIT) throw new Error("Backup too large");
+        const raw = await file.text();
+        // Re-read after the asynchronous file read. Newer local acknowledgments
+        // are retained, and only identical candidate IDs are reconciled.
+        const updated = api.importBackup(api.read(localStorage), raw);
+        localStorage.setItem(api.KEY, JSON.stringify(updated));
+        renderPrivateInbox(unified);
+        backupStatus.textContent = "Backup merged into this browser. No data was uploaded.";
+      } catch {
+        backupStatus.textContent = "Restore failed. Select a valid VulnWire backup; local history was not changed.";
+      }
+    };
     const due = api.pending(data);
     summary.textContent = "Private emergency review inbox — " + due.length + " unacknowledged";
     status.textContent = "This browser only; clearing site data removes history. Public KEV emergency candidates (up to 30 days of catch-up), not verified company exposure; acknowledgment is not remediation." + (!Array.isArray(observed) ? " New candidates unavailable." : "");

@@ -68,6 +68,17 @@ def observed(item, components, health):
         return False
     return True
 
+def checked_evidence(item, components, health):
+    """A collector check, not independent verification of a publisher claim."""
+    if not observed(item, components, health):
+        return False
+    kind = {"cve": "intel", "epss_mover": "movers"}.get(item.get("type"), "news")
+    component = components.get(kind, {})
+    return component.get("step_outcome") == "success" and (
+        component.get("status") == "checked" or
+        (kind == "news" and component.get("status") == "degraded"))
+
+
 def public_ref(item):
     return {"title": item.get("title"), "source": item.get("source"), "url": item.get("url")}
 
@@ -119,15 +130,27 @@ def build_state(items, previous, components, health, now):
             continue
         f = facts(item)
         for cve in f["cve_ids"]:
-            group = groups.setdefault(cve, {"evidence": [], "references": [], "exploit_reference_evidence": []})
+            group = groups.setdefault(cve, {"evidence": [], "references": [], "exploit_reference_evidence": [],
+                                             "checked_evidence": [], "checked_exploit_reference_evidence": []})
+            checked = checked_evidence(item, components, health)
             status = f["exploitation"]
             if status != "unknown" and len(f["cve_ids"]) == 1:
                 if status not in group["evidence"]:
                     group["evidence"].append(status)
+                if checked and status not in group["checked_evidence"]:
+                    group["checked_evidence"].append(status)
             reference_status = f.get("exploit_reference_status")
-            if len(f["cve_ids"]) == 1 and reference_status not in (None, "unknown") and reference_status not in group["exploit_reference_evidence"]:
-                group["exploit_reference_evidence"].append(reference_status)
-            ref = {**public_ref(item), "observed_this_run": observed(item, components, health)}
+            if len(f["cve_ids"]) == 1 and reference_status not in (None, "unknown"):
+                if reference_status not in group["exploit_reference_evidence"]:
+                    group["exploit_reference_evidence"].append(reference_status)
+                if checked and reference_status not in group["checked_exploit_reference_evidence"]:
+                    group["checked_exploit_reference_evidence"].append(reference_status)
+            ref = {**public_ref(item), "observed_this_run": observed(item, components, health),
+                   "collector_checked": checked, "single_cve_attribution": len(f["cve_ids"]) == 1}
+            if len(f["cve_ids"]) == 1:
+                ref["exploitation_evidence"] = status
+                if reference_status not in (None, "unknown"):
+                    ref["exploit_reference_evidence"] = reference_status
             if ref not in group["references"]:
                 group["references"].append(ref)
             # Only existing emergency classification, confirmed KEV, single CVE.
@@ -144,6 +167,8 @@ def build_state(items, previous, components, health, now):
                              "no_known_exploitation" if "no_known_exploitation" in e else "unknown")
         group["evidence"].sort()
         group["exploit_reference_evidence"].sort()
+        group["checked_evidence"].sort()
+        group["checked_exploit_reference_evidence"].sort()
     # A new KEV entry is a distinct escalation even when no existing advisory
     # record changed. Do not manufacture this event on a first-ever baseline.
     previous_confirmed = {cve for record in (old.get("records") or {}).values()
