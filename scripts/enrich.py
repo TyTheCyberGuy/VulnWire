@@ -261,6 +261,16 @@ def fetch_epss(cve_ids: list[str]) -> dict:
     return out
 
 
+def format_epss(epss):
+    pct = epss * 100
+    rounded = f"{int(pct * 10 + 0.5) / 10:.1f}"
+    if pct > 0 and rounded == "0.0":
+        return ">0%"
+    if pct < 100 and rounded == "100.0":
+        return "<100%"
+    return f"{rounded}%"
+
+
 def unified_priority(kev: bool, ransomware: bool, cvss: float | None, epss: float | None) -> dict:
     """KEV + EPSS + CVSS combined score (0-100) with a visible rationale.
     This mirrors how real VM programs prioritize: confirmed exploitation
@@ -275,7 +285,7 @@ def unified_priority(kev: bool, ransomware: bool, cvss: float | None, epss: floa
         reasons.append("Known ransomware campaign use.")
     if epss is not None:
         score += round(epss * 25)
-        reasons.append(f"EPSS {epss:.0%} probability of exploitation within 30 days.")
+        reasons.append(f"EPSS {format_epss(epss)} probability of exploitation within 30 days.")
     if cvss is not None:
         if cvss >= 9.0:
             score += 20
@@ -371,7 +381,7 @@ def extract_w5h(title: str, text: str, badges: dict, targets: dict,
         why_parts.append("exploitation has been reported; verify the evidence before escalation")
     epss = badges.get("epss_score")
     if epss is not None and epss >= 0.3:
-        why_parts.append(f"EPSS puts exploitation probability at {epss:.0%} within 30 days")
+        why_parts.append(f"EPSS puts exploitation probability at {format_epss(epss)} within 30 days")
     cvss = badges.get("cvss_score")
     if cvss is not None and cvss >= 9.0:
         why_parts.append("critical severity warrants checking the actual affected configuration and impact")
