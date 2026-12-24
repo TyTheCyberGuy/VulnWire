@@ -299,6 +299,11 @@ NVD reference tags from existing CVE lookups are tracked as separate
 exploit-reference evidence, never as working PoC, weaponization or active
 exploitation. A missing tag is not evidence of absence. No extra requests
 or exploit code downloads are made.
+Each CVE reference now includes collector-check status and whether its claim
+can be attributed to a single CVE. Separate checked evidence lists distinguish
+successful source checks from retained or unverified observations; legacy
+aggregate maturity includes historical evidence. A source check is not
+independent corroboration or a new alert criterion.
 
 The review inbox imports the existing **Emergency out-of-band** candidates
 that have confirmed KEV evidence from a current collector observation. The
@@ -308,9 +313,15 @@ reopen review. It is separate from Emerging Threat Watch's P1 criteria, which
 are not changed. Acknowledgments and pending entries are stored in the
 current browser's local storage, not the public repository or feed; entries
 persist after the feed rotates. This is not authentication-backed private
-storage, cross-device sync, background notification, a guarantee of delivery,
+storage, automatic cross-device sync, background notification, a guarantee of delivery,
 or proof of remediation. Shared browser profiles can see the same local state;
 clearing site data removes it. Avoid storing organizational details here.
+Use **Download private backup** and **Restore private backup** to manually
+transfer review history between trusted devices, with no backend or uploads.
+Restore merges by exact candidate ID and retains either device’s acknowledgment;
+a distinct revision remains separate. The backup contains CVE review history
+and dates, so transfer and store it privately. A malformed, oversized, or
+conflicting backup is rejected before saving anything.
 The public feed continues to contain only public-source facts.
 
 The dashboard displays source check counts, fallback gaps, and sampled
