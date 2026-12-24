@@ -75,6 +75,10 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse(r.healthy_candidate(dict(GOOD,latest_published=None),ITEMS,PAGE,NOW,set(),False))
         self.assertFalse(r.healthy_candidate(GOOD,[{"url":"https://other.example/1"},{"url":"https://other.example/2"}],PAGE,NOW,set(),False))
 
+    def test_future_and_unknown_freshness_rejected(self):
+        self.assertFalse(r.healthy_candidate(dict(GOOD, latest_published=(NOW+timedelta(hours=1)).isoformat()), ITEMS, PAGE, NOW, set(), False))
+        self.assertFalse(r.healthy_candidate(dict(GOOD, publication_freshness_unknown=True), ITEMS, PAGE, NOW, set(), False))
+
     def test_public_url_rejects_ip_and_other_hosts(self):
         with patch.object(r.socket, "getaddrinfo", return_value=[(0,0,0,"",("127.0.0.1",443))]):
             self.assertFalse(r.safe_url(ALT,{"publisher.example"}))
