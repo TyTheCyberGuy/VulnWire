@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-24T16:30:40+00:00",
-  "source_run_id": "51624762610",
+  "generated_at": "2026-12-24T18:49:49+00:00",
+  "source_run_id": "51646779603",
   "item_count": 25,
   "items": [
     {
@@ -97,9 +97,9 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 67,
+        "priority_score": 79,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 26% probability of exploitation within 30 days. CVSS base score 9.3."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 75% probability of exploitation within 30 days. CVSS base score 9.3."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce"
@@ -112,7 +112,7 @@
         "when": "2026-12-23",
         "technology": "Six Apart Movable Type",
         "upgrade_action": "Apply current vendor patches for Six Apart Movable Type per the advisory (CISA remediation due date: 2026-12-26)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; EPSS puts exploitation probability at 75% within 30 days; critical severity warrants checking the actual affected configuration and impact."
       },
       "badges": {
         "active_exploitation": true,
@@ -121,7 +121,7 @@
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
         "cvss_version": "4.0",
-        "epss_score": 0.2641
+        "epss_score": 0.7463
       },
       "impact": {
         "affected_versions": "Six Apart Movable Type (affected versions not provided; verify with vendor)",
@@ -592,7 +592,7 @@
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
         "cvss_version": "3.1",
-        "epss_score": 0.0082
+        "epss_score": 0.014
       },
       "impact": {
         "affected_versions": "Quantum CatDV (affected versions not provided; verify with vendor)",
@@ -1107,7 +1107,7 @@
       "priority": {
         "priority_score": 52,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 0% probability of exploitation within 30 days. CVSS base score 7.7."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 7.7."
       },
       "vulnerability_class_tags": [
         "general"
@@ -1129,7 +1129,7 @@
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
         "cvss_version": "3.1",
-        "epss_score": 0.0046
+        "epss_score": 0.0087
       },
       "impact": {
         "affected_versions": "Quantum CatDV (affected versions not provided; verify with vendor)",
@@ -1197,7 +1197,7 @@
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
         "cvss_version": "4.0",
-        "epss_score": 0.0076
+        "epss_score": 0.0117
       },
       "impact": {
         "affected_versions": "Six Apart Movable Type (affected versions not provided; verify with vendor)",
@@ -1551,6 +1551,73 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-154269",
+      "title": "Drupal Core Missing Authorization Vulnerability",
+      "vendor": "Drupal",
+      "product": "Core",
+      "description": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.",
+      "date_added_to_kev": "2026-12-17",
+      "action_due_date": "2026-12-20",
+      "severity": {
+        "cvss_score": 5.3,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 5.3,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "rating": "Medium"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 48,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 11% probability of exploitation within 30 days. CVSS base score 5.3."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Drupal Core",
+        "when": "2026-12-17",
+        "technology": "Drupal Core",
+        "upgrade_action": "Apply current vendor patches for Drupal Core per the advisory (CISA remediation due date: 2026-12-20)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 5.3,
+        "cvss_rating": "Medium",
+        "priority_label": "Expedited cycle",
+        "cvss_version": "3.1",
+        "epss_score": 0.113
+      },
+      "impact": {
+        "affected_versions": "Drupal Core (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Drupal Core installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-146879",
       "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
       "vendor": "Mitel",
@@ -1614,73 +1681,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-154269",
-      "title": "Drupal Core Missing Authorization Vulnerability",
-      "vendor": "Drupal",
-      "product": "Core",
-      "description": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.",
-      "date_added_to_kev": "2026-12-17",
-      "action_due_date": "2026-12-20",
-      "severity": {
-        "cvss_score": 5.3,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 5.3,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "rating": "Medium"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 45,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 5.3."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Drupal Core",
-        "when": "2026-12-17",
-        "technology": "Drupal Core",
-        "upgrade_action": "Apply current vendor patches for Drupal Core per the advisory (CISA remediation due date: 2026-12-20)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 5.3,
-        "cvss_rating": "Medium",
-        "priority_label": "Expedited cycle",
-        "cvss_version": "3.1",
-        "epss_score": 0.0169
-      },
-      "impact": {
-        "affected_versions": "Drupal Core (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Drupal Core installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
         }
       ]
     }
