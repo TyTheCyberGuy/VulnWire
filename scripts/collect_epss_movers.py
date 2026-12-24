@@ -31,7 +31,7 @@ import requests
 
 import enrich
 import guidance
-from collect_intel import extract_cvss, fetch_nvd_details
+from collect_intel import extract_cvss, extract_exploit_reference, fetch_nvd_details
 
 EPSS_CSV_URL = "https://epss.cyentia.com/epss_scores-current.csv.gz"
 STATE_PATH = Path("data/epss_state.json")
@@ -122,8 +122,8 @@ def build_mover_item(m: dict, now_iso: str) -> dict:
         f"EPSS exploitation probability for {cve_id} surged from "
         f"{m['previous']:.0%} to {m['score']:.0%} (percentile {m['percentile']:.0%}), "
         f"indicating a significant increase in predicted exploitation probability "
-        f"for this {year}-era vulnerability. It is not (yet) in CISA KEV — "
-        f"this signal typically precedes KEV listing and press coverage. {desc}"
+        f"for this {year}-era vulnerability. EPSS predicts exploitation; it does not establish "
+        f"exploitation or KEV membership. Verify current exploitation evidence independently. {desc}"
     )
     w5h = enrich.extract_w5h(f"EPSS Surge: {cve_id}", desc, {
         "active_exploitation": False, "epss_score": m["score"],
@@ -141,6 +141,7 @@ def build_mover_item(m: dict, now_iso: str) -> dict:
         "analysis": analysis,
         "description": desc,
         "severity": cvss,
+        "exploit_reference": extract_exploit_reference(nvd_cve),
         "epss": {"score": m["score"], "previous": m["previous"],
                  "delta": m["delta"], "percentile": m["percentile"]},
         "priority": priority,

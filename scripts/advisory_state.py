@@ -9,7 +9,7 @@ CVE = re.compile(r"CVE-\d{4}-\d{4,}\Z", re.I)
 CHECKED = {"checked", "checked_empty", "checked_filtered"}
 EMERGENCY = "Emergency out-of-band"
 FIELDS = ("cve_ids", "exploitation", "cvss_score", "cvss_version", "cvss_rating",
-          "impact_type", "affected_versions", "fixed_versions", "priority_label")
+          "impact_type", "affected_versions", "fixed_versions", "priority_label", "exploit_reference_status")
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:24]
@@ -40,7 +40,8 @@ def facts(item):
                 cvss_rating=b.get("cvss_rating"), impact_type=normalize_text(item.get("impact_type")),
                 affected_versions=normalize_text(impact.get("affected_versions")),
                 fixed_versions=normalize_text(impact.get("fixed_versions")),
-                priority_label=b.get("priority_label"))
+                priority_label=b.get("priority_label"),
+                exploit_reference_status=(item.get("exploit_reference") or {}).get("status"))
 
 def timestamp(value):
     try:
@@ -87,23 +88,28 @@ def build_state(items, previous, components, health, now):
         key, current = identity(item), facts(item)
         prior = records.get(key)
         revision = prior.get("revision", 0) if prior else 0
+        alert_revision = prior.get("alert_revision", revision) if prior else 0
         if prior:
+            # An absent field at schema upgrade is an unknown baseline.
+            prior["facts"].setdefault("exploit_reference_status", None)
             # Transient enrichment loss is not a verified correction. Preserve known
             # facts until a later observation supplies a replacement.
             for field in FIELDS:
                 if field != "cve_ids" and (current[field] is None or
-                        (field == "exploitation" and current[field] == "unknown") or
+                        (field in ("exploitation", "exploit_reference_status") and current[field] == "unknown") or
                         (field == "cvss_rating" and current[field] == "Unknown")):
                     current[field] = prior["facts"].get(field)
         if prior and prior["facts"] != current:
             changed = [f for f in FIELDS if prior["facts"].get(f) != current.get(f)]
             revision += 1
+            if any(f != "exploit_reference_status" for f in changed):
+                alert_revision += 1
             changes.append({"id": digest([key, revision, stamp]), "record_id": key,
                             "observed_at": stamp, "changed_fields": changed, 
                             "before": {f: prior["facts"].get(f) for f in changed},
                             "after": {f: current.get(f) for f in changed},
                             "cve_ids": current["cve_ids"], **public_ref(item)})
-        records[key] = {"facts": current, "last_observed_at": stamp, "revision": revision}
+        records[key] = {"facts": current, "last_observed_at": stamp, "revision": revision, "alert_revision": alert_revision}
     # Group references by CVE without merging distinct advisory records or inferring
     # exploitation in one CVE from an unrelated CVE in the same article.
     groups = {}
@@ -113,11 +119,14 @@ def build_state(items, previous, components, health, now):
             continue
         f = facts(item)
         for cve in f["cve_ids"]:
-            group = groups.setdefault(cve, {"evidence": [], "references": []})
+            group = groups.setdefault(cve, {"evidence": [], "references": [], "exploit_reference_evidence": []})
             status = f["exploitation"]
             if status != "unknown" and len(f["cve_ids"]) == 1:
                 if status not in group["evidence"]:
                     group["evidence"].append(status)
+            reference_status = f.get("exploit_reference_status")
+            if len(f["cve_ids"]) == 1 and reference_status not in (None, "unknown") and reference_status not in group["exploit_reference_evidence"]:
+                group["exploit_reference_evidence"].append(reference_status)
             ref = {**public_ref(item), "observed_this_run": observed(item, components, health)}
             if ref not in group["references"]:
                 group["references"].append(ref)
@@ -126,7 +135,7 @@ def build_state(items, previous, components, health, now):
             if (status == "confirmed_kev" and len(f["cve_ids"]) == 1 and
                     f["priority_label"] == EMERGENCY and observed(item, components, health)):
                 record = records.get(identity(item), {})
-                alerts[cve] = {"id": digest([cve, record.get("facts", f), record.get("revision", 0)]),
+                alerts[cve] = {"id": digest([cve, {k:v for k,v in record.get("facts", f).items() if k != "exploit_reference_status"}, record.get("alert_revision", record.get("revision", 0))]),
                                "cve_id": cve, "evidence": status, **public_ref(item)}
     for group in groups.values():
         e = group["evidence"]
@@ -134,6 +143,7 @@ def build_state(items, previous, components, health, now):
                              "reported_unconfirmed" if "reported_unconfirmed" in e else
                              "no_known_exploitation" if "no_known_exploitation" in e else "unknown")
         group["evidence"].sort()
+        group["exploit_reference_evidence"].sort()
     # A new KEV entry is a distinct escalation even when no existing advisory
     # record changed. Do not manufacture this event on a first-ever baseline.
     previous_confirmed = {cve for record in (old.get("records") or {}).values()

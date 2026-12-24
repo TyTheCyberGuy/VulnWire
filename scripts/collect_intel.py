@@ -73,16 +73,39 @@ def fetch_nvd_details(cve_id: str) -> dict | None:
         resp = requests.get(NVD_CVE_URL, params=params, headers=headers, timeout=30)
         resp.raise_for_status()
         payload = resp.json()
-        vulns = payload.get("vulnerabilities", [])
-        if not vulns:
+        vulns = payload.get("vulnerabilities", []) if isinstance(payload, dict) else []
+        if not isinstance(vulns, list) or len(vulns) != 1 or not isinstance(vulns[0], dict):
             return None
-        return vulns[0].get("cve", {})
+        record = vulns[0].get("cve", {})
+        if not isinstance(record, dict) or not isinstance(record.get("id"), str) or record["id"].upper() != cve_id.upper():
+            log.warning("NVD response does not match requested CVE %s", cve_id)
+            return None
+        return record
     except requests.RequestException as exc:
         log.warning("NVD lookup failed for %s: %s", cve_id, exc)
         return None
     finally:
         # Be polite to the public API even with a key.
         time.sleep(0.6 if NVD_API_KEY else 6.0)
+
+
+def extract_exploit_reference(nvd_cve: dict | None) -> dict:
+    """NVD labels references; a tag is not proof of working PoC or weaponization.
+    Never download referenced code or publish exploit links.
+    """
+    if not isinstance(nvd_cve, dict) or nvd_cve.get("vulnStatus") == "Rejected":
+        return {"status": "unknown", "source": "NVD", "count": None}
+    refs = nvd_cve.get("references")
+    if not isinstance(refs, list) or not refs or any(not isinstance(r, dict) or
+            not isinstance(r.get("tags", []), list) for r in refs):
+        return {"status": "unknown", "source": "NVD", "count": None}
+    tagged = {r.get("url") for r in refs if isinstance(r.get("url"), str)
+              and r["url"] and "Exploit" in r.get("tags", [])}
+    if tagged:
+        return {"status": "exploit_reference_tagged", "source": "NVD", "count": len(tagged)}
+    if any(r.get("tags") for r in refs):
+        return {"status": "no_exploit_tag_observed", "source": "NVD", "count": 0}
+    return {"status": "unknown", "source": "NVD", "count": None}
 
 
 def extract_cvss(nvd_cve: dict | None) -> dict:
@@ -152,6 +175,7 @@ def build_item(kev_entry: dict, epss_map: dict) -> dict:
         "date_added_to_kev": kev_entry.get("dateAdded"),
         "action_due_date": kev_entry.get("dueDate"),
         "severity": cvss,
+        "exploit_reference": extract_exploit_reference(nvd_cve),
         "exploitation": {
             "is_kev": True,
             "known_ransomware_use": kev_entry.get("knownRansomwareCampaignUse", "Unknown") == "Known",
