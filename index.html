@@ -1003,6 +1003,7 @@ function cveToCard(cve) {
     source:       (cve.sources && cve.sources[0]?.name) || "CISA KEV",
     url:          (cve.sources && cve.sources.find(s => s.name === "NVD")?.url) || "#",
     published:    cve.date_added_to_kev,
+    date_added_to_kev: cve.date_added_to_kev || null,
     first_seen:   cve.first_seen || null,
     categories:   ["vulnerabilities"],
     analysis:     cve.description || "",
@@ -1126,7 +1127,9 @@ function formatDate(iso) {
   if (!iso) return null;
   const d = new Date(iso);
   if (isNaN(d.getTime())) return null;
-  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  const options = { year: "numeric", month: "short", day: "numeric" };
+  if (typeof iso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(iso)) options.timeZone = "UTC";
+  return d.toLocaleDateString("en-US", options);
 }
 
 function isoDay(iso) { return (iso || "").slice(0, 10) || "unknown"; }
@@ -1285,7 +1288,7 @@ function makeW5HBox(w5h, item) {
   const rows = [
     ["Affected Scope",       w5h.who_impacted],
     ["Assets & Data",        w5h.what_impacted],
-    ["Disclosure Date",      w5h.when],
+    [item?.date_added_to_kev && w5h.when === item.date_added_to_kev ? "CISA KEV Added" : "Source Date",      w5h.when],
     ["Affected Products",    w5h.technology],
     ["Remediation",          w5h.upgrade_action],
     ["Risk Assessment",      w5h.why_it_matters],
