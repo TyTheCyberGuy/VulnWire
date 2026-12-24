@@ -1315,6 +1315,8 @@ function makeCveCard(cveId, refs) {
   top.append(pill, nvd);
   card.appendChild(top);
   const maturity = maturityIndex[cveId]?.maturity;
+  const refEvidence = maturityIndex[cveId]?.exploit_reference_evidence || [];
+  if (refEvidence.includes("exploit_reference_tagged")) card.appendChild(el("div", "coverage-meta", "NVD tagged an exploit reference — working PoC, weaponization and active exploitation not established by this tag."));
   if (maturity) card.appendChild(el("div", "coverage-meta", "Public evidence: " + maturity.replaceAll("_", " ") + " — not a local exposure assessment."));
 
   card.appendChild(el("div", "ref-label", `Referenced in ${refs.length} Intelligence Report${refs.length !== 1 ? "s" : ""}`));

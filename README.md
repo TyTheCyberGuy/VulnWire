@@ -295,6 +295,10 @@ The CVE evidence index groups references without treating a multi-CVE article
 as proof of exploitation for each CVE. KEV confirmation, unconfirmed reporting,
 no-known-exploitation reports and unknown status remain distinct. This does not
 validate public PoCs or weaponization; EPSS remains prediction, not proof.
+NVD reference tags from existing CVE lookups are tracked as separate
+exploit-reference evidence, never as working PoC, weaponization or active
+exploitation. A missing tag is not evidence of absence. No extra requests
+or exploit code downloads are made.
 
 The review inbox imports the existing **Emergency out-of-band** candidates
 that have confirmed KEV evidence from a current collector observation. The

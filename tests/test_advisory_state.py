@@ -78,6 +78,14 @@ class StateTests(unittest.TestCase):
         self.assertEqual(later["emergency_history"], old["emergency_history"])
         expired = state([], {"advisory_intelligence": later}, now=NOW+dt.timedelta(days=31))
         self.assertEqual(expired["emergency_history"], [])
+    def test_reference_metadata_does_not_reopen_emergency(self):
+        old = state([kev()])
+        item = kev(); item["exploit_reference"] = {"status":"exploit_reference_tagged"}
+        new = state([item], {"advisory_intelligence": old})
+        self.assertEqual(new["changes"][0]["changed_fields"], ["exploit_reference_status"])
+        self.assertEqual(old["emergency_candidates"], new["emergency_candidates"])
+        self.assertEqual(new["cves"][CVE]["exploit_reference_evidence"], ["exploit_reference_tagged"])
+        self.assertEqual(new["cves"][CVE]["maturity"], "confirmed_kev")
     def test_metrics_not_detection_claim(self):
         result = a.metrics([{"publication_to_collection_seconds": 12}, {"publication_to_collection_seconds": 30}, {"archived_carryover": True, "publication_to_collection_seconds": 100}], {"A": {"status": "checked_empty"}, "B": {"status": "failed"}}, {"fallback_required": ["B"]})
         self.assertEqual(result["publication_delay_sample_count"], 2)
