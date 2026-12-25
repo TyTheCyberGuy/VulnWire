@@ -1,53 +1,53 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-24T14:54:05+00:00",
+  "generated_at": "2026-12-25T14:34:09+00:00",
   "item_count": 1,
   "items": [
     {
-      "cve_id": "CVE-2026-125615",
+      "cve_id": "CVE-2026-125812",
       "type": "epss_mover",
-      "title": "EPSS Surge: CVE-2026-125615",
+      "title": "EPSS Surge: CVE-2026-125812",
       "source": "FIRST EPSS",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
-      "published": "2026-12-24T14:54:05+00:00",
-      "first_seen": "2026-12-24T14:54:05+00:00",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812",
+      "published": "2026-12-25T14:34:09+00:00",
+      "first_seen": "2026-12-25T14:34:09+00:00",
       "categories": [
         "vulnerabilities"
       ],
-      "analysis": "EPSS exploitation probability for CVE-2026-125615 surged from 26% to 75% (percentile 100%), indicating a significant increase in predicted exploitation probability for this 2026-era vulnerability. EPSS predicts exploitation; it does not establish exploitation or KEV membership. Verify current exploitation evidence independently. Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cgi, an arbitrary OS command may be executed.",
-      "description": "Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cgi, an arbitrary OS command may be executed.",
+      "analysis": "EPSS exploitation probability for CVE-2026-125812 surged from 47% to 52% (percentile 99%), indicating a significant increase in predicted exploitation probability for this 2026-era vulnerability. EPSS predicts exploitation; it does not establish exploitation or KEV membership. Verify current exploitation evidence independently. Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.",
+      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.",
       "severity": {
-        "cvss_score": 9.3,
-        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "cvss_version": "4.0",
+        "cvss_score": 9.8,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_version": "3.1",
         "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "rating": "Critical"
       },
       "exploit_reference": {
-        "status": "no_exploit_tag_observed",
+        "status": "unknown",
         "source": "NVD",
-        "count": 0
+        "count": null
       },
       "epss": {
-        "score": 0.746,
-        "previous": 0.264,
-        "delta": 0.482,
-        "percentile": 0.995
+        "score": 0.516,
+        "previous": 0.472,
+        "delta": 0.044,
+        "percentile": 0.99
       },
       "priority": {
-        "priority_score": 60,
-        "priority_label": "Patch within 48h",
-        "reason": "EPSS 75% probability of exploitation within 30 days. CVSS base score 9.8. Priority floored at 'Patch within 48h': EPSS >= 70% is a strong exploitation signal even before KEV listing."
+        "priority_score": 33,
+        "priority_label": "Expedited cycle",
+        "reason": "EPSS 52% probability of exploitation within 30 days. CVSS base score 9.8."
       },
       "badges": {
         "active_exploitation": false,
         "epss_surge": true,
-        "cvss_score": 9.3,
+        "cvss_score": 9.8,
         "cvss_rating": "Critical",
-        "cvss_version": "4.0",
-        "epss_score": 0.746,
-        "priority_label": "Patch within 48h"
+        "cvss_version": "3.1",
+        "epss_score": 0.516,
+        "priority_label": "Expedited cycle"
       },
       "impact": {
         "affected_versions": "Not specified in source reporting.",
@@ -56,15 +56,15 @@
       "w5h": {
         "who_impacted": "Not specified in source reporting",
         "what_impacted": "See source reporting",
-        "when": "2026-12-24",
+        "when": "2026-12-25",
         "technology": "Not specified in source reporting",
         "upgrade_action": "Review the source advisory for remediation guidance",
-        "why_it_matters": "This matters because EPSS puts exploitation probability at 75% within 30 days; critical severity warrants checking the actual affected configuration and impact."
+        "why_it_matters": "This matters because EPSS puts exploitation probability at 52% within 30 days; critical severity warrants checking the actual affected configuration and impact."
       },
-      "impact_type": "Command Injection",
+      "impact_type": "Path Traversal",
       "threat_actors": [],
       "cve_ids": [
-        "CVE-2026-125615"
+        "CVE-2026-125812"
       ],
       "sources": [
         {
@@ -73,7 +73,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812"
         }
       ]
     }
