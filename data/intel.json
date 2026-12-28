@@ -1,76 +1,9 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-28T19:07:46+00:00",
-  "source_run_id": "52364647913",
+  "generated_at": "2026-12-28T23:33:46+00:00",
+  "source_run_id": "52408775549",
   "item_count": 25,
   "items": [
-    {
-      "cve_id": "CVE-2025-29927",
-      "title": "Vercel Next.js Improper Authorization Vulnerability",
-      "vendor": "Vercel",
-      "product": "Next.js",
-      "description": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.",
-      "date_added_to_kev": "2026-12-16",
-      "action_due_date": "2026-12-19",
-      "severity": {
-        "cvss_score": 9.1,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 9.1,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "rating": "Critical"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 85,
-        "priority_label": "Emergency out-of-band",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 99% probability of exploitation within 30 days. CVSS base score 9.1."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Information Disclosure",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Vercel Next.js",
-        "when": "2026-12-16",
-        "technology": "Vercel Next.js",
-        "upgrade_action": "Apply current vendor patches for Vercel Next.js per the advisory (CISA remediation due date: 2026-12-19)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; EPSS puts exploitation probability at 99% within 30 days; critical severity warrants checking the actual affected configuration and impact."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 9.1,
-        "cvss_rating": "Critical",
-        "priority_label": "Emergency out-of-band",
-        "cvss_version": "3.1",
-        "epss_score": 0.9903
-      },
-      "impact": {
-        "affected_versions": "Vercel Next.js (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Vercel Next.js installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927"
-        }
-      ]
-    },
     {
       "cve_id": "CVE-2026-125615",
       "title": "Six Apart Movable Type OS Command Injection Vulnerability",
@@ -139,73 +72,6 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-86934",
-      "title": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
-      "vendor": "Claris",
-      "product": "FileMaker Server",
-      "description": "Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.",
-      "date_added_to_kev": "2026-12-16",
-      "action_due_date": "2026-12-19",
-      "severity": {
-        "cvss_score": 9.1,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 9.1,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "rating": "Critical"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 63,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 10% probability of exploitation within 30 days. CVSS base score 9.1."
-      },
-      "vulnerability_class_tags": [
-        "general"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Claris FileMaker Server",
-        "when": "2026-12-16",
-        "technology": "Claris FileMaker Server",
-        "upgrade_action": "Apply current vendor patches for Claris FileMaker Server per the advisory (CISA remediation due date: 2026-12-19)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 9.1,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "cvss_version": "3.1",
-        "epss_score": 0.1049
-      },
-      "impact": {
-        "affected_versions": "Claris FileMaker Server (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Claris FileMaker Server installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934"
-        }
-      ]
-    },
-    {
       "cve_id": "CVE-2026-151754",
       "title": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
       "vendor": "Barracuda Networks",
@@ -270,6 +136,73 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-139968",
+      "title": "Six Apart Movable Type Code Injection Vulnerability",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "date_added_to_kev": "2026-12-28",
+      "action_due_date": "2026-12-31",
+      "severity": {
+        "cvss_score": 9.3,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 61,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 9.3."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Six Apart Movable Type",
+        "when": "2026-12-28",
+        "technology": "Six Apart Movable Type",
+        "upgrade_action": "Apply current vendor patches for Six Apart Movable Type per the advisory (CISA remediation due date: 2026-12-31)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 9.3,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "cvss_version": "4.0",
+        "epss_score": 0.0223
+      },
+      "impact": {
+        "affected_versions": "Six Apart Movable Type (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Six Apart Movable Type installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
         }
       ]
     },
@@ -476,73 +409,6 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-146868",
-      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab and MiVoice",
-      "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
-      "severity": {
-        "cvss_score": 9.9,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 9.9,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 61,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 9.9."
-      },
-      "vulnerability_class_tags": [
-        "general"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab and MiVoice",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab and MiVoice",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab and MiVoice per the advisory (CISA remediation due date: 2026-12-21)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 9.9,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "cvss_version": "3.1",
-        "epss_score": 0.0245
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab and MiVoice (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab and MiVoice installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
-        }
-      ]
-    },
-    {
       "cve_id": "CVE-2026-133146",
       "title": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
       "vendor": "Ping Identity",
@@ -610,6 +476,74 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-152654",
+      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+      "date_added_to_kev": "2026-12-28",
+      "action_due_date": "2026-12-31",
+      "severity": {
+        "cvss_score": 9.8,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 9.8."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity"
+      ],
+      "impact_type": "Authentication Bypass",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running SonicWall SMA1000 Appliances",
+        "when": "2026-12-28",
+        "technology": "SonicWall SMA1000 Appliances",
+        "upgrade_action": "Apply current vendor patches for SonicWall SMA1000 Appliances per the advisory (CISA remediation due date: 2026-12-31)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 9.8,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "cvss_version": "3.1",
+        "epss_score": 0.0199
+      },
+      "impact": {
+        "affected_versions": "SonicWall SMA1000 Appliances (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all SonicWall SMA1000 Appliances installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2024-3157",
       "title": "Google Chromium Out-of-Bounds Write Vulnerability",
       "vendor": "Google",
@@ -673,74 +607,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-120017",
-      "title": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
-      "vendor": "SAP",
-      "product": "NetWeaver AS ABAP and ABAP Platform",
-      "description": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
-      "date_added_to_kev": "2026-12-16",
-      "action_due_date": "2026-12-19",
-      "severity": {
-        "cvss_score": 10.0,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 10.0,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 60,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 10.0."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "identity"
-      ],
-      "impact_type": "Authentication Bypass",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running SAP NetWeaver AS ABAP and ABAP Platform",
-        "when": "2026-12-16",
-        "technology": "SAP NetWeaver AS ABAP and ABAP Platform",
-        "upgrade_action": "Apply current vendor patches for SAP NetWeaver AS ABAP and ABAP Platform per the advisory (CISA remediation due date: 2026-12-19)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 10.0,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "cvss_version": "3.1",
-        "epss_score": 0.0129
-      },
-      "impact": {
-        "affected_versions": "SAP NetWeaver AS ABAP and ABAP Platform (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all SAP NetWeaver AS ABAP and ABAP Platform installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
         }
       ]
     },
@@ -1618,6 +1484,74 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-155261",
+      "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "description": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+      "date_added_to_kev": "2026-12-28",
+      "action_due_date": "2026-12-31",
+      "severity": {
+        "cvss_score": 6.9,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 7.2,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+        "rating": "Medium"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 45,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 6.9."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Rocket Software Rocket Terminal Emulator",
+        "when": "2026-12-28",
+        "technology": "Rocket Software Rocket Terminal Emulator",
+        "upgrade_action": "Apply current vendor patches for Rocket Software Rocket Terminal Emulator per the advisory (CISA remediation due date: 2026-12-31)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 6.9,
+        "cvss_rating": "Medium",
+        "priority_label": "Expedited cycle",
+        "cvss_version": "4.0",
+        "epss_score": 0.0058
+      },
+      "impact": {
+        "affected_versions": "Rocket Software Rocket Terminal Emulator (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Rocket Software Rocket Terminal Emulator installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-146879",
       "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
       "vendor": "Mitel",
@@ -1681,6 +1615,73 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-146868",
+      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "date_added_to_kev": "2026-12-18",
+      "action_due_date": "2026-12-21",
+      "severity": {
+        "cvss_score": null,
+        "cvss_vector": null,
+        "cvss_version": null,
+        "cvss_v3_score": null,
+        "cvss_v3_vector": null,
+        "rating": "Unknown"
+      },
+      "exploit_reference": {
+        "status": "unknown",
+        "source": "NVD",
+        "count": null
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 41,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days."
+      },
+      "vulnerability_class_tags": [
+        "general"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Mitel MiCollab and MiVoice",
+        "when": "2026-12-18",
+        "technology": "Mitel MiCollab and MiVoice",
+        "upgrade_action": "Apply current vendor patches for Mitel MiCollab and MiVoice per the advisory (CISA remediation due date: 2026-12-21)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": null,
+        "cvss_rating": "Unknown",
+        "priority_label": "Expedited cycle",
+        "cvss_version": null,
+        "epss_score": 0.0245
+      },
+      "impact": {
+        "affected_versions": "Mitel MiCollab and MiVoice (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Mitel MiCollab and MiVoice installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
         }
       ]
     }
