@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-29T12:39:32+00:00",
-  "source_run_id": "52522031424",
+  "generated_at": "2026-12-29T17:03:28+00:00",
+  "source_run_id": "52569764840",
   "item_count": 25,
   "items": [
     {
@@ -68,6 +68,73 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-139968",
+      "title": "Six Apart Movable Type Code Injection Vulnerability",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "date_added_to_kev": "2026-12-28",
+      "action_due_date": "2026-12-31",
+      "severity": {
+        "cvss_score": 9.3,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 62,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 9% probability of exploitation within 30 days. CVSS base score 9.3."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Six Apart Movable Type",
+        "when": "2026-12-28",
+        "technology": "Six Apart Movable Type",
+        "upgrade_action": "Apply current vendor patches for Six Apart Movable Type per the advisory (CISA remediation due date: 2026-12-31)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 9.3,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "cvss_version": "4.0",
+        "epss_score": 0.0881
+      },
+      "impact": {
+        "affected_versions": "Six Apart Movable Type (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Six Apart Movable Type installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
         }
       ]
     },
@@ -140,19 +207,19 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-139968",
-      "title": "Six Apart Movable Type Code Injection Vulnerability",
-      "vendor": "Six Apart",
-      "product": "Movable Type",
-      "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "cve_id": "CVE-2026-152654",
+      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
       "date_added_to_kev": "2026-12-28",
       "action_due_date": "2026-12-31",
       "severity": {
-        "cvss_score": 9.3,
-        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "cvss_version": "4.0",
+        "cvss_score": 9.8,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_version": "3.1",
         "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "rating": "Critical"
       },
       "exploit_reference": {
@@ -167,33 +234,34 @@
       "priority": {
         "priority_score": 61,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 9.3."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 3% probability of exploitation within 30 days. CVSS base score 9.8."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce"
+        "unauthenticated rce",
+        "identity"
       ],
-      "impact_type": null,
+      "impact_type": "Authentication Bypass",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Six Apart Movable Type",
+        "what_impacted": "Systems running SonicWall SMA1000 Appliances",
         "when": "2026-12-28",
-        "technology": "Six Apart Movable Type",
-        "upgrade_action": "Apply current vendor patches for Six Apart Movable Type per the advisory (CISA remediation due date: 2026-12-31)",
+        "technology": "SonicWall SMA1000 Appliances",
+        "upgrade_action": "Apply current vendor patches for SonicWall SMA1000 Appliances per the advisory (CISA remediation due date: 2026-12-31)",
         "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
       },
       "badges": {
         "active_exploitation": true,
         "exploitation_status": "confirmed_kev",
-        "cvss_score": 9.3,
+        "cvss_score": 9.8,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "cvss_version": "4.0",
-        "epss_score": 0.0223
+        "cvss_version": "3.1",
+        "epss_score": 0.0267
       },
       "impact": {
-        "affected_versions": "Six Apart Movable Type (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Six Apart Movable Type installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "SonicWall SMA1000 Appliances (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all SonicWall SMA1000 Appliances installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -202,7 +270,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
         }
       ]
     },
@@ -539,74 +607,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-152654",
-      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "vendor": "SonicWall",
-      "product": "SMA1000 Appliances",
-      "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
-      "date_added_to_kev": "2026-12-28",
-      "action_due_date": "2026-12-31",
-      "severity": {
-        "cvss_score": 9.8,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 60,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 9.8."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "identity"
-      ],
-      "impact_type": "Authentication Bypass",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running SonicWall SMA1000 Appliances",
-        "when": "2026-12-28",
-        "technology": "SonicWall SMA1000 Appliances",
-        "upgrade_action": "Apply current vendor patches for SonicWall SMA1000 Appliances per the advisory (CISA remediation due date: 2026-12-31)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 9.8,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "cvss_version": "3.1",
-        "epss_score": 0.0199
-      },
-      "impact": {
-        "affected_versions": "SonicWall SMA1000 Appliances (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all SonicWall SMA1000 Appliances installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
         }
       ]
     },
@@ -1601,7 +1601,7 @@
         "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
         "cvss_version": "4.0",
-        "epss_score": 0.0058
+        "epss_score": 0.014
       },
       "impact": {
         "affected_versions": "Rocket Software Rocket Terminal Emulator (affected versions not provided; verify with vendor)",
