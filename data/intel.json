@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-28T23:33:46+00:00",
-  "source_run_id": "52408775549",
+  "generated_at": "2026-12-29T03:01:40+00:00",
+  "source_run_id": "52437290452",
   "item_count": 25,
   "items": [
     {
@@ -405,6 +405,73 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-146868",
+      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "date_added_to_kev": "2026-12-18",
+      "action_due_date": "2026-12-21",
+      "severity": {
+        "cvss_score": 9.9,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 9.9,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 61,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 9.9."
+      },
+      "vulnerability_class_tags": [
+        "general"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Mitel MiCollab and MiVoice",
+        "when": "2026-12-18",
+        "technology": "Mitel MiCollab and MiVoice",
+        "upgrade_action": "Apply current vendor patches for Mitel MiCollab and MiVoice per the advisory (CISA remediation due date: 2026-12-21)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 9.9,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "cvss_version": "3.1",
+        "epss_score": 0.0245
+      },
+      "impact": {
+        "affected_versions": "Mitel MiCollab and MiVoice (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Mitel MiCollab and MiVoice installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
         }
       ]
     },
@@ -1615,73 +1682,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-146868",
-      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab and MiVoice",
-      "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
-      "severity": {
-        "cvss_score": null,
-        "cvss_vector": null,
-        "cvss_version": null,
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
-      },
-      "exploit_reference": {
-        "status": "unknown",
-        "source": "NVD",
-        "count": null
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 41,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days."
-      },
-      "vulnerability_class_tags": [
-        "general"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab and MiVoice",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab and MiVoice",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab and MiVoice per the advisory (CISA remediation due date: 2026-12-21)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
-        "priority_label": "Expedited cycle",
-        "cvss_version": null,
-        "epss_score": 0.0245
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab and MiVoice (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab and MiVoice installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
         }
       ]
     }
