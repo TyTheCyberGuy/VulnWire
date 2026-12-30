@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-30T16:03:09+00:00",
-  "source_run_id": "52786627704",
+  "generated_at": "2026-12-30T19:39:23+00:00",
+  "source_run_id": "52824860905",
   "item_count": 25,
   "items": [
     {
@@ -274,74 +274,6 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-151754",
-      "title": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
-      "vendor": "Barracuda Networks",
-      "product": "Email Security Gateway (ESG)",
-      "description": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
-      "date_added_to_kev": "2026-12-17",
-      "action_due_date": "2026-12-20",
-      "severity": {
-        "cvss_score": 9.2,
-        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "cvss_version": "4.0",
-        "cvss_v3_score": 9.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "Critical"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 62,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 7% probability of exploitation within 30 days. CVSS base score 9.2."
-      },
-      "vulnerability_class_tags": [
-        "network edge",
-        "unauthenticated rce"
-      ],
-      "impact_type": "Command Injection",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Barracuda Networks Email Security Gateway (ESG)",
-        "when": "2026-12-17",
-        "technology": "Barracuda Networks Email Security Gateway (ESG)",
-        "upgrade_action": "Apply current vendor patches for Barracuda Networks Email Security Gateway (ESG) per the advisory (CISA remediation due date: 2026-12-20)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact; edge/network devices may expose an initial-access path; verify reachability."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 9.2,
-        "cvss_rating": "Critical",
-        "priority_label": "Patch within 48h",
-        "cvss_version": "4.0",
-        "epss_score": 0.0726
-      },
-      "impact": {
-        "affected_versions": "Barracuda Networks Email Security Gateway (ESG) (affected versions not provided; verify with vendor)",
-        "how_to_check": "Identify all internet-facing Barracuda Networks Email Security Gateway (ESG) devices. Check firmware versions against the advisory, and review access logs for unauthorized access, unusual processes, or configuration changes."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754"
-        }
-      ]
-    },
-    {
       "cve_id": "CVE-2026-152654",
       "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
       "vendor": "SonicWall",
@@ -545,19 +477,19 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-146888",
-      "title": "Mitel MiCollab OS Command Injection Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
+      "cve_id": "CVE-2026-107105",
+      "title": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "description": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-13403.",
+      "date_added_to_kev": "2026-12-30",
+      "action_due_date": "2027-01-02",
       "severity": {
-        "cvss_score": 9.0,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 9.0,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "cvss_score": 9.2,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 9.1,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
         "rating": "Critical"
       },
       "exploit_reference": {
@@ -570,35 +502,36 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 61,
+        "priority_score": 60,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 4% probability of exploitation within 30 days. CVSS base score 9.0."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 9.2."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce"
+        "unauthenticated rce",
+        "identity"
       ],
-      "impact_type": "Command Injection",
+      "impact_type": "Authentication Bypass",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
+        "what_impacted": "Systems running Trellix HX Console",
+        "when": "2026-12-30",
+        "technology": "Trellix HX Console (CVE-2026-107101)",
+        "upgrade_action": "Apply current vendor patches for Trellix HX Console per the advisory (CISA remediation due date: 2027-01-02)",
         "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
       },
       "badges": {
         "active_exploitation": true,
         "exploitation_status": "confirmed_kev",
-        "cvss_score": 9.0,
+        "cvss_score": 9.2,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "cvss_version": "3.1",
-        "epss_score": 0.0384
+        "cvss_version": "4.0",
+        "epss_score": 0.008
       },
       "impact": {
-        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Trellix HX Console (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Trellix HX Console installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -607,24 +540,24 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-146868",
-      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab and MiVoice",
-      "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
+      "cve_id": "CVE-2026-13403",
+      "title": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "description": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105.",
+      "date_added_to_kev": "2026-12-30",
+      "action_due_date": "2027-01-02",
       "severity": {
-        "cvss_score": 9.9,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 9.9,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "cvss_score": 10.0,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "rating": "Critical"
       },
       "exploit_reference": {
@@ -637,9 +570,213 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 61,
+        "priority_score": 60,
         "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 9.9."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 10.0."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "endpoint"
+      ],
+      "impact_type": "Server-Side Request Forgery",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Trellix HX Console",
+        "when": "2026-12-30",
+        "technology": "Trellix HX Console (CVE-2026-107101)",
+        "upgrade_action": "Apply current vendor patches for Trellix HX Console per the advisory (CISA remediation due date: 2027-01-02)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 10.0,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "cvss_version": "4.0",
+        "epss_score": 0.0068
+      },
+      "impact": {
+        "affected_versions": "Trellix HX Console (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Trellix HX Console installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-107101",
+      "title": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "description": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403.",
+      "date_added_to_kev": "2026-12-30",
+      "action_due_date": "2027-01-02",
+      "severity": {
+        "cvss_score": 9.2,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 10.0,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+        "rating": "Critical"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 9.2."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity"
+      ],
+      "impact_type": "Authentication Bypass",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Trellix HX Console",
+        "when": "2026-12-30",
+        "technology": "Trellix HX Console (CVE-2026-107105)",
+        "upgrade_action": "Apply current vendor patches for Trellix HX Console per the advisory (CISA remediation due date: 2027-01-02)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 9.2,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "cvss_version": "4.0",
+        "epss_score": 0.0081
+      },
+      "impact": {
+        "affected_versions": "Trellix HX Console (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Trellix HX Console installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-94182",
+      "title": "PaperCut NG/MF Weak Authentication Vulnerability",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "description": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.",
+      "date_added_to_kev": "2026-12-30",
+      "action_due_date": "2027-01-02",
+      "severity": {
+        "cvss_score": 9.3,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:L/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 9.3."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "identity"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running PaperCut NG/MF",
+        "when": "2026-12-30",
+        "technology": "PaperCut NG/MF",
+        "upgrade_action": "Apply current vendor patches for PaperCut NG/MF per the advisory (CISA remediation due date: 2027-01-02)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 9.3,
+        "cvss_rating": "Critical",
+        "priority_label": "Patch within 48h",
+        "cvss_version": "4.0",
+        "epss_score": 0.0076
+      },
+      "impact": {
+        "affected_versions": "PaperCut NG/MF (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all PaperCut NG/MF installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-160619",
+      "title": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "vendor": "PaperCut",
+      "product": "MF",
+      "description": "PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges.",
+      "date_added_to_kev": "2026-12-30",
+      "action_due_date": "2027-01-02",
+      "severity": {
+        "cvss_score": 9.2,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 9.2."
       },
       "vulnerability_class_tags": [
         "general"
@@ -648,24 +785,24 @@
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab and MiVoice",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab and MiVoice",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab and MiVoice per the advisory (CISA remediation due date: 2026-12-21)",
+        "what_impacted": "Systems running PaperCut MF",
+        "when": "2026-12-30",
+        "technology": "PaperCut MF",
+        "upgrade_action": "Apply current vendor patches for PaperCut MF per the advisory (CISA remediation due date: 2027-01-02)",
         "why_it_matters": "This matters because known exploitation is supported by CISA KEV; critical severity warrants checking the actual affected configuration and impact."
       },
       "badges": {
         "active_exploitation": true,
         "exploitation_status": "confirmed_kev",
-        "cvss_score": 9.9,
+        "cvss_score": 9.2,
         "cvss_rating": "Critical",
         "priority_label": "Patch within 48h",
-        "cvss_version": "3.1",
-        "epss_score": 0.0245
+        "cvss_version": "4.0",
+        "epss_score": 0.0148
       },
       "impact": {
-        "affected_versions": "Mitel MiCollab and MiVoice (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab and MiVoice installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "PaperCut MF (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all PaperCut MF installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -674,7 +811,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
         }
       ]
     },
@@ -880,13 +1017,13 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-146859",
-      "title": "Mitel MiCollab OS Command Injection Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
+      "cve_id": "CVE-2026-149566",
+      "title": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter",
+      "description": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+      "date_added_to_kev": "2026-12-30",
+      "action_due_date": "2027-01-02",
       "severity": {
         "cvss_score": 7.2,
         "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
@@ -905,21 +1042,21 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 53,
+        "priority_score": 52,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 6% probability of exploitation within 30 days. CVSS base score 7.2."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 7.2."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce"
+        "general"
       ],
-      "impact_type": "Remote Code Execution",
+      "impact_type": "Command Injection",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
+        "what_impacted": "Systems running Broadcom VMware vCenter",
+        "when": "2026-12-30",
+        "technology": "Broadcom VMware vCenter",
+        "upgrade_action": "Apply current vendor patches for Broadcom VMware vCenter per the advisory (CISA remediation due date: 2027-01-02)",
         "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
       },
       "badges": {
@@ -929,11 +1066,11 @@
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
         "cvss_version": "3.1",
-        "epss_score": 0.0556
+        "epss_score": 0.0126
       },
       "impact": {
-        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Broadcom VMware vCenter (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Broadcom VMware vCenter installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -942,24 +1079,24 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
         }
       ]
     },
     {
-      "cve_id": "CVE-2026-155112",
-      "title": "Mitel MiCollab OS Command Injection Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
+      "cve_id": "CVE-2026-160616",
+      "title": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "description": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings.",
+      "date_added_to_kev": "2026-12-30",
+      "action_due_date": "2027-01-13",
       "severity": {
-        "cvss_score": 8.8,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 8.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_score": 7.1,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 6.5,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
         "rating": "High"
       },
       "exploit_reference": {
@@ -972,35 +1109,35 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 53,
+        "priority_score": 52,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 3% probability of exploitation within 30 days. CVSS base score 8.8."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 7.1."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce"
+        "general"
       ],
-      "impact_type": "Remote Code Execution",
+      "impact_type": null,
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
+        "what_impacted": "Systems running PaperCut NG/MF",
+        "when": "2026-12-30",
+        "technology": "PaperCut NG/MF",
+        "upgrade_action": "Apply current vendor patches for PaperCut NG/MF per the advisory (CISA remediation due date: 2027-01-13)",
         "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
       },
       "badges": {
         "active_exploitation": true,
         "exploitation_status": "confirmed_kev",
-        "cvss_score": 8.8,
+        "cvss_score": 7.1,
         "cvss_rating": "High",
         "priority_label": "Expedited cycle",
-        "cvss_version": "3.1",
-        "epss_score": 0.0313
+        "cvss_version": "4.0",
+        "epss_score": 0.0054
       },
       "impact": {
-        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "PaperCut NG/MF (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all PaperCut NG/MF installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1009,7 +1146,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616"
         }
       ]
     },
@@ -1217,220 +1354,19 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-146857",
-      "title": "Mitel MiCollab SQL Injection Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
+      "cve_id": "CVE-2026-160618",
+      "title": "PaperCut MF External Control of File Name or Path Vulnerability",
+      "vendor": "PaperCut",
+      "product": "NG/MF",
+      "description": "PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account.",
+      "date_added_to_kev": "2026-12-30",
+      "action_due_date": "2027-01-13",
       "severity": {
-        "cvss_score": 7.2,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 7.2,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "High"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 52,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 7.2."
-      },
-      "vulnerability_class_tags": [
-        "web application"
-      ],
-      "impact_type": "SQL Injection",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 7.2,
-        "cvss_rating": "High",
-        "priority_label": "Expedited cycle",
-        "cvss_version": "3.1",
-        "epss_score": 0.0163
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-155117",
-      "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
-      "severity": {
-        "cvss_score": 7.8,
-        "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 7.8,
-        "cvss_v3_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "High"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 52,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 7.8."
-      },
-      "vulnerability_class_tags": [
-        "general"
-      ],
-      "impact_type": "Command Injection",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 7.8,
-        "cvss_rating": "High",
-        "priority_label": "Expedited cycle",
-        "cvss_version": "3.1",
-        "epss_score": 0.0057
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-155111",
-      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
-      "severity": {
-        "cvss_score": 8.1,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 8.1,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "rating": "High"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 52,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 8.1."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Mitel MiCollab",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 8.1,
-        "cvss_rating": "High",
-        "priority_label": "Expedited cycle",
-        "cvss_version": "3.1",
-        "epss_score": 0.0174
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-154269",
-      "title": "Drupal Core Missing Authorization Vulnerability",
-      "vendor": "Drupal",
-      "product": "Core",
-      "description": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.",
-      "date_added_to_kev": "2026-12-17",
-      "action_due_date": "2026-12-20",
-      "severity": {
-        "cvss_score": 5.3,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 5.3,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "cvss_score": 5.9,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 4.9,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N",
         "rating": "Medium"
       },
       "exploit_reference": {
@@ -1443,35 +1379,35 @@
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 51,
+        "priority_score": 45,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 24% probability of exploitation within 30 days. CVSS base score 5.3."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 5.9."
       },
       "vulnerability_class_tags": [
-        "unauthenticated rce"
+        "general"
       ],
       "impact_type": null,
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Drupal Core",
-        "when": "2026-12-17",
-        "technology": "Drupal Core",
-        "upgrade_action": "Apply current vendor patches for Drupal Core per the advisory (CISA remediation due date: 2026-12-20)",
+        "what_impacted": "Systems running PaperCut NG/MF",
+        "when": "2026-12-30",
+        "technology": "PaperCut NG/MF",
+        "upgrade_action": "Apply current vendor patches for PaperCut NG/MF per the advisory (CISA remediation due date: 2027-01-13)",
         "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
       },
       "badges": {
         "active_exploitation": true,
         "exploitation_status": "confirmed_kev",
-        "cvss_score": 5.3,
+        "cvss_score": 5.9,
         "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "cvss_version": "3.1",
-        "epss_score": 0.2396
+        "cvss_version": "4.0",
+        "epss_score": 0.0061
       },
       "impact": {
-        "affected_versions": "Drupal Core (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Drupal Core installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "PaperCut NG/MF (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all PaperCut NG/MF installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1480,7 +1416,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618"
         }
       ]
     },
@@ -1616,6 +1552,73 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-146888",
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "description": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+      "date_added_to_kev": "2026-12-18",
+      "action_due_date": "2026-12-21",
+      "severity": {
+        "cvss_score": null,
+        "cvss_vector": null,
+        "cvss_version": null,
+        "cvss_v3_score": null,
+        "cvss_v3_vector": null,
+        "rating": "Unknown"
+      },
+      "exploit_reference": {
+        "status": "unknown",
+        "source": "NVD",
+        "count": null
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 41,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 4% probability of exploitation within 30 days."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": "Command Injection",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Mitel MiCollab",
+        "when": "2026-12-18",
+        "technology": "Mitel MiCollab",
+        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": null,
+        "cvss_rating": "Unknown",
+        "priority_label": "Expedited cycle",
+        "cvss_version": null,
+        "epss_score": 0.0384
+      },
+      "impact": {
+        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
         }
       ]
     },
