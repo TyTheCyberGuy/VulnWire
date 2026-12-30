@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-29T21:18:09+00:00",
-  "source_run_id": "52615206582",
+  "generated_at": "2026-12-30T01:33:47+00:00",
+  "source_run_id": "52655032614",
   "item_count": 25,
   "items": [
     {
@@ -947,6 +947,73 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-52728",
+      "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "description": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
+      "date_added_to_kev": "2026-12-29",
+      "action_due_date": "2027-01-01",
+      "severity": {
+        "cvss_score": 8.9,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 7.2,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "High"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 52,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 8.9."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running pluginsGLPI GenericObject",
+        "when": "2026-12-29",
+        "technology": "pluginsGLPI GenericObject",
+        "upgrade_action": "Apply current vendor patches for pluginsGLPI GenericObject per the advisory (CISA remediation due date: 2027-01-01)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 8.9,
+        "cvss_rating": "High",
+        "priority_label": "Expedited cycle",
+        "cvss_version": "4.0",
+        "epss_score": 0.0069
+      },
+      "impact": {
+        "affected_versions": "pluginsGLPI GenericObject (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all pluginsGLPI GenericObject installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-144980",
       "title": "Six Apart Movable Type Observable Discrepancy Vulnerability",
       "vendor": "Six Apart",
@@ -1486,60 +1553,60 @@
       ]
     },
     {
-      "cve_id": "CVE-2026-52728",
-      "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
-      "vendor": "pluginsGLPI",
-      "product": "GenericObject",
-      "description": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
-      "date_added_to_kev": "2026-12-29",
-      "action_due_date": "2027-01-01",
+      "cve_id": "CVE-2026-146879",
+      "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "description": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+      "date_added_to_kev": "2026-12-18",
+      "action_due_date": "2026-12-21",
       "severity": {
-        "cvss_score": null,
-        "cvss_vector": null,
-        "cvss_version": null,
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
+        "cvss_score": 6.5,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 6.5,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "rating": "Medium"
       },
       "exploit_reference": {
-        "status": "unknown",
+        "status": "no_exploit_tag_observed",
         "source": "NVD",
-        "count": null
+        "count": 0
       },
       "exploitation": {
         "is_kev": true,
         "known_ransomware_use": false
       },
       "priority": {
-        "priority_score": 40,
+        "priority_score": 45,
         "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days."
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 6.5."
       },
       "vulnerability_class_tags": [
         "unauthenticated rce"
       ],
-      "impact_type": "Remote Code Execution",
+      "impact_type": "Information Disclosure",
       "threat_actors": [],
       "w5h": {
         "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running pluginsGLPI GenericObject",
-        "when": "2026-12-29",
-        "technology": "pluginsGLPI GenericObject",
-        "upgrade_action": "Apply current vendor patches for pluginsGLPI GenericObject per the advisory (CISA remediation due date: 2027-01-01)",
+        "what_impacted": "Credentials",
+        "when": "2026-12-18",
+        "technology": "Mitel MiCollab",
+        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
         "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
       },
       "badges": {
         "active_exploitation": true,
         "exploitation_status": "confirmed_kev",
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
+        "cvss_score": 6.5,
+        "cvss_rating": "Medium",
         "priority_label": "Expedited cycle",
-        "cvss_version": null,
-        "epss_score": 0.0069
+        "cvss_version": "3.1",
+        "epss_score": 0.0138
       },
       "impact": {
-        "affected_versions": "pluginsGLPI GenericObject (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all pluginsGLPI GenericObject installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
       },
       "sources": [
         {
@@ -1548,7 +1615,7 @@
         },
         {
           "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
         }
       ]
     },
@@ -1616,73 +1683,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-146879",
-      "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
-      "vendor": "Mitel",
-      "product": "MiCollab",
-      "description": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
-      "date_added_to_kev": "2026-12-18",
-      "action_due_date": "2026-12-21",
-      "severity": {
-        "cvss_score": null,
-        "cvss_vector": null,
-        "cvss_version": null,
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
-      },
-      "exploit_reference": {
-        "status": "unknown",
-        "source": "NVD",
-        "count": null
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 40,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce"
-      ],
-      "impact_type": "Information Disclosure",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Credentials",
-        "when": "2026-12-18",
-        "technology": "Mitel MiCollab",
-        "upgrade_action": "Apply current vendor patches for Mitel MiCollab per the advisory (CISA remediation due date: 2026-12-21)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
-        "priority_label": "Expedited cycle",
-        "cvss_version": null,
-        "epss_score": 0.0138
-      },
-      "impact": {
-        "affected_versions": "Mitel MiCollab (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Mitel MiCollab installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
         }
       ]
     }
