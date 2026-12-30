@@ -1,6 +1,81 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-29T12:04:35+00:00",
-  "item_count": 0,
-  "items": []
+  "generated_at": "2026-12-30T16:04:04+00:00",
+  "item_count": 1,
+  "items": [
+    {
+      "cve_id": "CVE-2026-90436",
+      "type": "epss_mover",
+      "title": "EPSS Surge: CVE-2026-90436 (Apache HTTP Server)",
+      "source": "FIRST EPSS",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90436",
+      "published": "2026-12-30T16:04:04+00:00",
+      "first_seen": "2026-12-30T16:04:04+00:00",
+      "categories": [
+        "vulnerabilities"
+      ],
+      "analysis": "EPSS exploitation probability for CVE-2026-90436 surged from 72% to 100% (percentile 100%), indicating a significant increase in predicted exploitation probability for this 2026-era vulnerability. EPSS predicts exploitation; it does not establish exploitation or KEV membership. Verify current exploitation evidence independently. ** UNSUPPORTED WHEN ASSIGNED ** Deserialization of an inbound SOAP fault in Apache Axis 1.x allows unauthenticated remote class instantiation. When a SOAP <Fault> carries a <detail><exceptionName> element, Axis loads the named class and, if a String <data> element is also present, instantiates it through its String constructor before checking that it is an AxisFault. Loading alone runs the class's static initializer. With a suitable class on the application's classpath this leads to remote code execution. The fault is parsed while the engine resolves the target service, before any per-service handler chain runs, so authentication handlers configured on a service do not protect against it. This affects all Apache Axis 1.x versions through 1.4.\n\n\n\nAs Axis 1 has been EOL we recommend you migrate to a different SOAP engine, such as Apache Axis 2/Java. Alternatively you could use a build of Axis with the patch from https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd applied. The Apache Axis project does not expect to create an Axis 1.x release fixing this problem.",
+      "description": "** UNSUPPORTED WHEN ASSIGNED ** Deserialization of an inbound SOAP fault in Apache Axis 1.x allows unauthenticated remote class instantiation. When a SOAP <Fault> carries a <detail><exceptionName> element, Axis loads the named class and, if a String <data> element is also present, instantiates it through its String constructor before checking that it is an AxisFault. Loading alone runs the class's static initializer. With a suitable class on the application's classpath this leads to remote code execution. The fault is parsed while the engine resolves the target service, before any per-service handler chain runs, so authentication handlers configured on a service do not protect against it. This affects all Apache Axis 1.x versions through 1.4.\n\n\n\nAs Axis 1 has been EOL we recommend you migrate to a different SOAP engine, such as Apache Axis 2/Java. Alternatively you could use a build of Axis with the patch from https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd applied. The Apache Axis project does not expect to create an Axis 1.x release fixing this problem.",
+      "severity": {
+        "cvss_score": 9.8,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 9.8,
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Critical"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "epss": {
+        "score": 0.997,
+        "previous": 0.719,
+        "delta": 0.278,
+        "percentile": 1.0
+      },
+      "priority": {
+        "priority_score": 60,
+        "priority_label": "Patch within 48h",
+        "reason": "EPSS 100% probability of exploitation within 30 days. CVSS base score 9.8. Priority floored at 'Patch within 48h': EPSS >= 70% is a strong exploitation signal even before KEV listing."
+      },
+      "badges": {
+        "active_exploitation": false,
+        "epss_surge": true,
+        "cvss_score": 9.8,
+        "cvss_rating": "Critical",
+        "cvss_version": "3.1",
+        "epss_score": 0.997,
+        "priority_label": "Patch within 48h"
+      },
+      "impact": {
+        "affected_versions": "Versions through 1.4",
+        "how_to_check": "Inventory all Apache HTTP Server installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Apache HTTP Server",
+        "when": "2026-12-30",
+        "technology": "Apache HTTP Server",
+        "upgrade_action": "Apply current vendor patches for Apache HTTP Server per the advisory",
+        "why_it_matters": "This matters because EPSS puts exploitation probability at 100% within 30 days; critical severity warrants checking the actual affected configuration and impact."
+      },
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "cve_ids": [
+        "CVE-2026-90436"
+      ],
+      "sources": [
+        {
+          "name": "FIRST EPSS",
+          "url": "https://www.first.org/epss/"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90436"
+        }
+      ]
+    }
+  ]
 }
