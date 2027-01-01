@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2027-01-01T04:03:35+00:00",
-  "source_run_id": "53085565141",
+  "generated_at": "2027-01-01T07:01:53+00:00",
+  "source_run_id": "53103797735",
   "item_count": 25,
   "items": [
     {
@@ -68,74 +68,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2020-15175",
-      "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
-      "vendor": "GLPI Project / Teclib",
-      "product": "GLPI",
-      "description": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
-      "date_added_to_kev": "2026-12-29",
-      "action_due_date": "2027-01-01",
-      "severity": {
-        "cvss_score": 7.4,
-        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "cvss_version": "3.1",
-        "cvss_v3_score": 7.4,
-        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "rating": "High"
-      },
-      "exploit_reference": {
-        "status": "no_exploit_tag_observed",
-        "source": "NVD",
-        "count": 0
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 69,
-        "priority_label": "Patch within 48h",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 70% probability of exploitation within 30 days. CVSS base score 7.4."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "endpoint"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Credentials",
-        "when": "2026-12-29",
-        "technology": "GLPI Project / Teclib GLPI",
-        "upgrade_action": "Apply current vendor patches for GLPI Project / Teclib GLPI per the advisory (CISA remediation due date: 2027-01-01)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; EPSS puts exploitation probability at 70% within 30 days."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": 7.4,
-        "cvss_rating": "High",
-        "priority_label": "Patch within 48h",
-        "cvss_version": "3.1",
-        "epss_score": 0.6975
-      },
-      "impact": {
-        "affected_versions": "GLPI Project / Teclib GLPI (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all GLPI Project / Teclib GLPI installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
         }
       ]
     },
@@ -948,6 +880,74 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-15175",
+      "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "description": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
+      "date_added_to_kev": "2026-12-29",
+      "action_due_date": "2027-01-01",
+      "severity": {
+        "cvss_score": null,
+        "cvss_vector": null,
+        "cvss_version": null,
+        "cvss_v3_score": null,
+        "cvss_v3_vector": null,
+        "rating": "Unknown"
+      },
+      "exploit_reference": {
+        "status": "unknown",
+        "source": "NVD",
+        "count": null
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 57,
+        "priority_label": "Patch within 48h",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 70% probability of exploitation within 30 days."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "endpoint"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Credentials",
+        "when": "2026-12-29",
+        "technology": "GLPI Project / Teclib GLPI",
+        "upgrade_action": "Apply current vendor patches for GLPI Project / Teclib GLPI per the advisory (CISA remediation due date: 2027-01-01)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV; EPSS puts exploitation probability at 70% within 30 days."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": null,
+        "cvss_rating": "Unknown",
+        "priority_label": "Patch within 48h",
+        "cvss_version": null,
+        "epss_score": 0.6975
+      },
+      "impact": {
+        "affected_versions": "GLPI Project / Teclib GLPI (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all GLPI Project / Teclib GLPI installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
         }
       ]
     },
