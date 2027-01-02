@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2027-01-02T06:28:28+00:00",
-  "source_run_id": "53259854299",
+  "generated_at": "2027-01-02T10:33:20+00:00",
+  "source_run_id": "53284886106",
   "item_count": 25,
   "items": [
     {
@@ -1354,6 +1354,142 @@
       ]
     },
     {
+      "cve_id": "CVE-2026-144980",
+      "title": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "description": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+      "date_added_to_kev": "2026-12-23",
+      "action_due_date": "2026-12-26",
+      "severity": {
+        "cvss_score": 8.7,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "cvss_version": "4.0",
+        "cvss_v3_score": 7.5,
+        "cvss_v3_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "rating": "High"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 52,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days. CVSS base score 8.7."
+      },
+      "vulnerability_class_tags": [
+        "unauthenticated rce",
+        "endpoint"
+      ],
+      "impact_type": null,
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Six Apart Movable Type",
+        "when": "2026-12-23",
+        "technology": "Six Apart Movable Type",
+        "upgrade_action": "Apply current vendor patches for Six Apart Movable Type per the advisory (CISA remediation due date: 2026-12-26)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 8.7,
+        "cvss_rating": "High",
+        "priority_label": "Expedited cycle",
+        "cvss_version": "4.0",
+        "epss_score": 0.013
+      },
+      "impact": {
+        "affected_versions": "Six Apart Movable Type (affected versions not provided; verify with vendor)",
+        "how_to_check": "Inventory all Six Apart Movable Type installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-145459",
+      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "description": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "date_added_to_kev": "2026-12-22",
+      "action_due_date": "2026-12-25",
+      "severity": {
+        "cvss_score": 7.0,
+        "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "cvss_version": "3.1",
+        "cvss_v3_score": 7.0,
+        "cvss_v3_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "rating": "High"
+      },
+      "exploit_reference": {
+        "status": "no_exploit_tag_observed",
+        "source": "NVD",
+        "count": 0
+      },
+      "exploitation": {
+        "is_kev": true,
+        "known_ransomware_use": false
+      },
+      "priority": {
+        "priority_score": 52,
+        "priority_label": "Expedited cycle",
+        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days. CVSS base score 7.0."
+      },
+      "vulnerability_class_tags": [
+        "web application",
+        "denial of service"
+      ],
+      "impact_type": "Remote Code Execution",
+      "threat_actors": [],
+      "w5h": {
+        "who_impacted": "Not specified in source reporting",
+        "what_impacted": "Systems running Apple iOS and iPadOS",
+        "when": "2026-12-22",
+        "technology": "Apple iOS and iPadOS",
+        "upgrade_action": "Apply current vendor patches for Apple iOS and iPadOS per the advisory (CISA remediation due date: 2026-12-25)",
+        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
+      },
+      "badges": {
+        "active_exploitation": true,
+        "exploitation_status": "confirmed_kev",
+        "cvss_score": 7.0,
+        "cvss_rating": "High",
+        "priority_label": "Expedited cycle",
+        "cvss_version": "3.1",
+        "epss_score": 0.0184
+      },
+      "impact": {
+        "affected_versions": "Apple iOS and iPadOS (affected versions not provided; verify with vendor)",
+        "how_to_check": "Check MDM inventory for the named apps; review any linked accounts or API keys for exposure."
+      },
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+        }
+      ]
+    },
+    {
       "cve_id": "CVE-2026-152070",
       "title": "Acronis Backup Improper Authorization Vulnerability",
       "vendor": "Acronis",
@@ -1552,142 +1688,6 @@
         {
           "name": "NVD",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-144980",
-      "title": "Six Apart Movable Type Observable Discrepancy Vulnerability",
-      "vendor": "Six Apart",
-      "product": "Movable Type",
-      "description": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
-      "date_added_to_kev": "2026-12-23",
-      "action_due_date": "2026-12-26",
-      "severity": {
-        "cvss_score": null,
-        "cvss_vector": null,
-        "cvss_version": null,
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
-      },
-      "exploit_reference": {
-        "status": "unknown",
-        "source": "NVD",
-        "count": null
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 40,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 1% probability of exploitation within 30 days."
-      },
-      "vulnerability_class_tags": [
-        "unauthenticated rce",
-        "endpoint"
-      ],
-      "impact_type": null,
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Six Apart Movable Type",
-        "when": "2026-12-23",
-        "technology": "Six Apart Movable Type",
-        "upgrade_action": "Apply current vendor patches for Six Apart Movable Type per the advisory (CISA remediation due date: 2026-12-26)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
-        "priority_label": "Expedited cycle",
-        "cvss_version": null,
-        "epss_score": 0.013
-      },
-      "impact": {
-        "affected_versions": "Six Apart Movable Type (affected versions not provided; verify with vendor)",
-        "how_to_check": "Inventory all Six Apart Movable Type installations and compare versions against the advisory. Review logs on matching hosts for unusual authentication or administrative actions."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980"
-        }
-      ]
-    },
-    {
-      "cve_id": "CVE-2026-145459",
-      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
-      "vendor": "Apple",
-      "product": "iOS and iPadOS",
-      "description": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
-      "date_added_to_kev": "2026-12-22",
-      "action_due_date": "2026-12-25",
-      "severity": {
-        "cvss_score": null,
-        "cvss_vector": null,
-        "cvss_version": null,
-        "cvss_v3_score": null,
-        "cvss_v3_vector": null,
-        "rating": "Unknown"
-      },
-      "exploit_reference": {
-        "status": "unknown",
-        "source": "NVD",
-        "count": null
-      },
-      "exploitation": {
-        "is_kev": true,
-        "known_ransomware_use": false
-      },
-      "priority": {
-        "priority_score": 40,
-        "priority_label": "Expedited cycle",
-        "reason": "Confirmed exploited (CISA KEV). EPSS 2% probability of exploitation within 30 days."
-      },
-      "vulnerability_class_tags": [
-        "web application",
-        "denial of service"
-      ],
-      "impact_type": "Remote Code Execution",
-      "threat_actors": [],
-      "w5h": {
-        "who_impacted": "Not specified in source reporting",
-        "what_impacted": "Systems running Apple iOS and iPadOS",
-        "when": "2026-12-22",
-        "technology": "Apple iOS and iPadOS",
-        "upgrade_action": "Apply current vendor patches for Apple iOS and iPadOS per the advisory (CISA remediation due date: 2026-12-25)",
-        "why_it_matters": "This matters because known exploitation is supported by CISA KEV."
-      },
-      "badges": {
-        "active_exploitation": true,
-        "exploitation_status": "confirmed_kev",
-        "cvss_score": null,
-        "cvss_rating": "Unknown",
-        "priority_label": "Expedited cycle",
-        "cvss_version": null,
-        "epss_score": 0.0184
-      },
-      "impact": {
-        "affected_versions": "Apple iOS and iPadOS (affected versions not provided; verify with vendor)",
-        "how_to_check": "Check MDM inventory for the named apps; review any linked accounts or API keys for exposure."
-      },
-      "sources": [
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "name": "NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
         }
       ]
     }
